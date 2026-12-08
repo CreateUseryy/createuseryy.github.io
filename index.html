@@ -19,6 +19,10 @@
   .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(330px,1fr)); gap:20px; }
   .card { background:#fff; border-radius:14px; overflow:hidden; box-shadow:0 2px 10px rgba(20,40,80,.08); display:flex; flex-direction:column; transition:transform .15s, box-shadow .15s; }
   .card:hover { transform:translateY(-3px); box-shadow:0 8px 22px rgba(20,40,80,.14); }
+  .card { cursor:pointer; }
+  .card:focus-visible { outline:3px solid #2f5597; outline-offset:2px; }
+  .open-hint { font-size:12.5px; color:#2f5597; margin:-4px 0 12px; }
+  .card:hover .open-hint { text-decoration:underline; }
   .card img { width:100%; aspect-ratio:4/3; object-fit:cover; display:block; background:#e8edf5; }
   .body { padding:16px 18px 18px; display:flex; flex-direction:column; flex:1; }
   .tag { align-self:flex-start; font-size:12px; color:#2f5597; background:#e8eef8; border-radius:10px; padding:3px 9px; margin-bottom:8px; }
@@ -55,7 +59,7 @@
 
 <section class="info">
   <div class="box">
-    <div><h3>구매는 크몽에서</h3><p>각 도구의 [크몽에서 보기]를 누르면 크몽 상품 페이지로 이동해요. 결제와 문의는 크몽에서 안전하게 진행돼요.</p></div>
+    <div><h3>구매는 크몽에서</h3><p>각 도구의 [크몽에서 보기]를 누르면 크몽 상품 페이지로 이동해요. 결제와 문의는 크몽에서 안전하게 진행돼요. 이미 구매했다면 카드를 눌러 도구를 바로 열 수 있어요.</p></div>
     <div><h3>라이선스 키로 바로 사용</h3><p>구매 후 크몽 메시지로 받은 라이선스 키를 입력하면 바로 쓸 수 있어요. 도구마다 키가 따로 있어요.</p></div>
     <div><h3>데이터는 내 브라우저에</h3><p>입력한 내용은 서버가 아닌 사용 중인 브라우저에만 저장돼요. 백업 파일로 다른 PC에 옮길 수 있어요.</p></div>
   </div>
@@ -90,13 +94,14 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", 
 const list = PRODUCTS.slice().sort((a, b) => (a.id === from) - (b.id === from)); // 사용 중인 도구는 맨 뒤로
 document.getElementById("grid").innerHTML = list.map(p => {
   const mine = p.id === from;
-  return `<div class="card${mine ? " mine" : ""}">
+  return `<div class="card${mine ? " mine" : ""}" data-app="/${p.id}/" role="link" tabindex="0" title="${esc(p.name)} 열기">
     <img src="${p.img}" alt="${esc(p.name)} 화면" loading="lazy">
     <div class="body">
       <div><span class="tag">${esc(p.tag)}</span><span class="mine-badge">사용 중인 도구</span></div>
       <h2>${esc(p.name)}</h2>
       <p class="desc">${esc(p.desc)}</p>
       <ul>${p.pts.map(t => `<li>${esc(t)}</li>`).join("")}</ul>
+      <div class="open-hint">구매하셨나요? 카드를 누르면 바로 열려요 →</div>
       <div class="foot">
         <span class="price">5,000원<small>1회 구매</small></span>
         ${mine ? `<a class="btn ghost" href="/${p.id}/">이 도구로 돌아가기</a>`
@@ -104,6 +109,21 @@ document.getElementById("grid").innerHTML = list.map(p => {
       </div>
     </div></div>`;
 }).join("");
+// 카드 아무 곳이나 누르면 해당 도구 열기 (버튼·링크 클릭은 제외)
+const grid = document.getElementById("grid");
+function openCard(e) {
+  if (e.target.closest("a")) return;
+  const card = e.target.closest(".card");
+  if (!card) return;
+  const url = card.dataset.app;
+  if (e.ctrlKey || e.metaKey || e.shiftKey || e.button === 1) window.open(url, "_blank", "noopener");
+  else location.href = url;
+}
+grid.addEventListener("click", openCard);
+grid.addEventListener("auxclick", e => { if (e.button === 1) openCard(e); });
+grid.addEventListener("keydown", e => {
+  if ((e.key === "Enter" || e.key === " ") && e.target.classList.contains("card")) { e.preventDefault(); location.href = e.target.dataset.app; }
+});
 if (from && PRODUCTS.some(p => p.id === from)) {
   const n = document.getElementById("notice");
   n.textContent = "이용해 주셔서 감사해요! 함께 쓰면 좋은 다른 도구들도 둘러보세요.";
