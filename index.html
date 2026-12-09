@@ -97,6 +97,9 @@ const PRODUCTS = [
   { id:"academy", gig:904476, img:"thumb_academy.jpg", tag:"학원 · 교육", name:"학원 · 공부방 출결 · 수강료 관리",
     desc:"오늘 누가 왔고 누가 안 왔는지, 이번 달 수강료를 누가 안 냈는지 한 곳에서 봐요.",
     pts:["반 · 시간별 출석 체크 · 월간 출석부","등원 · 결석 · 미납 안내 문자 자동 작성","수강료 수납 · 연간 장부 · 납입 확인서"] },
+  { id:"credit", gig:904531, img:"thumb_credit.jpg", tag:"도매 · 납품", name:"거래처 외상 · 미수금 장부",
+    desc:"어느 거래처가 얼마를 안 줬는지, 언제부터 밀렸는지 한 화면에서 봐요.",
+    pts:["거래처별 잔액 · 기한 지난 금액 · 30/60/90일 분석","빠른 입력 장부 · 거래처 원장 · 거래 내역서 인쇄","결제 요청 문자 자동 작성 · 매입처 미지급금도 관리"] },
 ];
 const from = new URLSearchParams(location.search).get("from");
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
