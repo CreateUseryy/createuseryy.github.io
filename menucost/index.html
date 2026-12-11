@@ -1,0 +1,957 @@
+<!doctype html>
+<html lang="ko" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="google" content="notranslate">
+<title>메뉴 원가 · 마진 계산기</title>
+<script src="license-config.js"></script>
+<style>
+  :root { --main:#2F5597; --bg:#F4F6FA; --line:#E1E6EF; --red:#D93025; --green:#2E7D32; --orange:#C55A11; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Malgun Gothic","Apple SD Gothic Neo",sans-serif; background:var(--bg); color:#222; font-size:14px; }
+  button { font:inherit; cursor:pointer; border:1px solid var(--main); background:var(--main); color:#fff; border-radius:6px; padding:7px 14px; }
+  button.ghost { background:#fff; color:var(--main); }
+  button.danger { background:#fff; color:var(--red); border-color:var(--red); }
+  button.sm { padding:3px 9px; font-size:12px; }
+  button:disabled { opacity:.45; cursor:default; }
+  input, select, textarea { font:inherit; border:1px solid #C9D1DF; border-radius:6px; padding:7px 8px; background:#fff; min-width:0; }
+  input.num { text-align:right; }
+  .hidden { display:none !important; }
+  .sp { flex:1; }
+  .red { color:var(--red); } .green { color:var(--green); } .orange { color:var(--orange); } .muted { color:#999; }
+
+  #gate { min-height:100vh; display:flex; align-items:center; justify-content:center; padding:20px; }
+  .gate-card { background:#fff; border-radius:14px; box-shadow:0 6px 30px rgba(0,0,0,.08); padding:36px; width:100%; max-width:460px; text-align:center; }
+  .gate-card h1 { color:var(--main); margin:0 0 6px; font-size:24px; }
+  .gate-card p { color:#666; margin:0 0 22px; line-height:1.6; }
+  .gate-card input { width:100%; padding:12px; font-family:Consolas,monospace; font-size:13px; }
+  .gate-card button { width:100%; margin-top:12px; padding:12px; font-size:15px; }
+  #gateMsg { color:var(--red); min-height:20px; margin-top:12px; font-size:13px; }
+  #freeBox { margin-top:22px; padding-top:16px; border-top:1px solid #e3e7ee; }
+  #freeBox .or { font-size:13px; color:#888; margin-bottom:8px; }
+  #freeBox .cmp { width:100%; border-collapse:collapse; margin:14px 0 8px; font-size:12.5px; }
+  #freeBox .cmp th, #freeBox .cmp td { border-bottom:1px solid #eef0f4; padding:5px 4px; text-align:center; }
+  #freeBox .cmp td:first-child { text-align:left; color:#555; }
+  #freeBox .fnote { font-size:12px; color:#888; margin:6px 0 0; line-height:1.6; }
+  #freeBox a, #freeBar a { color:#2F5597; }
+  #freeBar { max-width:1300px; margin:10px auto 0; padding:8px 14px; background:#fff8e6; border:1px solid #f0dca8; border-radius:8px; font-size:13.5px; display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+  #freeBar button { padding:4px 10px; font-size:13px; }
+
+  header { background:var(--main); color:#fff; padding:12px 20px; display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; }
+  header h1 { font-size:18px; margin:0; }
+  header h1 small { font-weight:normal; opacity:.8; font-size:13px; margin-left:6px; }
+  .tabs button { background:transparent; border-color:rgba(255,255,255,.5); margin-left:4px; }
+  .tabs button.on { background:#fff; color:var(--main); }
+  main { padding:16px 20px; max-width:1300px; margin:0 auto; }
+  .toolbar { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:12px; }
+  .panel { background:#fff; border-radius:10px; padding:14px 16px; border:1px solid var(--line); margin-bottom:12px; }
+  .panel h2 { font-size:15px; margin:0 0 10px; color:var(--main); display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  .hint { color:#777; font-size:12px; line-height:1.6; margin:6px 0 0; }
+  .empty { color:#999; text-align:center; padding:22px; line-height:1.8; }
+  .cards { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-bottom:12px; }
+  .card { background:#fff; border-radius:10px; padding:11px 14px; border:1px solid var(--line); }
+  .card .l { color:#777; font-size:12px; }
+  .card .v { font-size:19px; font-weight:bold; margin-top:4px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .card .s { font-size:12px; color:#777; margin-top:2px; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+
+  table.list { width:100%; border-collapse:collapse; font-size:13px; }
+  table.list th { background:var(--main); color:#fff; padding:6px; font-weight:normal; white-space:nowrap; }
+  table.list td { border-bottom:1px solid var(--line); padding:5px 6px; }
+  table.list td.n { text-align:right; white-space:nowrap; }
+  table.list td.c { text-align:center; white-space:nowrap; }
+  table.list td.b { width:1%; white-space:nowrap; }
+  table.list tr.sum td { font-weight:bold; background:#F0F3F9; }
+  table.list tr.click { cursor:pointer; } table.list tr.click:hover td { background:#F5F8FD; }
+  .tag { display:inline-block; font-size:11px; padding:1px 8px; border-radius:10px; background:#EEF2F8; color:#333; white-space:nowrap; }
+  .rate { display:inline-block; min-width:58px; text-align:center; font-weight:bold; padding:1px 6px; border-radius:10px; font-size:12.5px; }
+  .rate.ok { background:#E3F1E5; color:var(--green); } .rate.warn { background:#FFF2CC; color:#7A5B00; } .rate.bad { background:#FBDAD7; color:var(--red); }
+  .q.star { background:#E3F1E5; color:var(--green); } .q.horse { background:#FFF2CC; color:#7A5B00; } .q.puzzle { background:#E3ECF9; color:#1F3864; } .q.dog { background:#FBDAD7; color:var(--red); }
+  .wrapx { overflow-x:auto; }
+  label.f { display:block; font-size:12px; color:#555; margin-bottom:9px; }
+  label.f > input, label.f > select, label.f > textarea { display:block; width:100%; margin-top:3px; font-size:14px; }
+  .f2 { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .f3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; }
+  .f4 { display:grid; grid-template-columns:1fr 1fr 1fr 1fr; gap:10px; }
+  .info { background:#F0F3F9; border-radius:8px; padding:9px 12px; font-size:13px; margin:0 0 10px; line-height:1.7; }
+  .rcp td select { width:100%; } .rcp td input { width:90px; }
+  .qadd { display:grid; grid-template-columns:1.4fr 110px 90px 80px auto; gap:6px; align-items:end; margin-top:8px; }
+  .qadd input, .qadd select { width:100%; }
+
+  .hbar { display:grid; grid-template-columns:140px 1fr 70px; gap:8px; align-items:center; margin:5px 0; font-size:13px; }
+  .hbar > span:first-child { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .hbar .bar { height:16px; background:#EEF2F8; border-radius:4px; overflow:hidden; position:relative; }
+  .hbar .bar i { display:block; height:100%; border-radius:4px; }
+  .hbar .bar b { position:absolute; top:-2px; bottom:-2px; width:2px; background:#333; opacity:.55; }
+  .hbar .v { text-align:right; white-space:nowrap; }
+  .chart svg { width:100%; height:auto; display:block; }
+
+  .modal { position:fixed; inset:0; background:rgba(20,30,50,.45); display:flex; align-items:flex-start; justify-content:center; padding:40px 16px; z-index:50; overflow-y:auto; }
+  .mbox { background:#fff; border-radius:12px; width:100%; max-width:900px; padding:20px 22px; box-shadow:0 10px 40px rgba(0,0,0,.2); }
+  .mbox.sm { max-width:560px; }
+  .mbox h3 { margin:0 0 12px; color:var(--main); font-size:18px; }
+  .kv { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin:12px 0; }
+  .kv div { background:#F0F3F9; border-radius:8px; padding:8px 10px; font-size:12px; color:#666; }
+  .kv b { display:block; font-size:16px; color:#222; margin-top:2px; }
+  .btns { display:flex; gap:8px; margin-top:14px; flex-wrap:wrap; }
+  .lock { text-align:center; padding:40px 20px; }
+  .lock p { color:#555; line-height:1.8; }
+  #toast { position:fixed; left:50%; bottom:30px; transform:translateX(-50%) translateY(20px); background:#222; color:#fff; padding:10px 18px; border-radius:20px; font-size:13px; opacity:0; transition:.2s; pointer-events:none; z-index:99; }
+  #toast.on { opacity:.92; transform:translateX(-50%); }
+  #printArea { display:none; }
+  .pr { font-size:12px; } .pr h1 { font-size:20px; margin:0 0 4px; } .pr .sub { color:#555; margin-bottom:12px; }
+  .pr table { width:100%; border-collapse:collapse; margin-bottom:12px; }
+  .pr th, .pr td { border:1px solid #999; padding:4px 6px; } .pr th { background:#F0F3F9; font-weight:normal; }
+  .pr td.n { text-align:right; white-space:nowrap; } .pr tr.sum td { font-weight:bold; background:#F0F3F9; }
+
+  @media (max-width:1000px) { .cards { grid-template-columns:1fr 1fr; } .grid2 { grid-template-columns:1fr; } main { padding:12px; } .kv { grid-template-columns:1fr 1fr; } .f4, .f3 { grid-template-columns:1fr 1fr; } .qadd { grid-template-columns:1fr 1fr; } }
+  @media print {
+    @page { size:A4 portrait; margin:10mm; }
+    body { background:#fff; }
+    * { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+    body.pdoc #gate, body.pdoc #app, body.pdoc .modal, body.pdoc #toast, body.pdoc .xstore { display:none !important; }
+    body.pdoc #printArea { display:block; }
+  }
+</style>
+</head>
+<body>
+
+<div id="gate" class="hidden">
+  <div class="gate-card">
+    <h1>메뉴 원가 · 마진 계산기</h1>
+    <p>구매 시 받은 <b>라이선스 키</b>를 입력해 주세요.<br>한 번 입력하면 이 브라우저에서는 다시 묻지 않아요.</p>
+    <input id="keyInput" placeholder="라이선스 키 붙여넣기" autocomplete="off" spellcheck="false">
+    <button id="keyBtn">확인</button>
+    <div id="gateMsg"></div>
+    <div id="freeBox">
+      <div class="or">키가 없나요?</div>
+      <button class="ghost" id="freeBtn">무료판으로 먼저 써 보기</button>
+      <table class="cmp">
+        <tr><th></th><th>무료판</th><th>정식판</th></tr>
+        <tr><td>메뉴 등록</td><td>5개까지</td><td>무제한</td></tr>
+        <tr><td>재료 등록 · 단가 자동 계산</td><td>○</td><td>○</td></tr>
+        <tr><td>원가율 · 매장/배달 마진</td><td>○</td><td>○</td></tr>
+        <tr><td>메뉴 분석 · 인상 시뮬레이션 · 손익분기</td><td>-</td><td>○</td></tr>
+        <tr><td>인쇄 · 엑셀용 CSV</td><td>-</td><td>○</td></tr>
+        <tr><td>백업 · 불러오기</td><td>○</td><td>○</td></tr>
+      </table>
+      <p class="fnote">무료판에서 입력한 내용은 정식판 키를 넣어도 그대로 이어져요.<br><a class="buyLink" href="#" target="_blank" rel="noopener">정식판 구매 안내 (5,000원) ↗</a></p>
+    </div>
+  </div>
+</div>
+
+<div id="app" class="hidden">
+  <header>
+    <h1>메뉴 원가 · 마진 계산기<small id="hStore"></small></h1>
+    <div class="tabs">
+      <button data-tab="menu" class="on">메뉴 원가</button>
+      <button data-tab="ing">재료 단가</button>
+      <button data-tab="ana">분석</button>
+      <button data-tab="set">설정</button>
+    </div>
+  </header>
+  <div id="freeBar" class="hidden">무료판 사용 중 · 메뉴 <b id="freeCnt">0</b>/5개
+    <button class="ghost" id="freeKey">라이선스 키 입력</button>
+    <a class="buyLink" href="#" target="_blank" rel="noopener">정식판 구매 안내 ↗</a></div>
+  <main>
+    <!-- 메뉴 원가 -->
+    <section id="tab-menu">
+      <div class="cards" id="mCards"></div>
+      <div class="toolbar">
+        <button id="mAdd">+ 메뉴 추가</button>
+        <input id="mQ" placeholder="메뉴 검색" style="width:150px">
+        <select id="mCat"></select>
+        <select id="mSort">
+          <option value="name">이름순</option>
+          <option value="rateD">원가율 높은 순</option>
+          <option value="rateA">원가율 낮은 순</option>
+          <option value="marginA">마진 적은 순</option>
+          <option value="marginD">마진 많은 순</option>
+          <option value="cat">분류순</option>
+        </select>
+        <span class="sp"></span>
+        <button class="ghost" id="mPrint">원가표 인쇄</button>
+        <button class="ghost" id="mCsv">엑셀용 CSV</button>
+      </div>
+      <div class="panel wrapx">
+        <table class="list" id="mTable"></table>
+        <p class="hint">원가율 색: <span class="rate ok">목표 이하</span> <span class="rate warn">목표 +5%p 이내</span> <span class="rate bad">그 이상</span> · 행을 누르면 레시피(재료 구성)를 고칠 수 있어요. 배달 마진 = 배달 판매가 − 원가 − 포장비 − 배달 수수료.</p>
+      </div>
+    </section>
+
+    <!-- 재료 단가 -->
+    <section id="tab-ing" class="hidden">
+      <div class="toolbar">
+        <button id="iAdd">+ 재료 추가</button>
+        <input id="iQ" placeholder="재료 검색" style="width:150px">
+        <select id="iCat"></select>
+        <span class="sp"></span>
+        <button class="ghost" id="iCsv">엑셀용 CSV</button>
+      </div>
+      <div class="panel wrapx">
+        <table class="list" id="iTable"></table>
+        <p class="hint">구입가와 구입량만 넣으면 1g(1ml, 1개)당 단가가 자동으로 계산돼요. <b>수율</b>은 손질 후 실제로 쓰는 비율이에요 (예: 양파 껍질·꼭지 빼고 85%). 재료 값이 바뀌면 여기서 구입가만 고치면 모든 메뉴 원가가 함께 바뀌어요.</p>
+      </div>
+    </section>
+
+    <!-- 분석 -->
+    <section id="tab-ana" class="hidden"><div id="anaBody"></div></section>
+
+    <!-- 설정 -->
+    <section id="tab-set" class="hidden">
+      <div class="grid2">
+        <div class="panel">
+          <h2>계산 기준</h2>
+          <label class="f">가게 이름 (화면·인쇄물 제목에 표시)<input id="sStore" placeholder="예: 하루카페"></label>
+          <div class="f2">
+            <label class="f">목표 원가율 (%)<input id="sTarget" type="number" step="0.5" class="num"></label>
+            <label class="f">원가율 계산 기준<select id="sVat"><option value="incl">판매가 그대로 (부가세 포함)</option><option value="excl">부가세 뺀 금액 (판매가 ÷ 1.1)</option></select></label>
+            <label class="f">카드 수수료 (%) · 매장 마진에서 뺌<input id="sCard" type="number" step="0.01" class="num"></label>
+            <label class="f">배달앱 수수료 (%) · 중개+결제 합계<input id="sDlv" type="number" step="0.1" class="num"></label>
+          </div>
+          <p class="hint">보통 식당은 원가율 30~35%, 카페는 25~30%를 목표로 많이 잡아요. 실제로 남는 돈을 정확히 보려면 계산 기준을 "부가세 뺀 금액"으로 두는 걸 추천해요.</p>
+        </div>
+        <div class="panel">
+          <h2>데이터</h2>
+          <div class="btns" style="margin-top:0">
+            <button class="ghost" id="sBackup">백업 파일 저장</button>
+            <button class="ghost" id="sRestore">백업 불러오기</button>
+            <input type="file" id="sFile" accept=".json,application/json" class="hidden">
+            <button class="ghost" id="sSample">예시 데이터 넣기 (카페)</button>
+            <button class="danger" id="sClear">전체 삭제</button>
+          </div>
+          <p class="hint">데이터는 이 브라우저 안에만 저장돼요 (서버로 보내지 않음). 브라우저 기록 삭제·기기 변경에 대비해 가끔 <b>백업 파일 저장</b>을 눌러 주세요. 다른 PC에서는 백업 불러오기로 그대로 이어서 쓸 수 있어요.</p>
+          <h2 style="margin-top:16px">라이선스</h2>
+          <div class="info" id="sLic"></div>
+          <button class="ghost sm" id="bLogout">이 기기에서 라이선스 키 지우기</button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div class="xstore"><a href="https://createuseryy.github.io/?from=menucost" target="_blank" rel="noopener">개발과제작의 다른 업무 도구 둘러보기 ↗</a></div>
+  <style>
+    .xstore { max-width:1100px; margin:36px auto 24px; padding:16px 16px 0; border-top:1px solid #e3e7ee; text-align:center; font-size:12.5px; }
+    .xstore a { display:inline-block; color:#8a94a6; text-decoration:none; padding:6px 14px; border:1px solid #dde2ea; border-radius:16px; background:#fff; }
+    .xstore a:hover { color:#2F5597; border-color:#2F5597; background:#f3f6fb; }
+    @media print { .xstore { display:none !important; } }
+  </style>
+</div>
+
+<div id="modal" class="modal hidden"><div class="mbox" id="mBody"></div></div>
+<div id="printArea"></div>
+<div id="toast"></div>
+
+<script>
+"use strict";
+/* =====================================================================
+   1. 라이선스 검증 (Ed25519 서명 검증 — 공개키만 포함, 비밀키 없음)
+   ===================================================================== */
+const LS_LIC = "mc_license_v1", LS_DATA = "mc_data_v1", LS_REV = "mc_revoked_cache_v1";
+
+const P = 2n ** 255n - 19n;
+const Q = 2n ** 252n + 27742317777372353535851937790883648493n;
+const mod = (a, m = P) => { const r = a % m; return r >= 0n ? r : r + m; };
+function powm(b, e, m = P) { let r = 1n; b = mod(b, m); while (e > 0n) { if (e & 1n) r = r * b % m; b = b * b % m; e >>= 1n; } return r; }
+const inv = x => powm(x, P - 2n);
+const D = mod(-121665n * inv(121666n));
+const SQRT_M1 = powm(2n, (P - 1n) / 4n);
+function ptAdd(a, b) {
+  const A = mod((a[1] - a[0]) * (b[1] - b[0])), B = mod((a[1] + a[0]) * (b[1] + b[0]));
+  const C = mod(2n * a[3] * b[3] * D), DD = mod(2n * a[2] * b[2]);
+  const E = B - A, F = DD - C, G = DD + C, H = B + A;
+  return [mod(E * F), mod(G * H), mod(F * G), mod(E * H)];
+}
+function ptMul(s, pt) { let r = [0n, 1n, 1n, 0n]; while (s > 0n) { if (s & 1n) r = ptAdd(r, pt); pt = ptAdd(pt, pt); s >>= 1n; } return r; }
+function recoverX(y, sign) {
+  if (y >= P) return null;
+  const x2 = mod((y * y - 1n) * inv(D * y * y + 1n));
+  if (x2 === 0n) return sign ? null : 0n;
+  let x = powm(x2, (P + 3n) / 8n);
+  if (mod(x * x - x2) !== 0n) x = mod(x * SQRT_M1);
+  if (mod(x * x - x2) !== 0n) return null;
+  if (Number(x & 1n) !== sign) x = P - x;
+  return x;
+}
+const GY = mod(4n * inv(5n)), GX = recoverX(GY, 0), BASE = [GX, GY, 1n, mod(GX * GY)];
+function leInt(b) { let r = 0n; for (let i = b.length - 1; i >= 0; i--) r = (r << 8n) | BigInt(b[i]); return r; }
+function decompress(b) {
+  let y = leInt(b); const sign = Number(y >> 255n); y &= (1n << 255n) - 1n;
+  const x = recoverX(y, sign); return x === null ? null : [x, y, 1n, mod(x * y)];
+}
+function ptEq(a, b) { return mod(a[0] * b[2] - b[0] * a[2]) === 0n && mod(a[1] * b[2] - b[1] * a[2]) === 0n; }
+async function edVerify(pub, msg, sig) {
+  if (pub.length !== 32 || sig.length !== 64) return false;
+  const A = decompress(pub), R = decompress(sig.slice(0, 32));
+  if (!A || !R) return false;
+  const s = leInt(sig.slice(32)); if (s >= Q) return false;
+  const buf = new Uint8Array(64 + msg.length);
+  buf.set(sig.slice(0, 32), 0); buf.set(pub, 32); buf.set(msg, 64);
+  const h = mod(leInt(new Uint8Array(await crypto.subtle.digest("SHA-512", buf))), Q);
+  return ptEq(ptMul(s, BASE), ptAdd(R, ptMul(h, A)));
+}
+function b64uDec(s) {
+  s = s.replace(/-/g, "+").replace(/_/g, "/"); while (s.length % 4) s += "=";
+  return Uint8Array.from(atob(s), c => c.charCodeAt(0));
+}
+function hexBytes(h) { const a = new Uint8Array(h.length / 2); for (let i = 0; i < a.length; i++) a[i] = parseInt(h.substr(i * 2, 2), 16); return a; }
+async function fetchRevoked() {
+  try {
+    const r = await fetch("revoked.json?t=" + Date.now(), { cache: "no-store" });
+    if (!r.ok) throw new Error();
+    const j = await r.json();
+    const list = Array.isArray(j.revoked) ? j.revoked.map(String) : [];
+    localStorage.setItem(LS_REV, JSON.stringify(list));
+    return list;
+  } catch (e) {
+    try { return JSON.parse(localStorage.getItem(LS_REV) || "[]"); } catch (_) { return []; }
+  }
+}
+async function checkLicense(key) {
+  key = (key || "").replace(/\s+/g, "");
+  const BAD = "라이선스 키 형식이 올바르지 않아요.";
+  const parts = key.split(".");
+  if (parts.length !== 2 || !parts[0] || !parts[1]) return { ok: false, msg: BAD };
+  let payload, sig;
+  try { payload = b64uDec(parts[0]); sig = b64uDec(parts[1]); } catch (e) { return { ok: false, msg: BAD }; }
+  if (!window.LICENSE_PUBLIC_KEY) return { ok: false, msg: "설정 파일(license-config.js)을 찾을 수 없어요." };
+  if (!window.crypto || !crypto.subtle) return { ok: false, msg: "https:// 주소로 접속해 주세요." };
+  let valid = false;
+  try { valid = await edVerify(hexBytes(window.LICENSE_PUBLIC_KEY), payload, sig); } catch (e) { valid = false; }
+  if (!valid) return { ok: false, msg: "유효하지 않은 라이선스 키예요." };
+  const id = new TextDecoder().decode(payload).split("|")[0];
+  const revoked = await fetchRevoked();
+  if (revoked.includes(id)) return { ok: false, msg: "사용이 중지된 라이선스예요. 판매자에게 문의해 주세요." };
+  return { ok: true, id, key };
+}
+
+
+/* ---- 기기 1대 인증: 키 하나는 "마지막으로 인증한 기기"에서만 사용 ---- */
+const LOCK_API = "https://license-lock.devmake.workers.dev/";
+const LOCK_P = "menucost";
+const LS_TOK = LS_LIC + "_device";
+let appStarted = false, lockId = null, lastLockCheck = 0;
+const MOVED_MSG = "다른 기기에서 이 키로 인증해서 여기서는 사용이 멈췄어요. 이 기기에서 계속 쓰려면 [확인]을 누르세요. (입력한 데이터는 그대로 있어요)";
+async function lockCall(path, body) {
+  const r = await fetch(LOCK_API + path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  return await r.json();
+}
+async function lockActivate(key) {
+  try {
+    const j = await lockCall("activate", { p: LOCK_P, key });
+    if (j.ok && j.token) { localStorage.setItem(LS_TOK, j.token); return { ok: true }; }
+    return { ok: false, msg: j.msg || "기기 인증에 실패했어요." };
+  } catch (e) { return { ok: false, msg: "인증 서버에 연결할 수 없어요. 인터넷 연결을 확인하고 다시 시도해 주세요." }; }
+}
+async function lockCheck(id) {
+  const t = localStorage.getItem(LS_TOK);
+  if (!t) return "none";
+  try { const j = await lockCall("check", { p: LOCK_P, id, token: t }); return j.ok ? "ok" : (j.reason || "moved"); }
+  catch (e) { return "ok"; } /* 서버 연결 실패 시에는 잠그지 않음 */
+}
+function lockOut(msg) { $("keyInput").value = localStorage.getItem(LS_LIC) || ""; showGate(msg); $("freeBox").classList.add("hidden"); }
+function lockWatch(id) {
+  lockId = id;
+  const run = async () => {
+    if (document.hidden || Date.now() - lastLockCheck < 60000) return;
+    lastLockCheck = Date.now();
+    if (await lockCheck(lockId) === "moved") lockOut(MOVED_MSG);
+  };
+  document.addEventListener("visibilitychange", run);
+  window.addEventListener("focus", run);
+  setInterval(run, 5 * 60000);
+}
+
+const $ = id => document.getElementById(id);
+function showGate(msg) { $("app").classList.add("hidden"); $("gate").classList.remove("hidden"); $("gateMsg").textContent = msg || ""; }
+async function submitKey() {
+  $("keyBtn").disabled = true; $("gateMsg").style.color = "#777"; $("gateMsg").textContent = "확인 중…";
+  const r = await checkLicense($("keyInput").value);
+  if (!r.ok) { $("keyBtn").disabled = false; $("gateMsg").style.color = ""; $("gateMsg").textContent = r.msg; return; }
+  $("gateMsg").textContent = "이 기기를 인증하는 중…";
+  const a = await lockActivate(r.key);
+  $("keyBtn").disabled = false; $("gateMsg").style.color = "";
+  if (!a.ok) { $("gateMsg").textContent = a.msg; return; }
+  localStorage.setItem(LS_LIC, r.key);
+  if (appStarted) { location.reload(); return; }
+  appStarted = true; lastLockCheck = Date.now(); lockWatch(r.id); startApp(r.id);
+}
+$("keyBtn").onclick = submitKey;
+$("keyInput").addEventListener("keydown", e => { if (e.key === "Enter") submitKey(); });
+
+/* ---- 무료판: 키 없이 기능 제한으로 사용 (데이터는 정식판과 같은 저장소) ---- */
+const LS_FREE = "mc_free_v1", FREE_MAX = 5, BUY_URL = "https://createuseryy.github.io/?from=menucost";
+let FREE = false;
+document.querySelectorAll(".buyLink").forEach(a => a.href = BUY_URL);
+function updateFreeUI() {
+  $("freeBar").classList.toggle("hidden", !FREE);
+  $("bLogout").classList.toggle("hidden", FREE);
+  if (FREE) $("freeCnt").textContent = DB.menus.length;
+}
+function upsell(msg) {
+  if (confirm(msg + "\n\n정식판(5,000원) 구매 안내 페이지를 열까요?\n이미 키가 있다면 [취소] 후 위쪽 [라이선스 키 입력]을 눌러 주세요.")) window.open(BUY_URL, "_blank", "noopener");
+}
+function startFree() { FREE = true; appStarted = true; startApp("무료판 (라이선스 없음)"); }
+$("freeBtn").onclick = () => {
+  localStorage.setItem(LS_FREE, "1");
+  if (appStarted) { $("gate").classList.add("hidden"); $("app").classList.remove("hidden"); return; }
+  startFree();
+};
+$("freeKey").onclick = () => { $("keyInput").value = ""; $("freeBox").classList.remove("hidden"); showGate(""); };
+
+async function boot() {
+  const k = localStorage.getItem(LS_LIC);
+  if (!k) return localStorage.getItem(LS_FREE) ? startFree() : showGate("");
+  const r = await checkLicense(k);
+  if (r.ok) {
+    const s = await lockCheck(r.id);
+    if (s === "none") return lockOut("이 기기 인증이 필요해요. [확인]을 눌러 주세요.");
+    if (s === "moved") return lockOut(MOVED_MSG);
+    appStarted = true; lastLockCheck = Date.now(); lockWatch(r.id); return startApp(r.id);
+  }
+  localStorage.removeItem(LS_LIC);
+  showGate(r.msg);
+}
+
+/* =====================================================================
+   2. 데이터 · 계산
+   ===================================================================== */
+const UNITS = { g: ["g", 1], kg: ["g", 1000], ml: ["ml", 1], L: ["ml", 1000], "개": ["개", 1] };
+const DAY = 86400000;
+const today = () => { const t = new Date(); return new Date(t.getTime() - t.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const num = v => { const n = parseFloat(String(v == null ? "" : v).replace(/,/g, "")); return isFinite(n) ? n : 0; };
+const won = n => Math.round(n).toLocaleString("ko-KR") + "원";
+const pct = x => (x * 100).toFixed(1) + "%";
+const ucFmt = (uc, u) => (uc < 1 ? uc.toFixed(2) : uc < 100 ? uc.toFixed(1) : Math.round(uc).toLocaleString("ko-KR")) + "원/" + u;
+function toast(t) { const e = $("toast"); e.textContent = t; e.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove("on"), 1800); }
+
+function newDB() { return { v: 1, store: "", target: 30, vat: "incl", card: 0, dlv: 15, fixed: 0, days: 26, seq: 1, ings: [], menus: [] }; }
+let DB = newDB();
+function loadDB() {
+  let d = null;
+  try { d = JSON.parse(localStorage.getItem(LS_DATA) || "null"); } catch (e) { d = null; }
+  DB = Object.assign(newDB(), d && Array.isArray(d.menus) && Array.isArray(d.ings) ? d : {});
+}
+function saveDB() { try { localStorage.setItem(LS_DATA, JSON.stringify(DB)); } catch (e) { alert("브라우저 저장 공간이 부족해요. 백업 파일을 저장한 뒤 정리해 주세요."); } if (FREE) updateFreeUI(); }
+const uid = p => p + Date.now().toString(36) + (DB.seq++).toString(36);
+const ingById = id => DB.ings.find(i => i.id === id);
+const baseU = i => (UNITS[i.unit] || UNITS.g)[0];
+function unitCost(i) {
+  const u = UNITS[i.unit] || UNITS.g;
+  const amt = num(i.amt) * u[1] * ((num(i.yield) || 100) / 100);
+  return amt > 0 ? num(i.price) / amt : 0;
+}
+const netP = p => DB.vat === "excl" ? p / 1.1 : p;
+function suggest(cost) {
+  const t = num(DB.target) / 100; if (!cost || t <= 0) return 0;
+  let p = cost / t; if (DB.vat === "excl") p *= 1.1;
+  return Math.ceil(p / 100) * 100;
+}
+/* adj: 재료 가격 배율 {재료id: 1.1} 또는 {all: 1.1} (시뮬레이션용) */
+function calc(m, adj) {
+  const rows = []; let ing = 0;
+  for (const it of m.items || []) {
+    const i = ingById(it.ing); if (!i) continue;
+    let uc = unitCost(i);
+    if (adj) uc *= (adj.all != null ? adj.all : (adj[i.id] != null ? adj[i.id] : 1));
+    const c = uc * num(it.qty); ing += c; rows.push({ i, qty: num(it.qty), uc, c });
+  }
+  const cost = ing + num(m.extra), price = num(m.price), base = netP(price);
+  const rate = base > 0 ? cost / base : 0;
+  const margin = base - cost - price * num(DB.card) / 100;
+  const dp = num(m.dprice) || price, dcost = cost + num(m.pack), dfee = dp * num(DB.dlv) / 100;
+  const dmargin = netP(dp) - dcost - dfee;
+  return { rows, ing, cost, price, base, rate, margin, dp, dcost, dfee, dmargin, sug: suggest(cost), sold: num(m.sold) };
+}
+const rcls = r => r * 100 <= num(DB.target) ? "ok" : r * 100 <= num(DB.target) + 5 ? "warn" : "bad";
+const rateTag = r => `<span class="rate ${rcls(r)}">${pct(r)}</span>`;
+const sgn = n => `<span class="${n < 0 ? "red" : ""}">${won(n)}</span>`;
+const usedIn = id => DB.menus.filter(m => (m.items || []).some(it => it.ing === id));
+function catOptions(sel, list, label) {
+  const cur = sel.value, cats = [...new Set(list.map(x => x.cat).filter(Boolean))].sort();
+  sel.innerHTML = `<option value="">${label}</option>` + cats.map(c => `<option${c === cur ? " selected" : ""}>${esc(c)}</option>`).join("");
+}
+
+/* =====================================================================
+   3. 메뉴 원가 탭
+   ===================================================================== */
+function menuRows() {
+  const q = $("mQ").value.trim().toLowerCase(), cat = $("mCat").value, sort = $("mSort").value;
+  let L = DB.menus.filter(m => (!cat || m.cat === cat) && (!q || (m.name + " " + (m.cat || "")).toLowerCase().includes(q))).map(m => ({ m, r: calc(m) }));
+  const by = { name: (a, b) => a.m.name.localeCompare(b.m.name), rateD: (a, b) => b.r.rate - a.r.rate, rateA: (a, b) => a.r.rate - b.r.rate,
+    marginA: (a, b) => a.r.margin - b.r.margin, marginD: (a, b) => b.r.margin - a.r.margin, cat: (a, b) => (a.m.cat || "힣").localeCompare(b.m.cat || "힣") || a.m.name.localeCompare(b.m.name) };
+  return L.sort(by[sort] || by.name);
+}
+function renderMenus() {
+  catOptions($("mCat"), DB.menus, "전체 분류");
+  const all = DB.menus.map(m => calc(m)).filter(r => r.price > 0);
+  const avg = all.length ? all.reduce((s, r) => s + r.rate, 0) / all.length : 0;
+  const over = all.filter(r => r.rate * 100 > num(DB.target));
+  const worst = DB.menus.map(m => ({ m, r: calc(m) })).filter(x => x.r.price > 0).sort((a, b) => b.r.rate - a.r.rate)[0];
+  const sold = all.reduce((s, r) => s + r.sold, 0);
+  const profit = all.reduce((s, r) => s + r.sold * r.margin, 0);
+  $("mCards").innerHTML = `
+    <div class="card"><div class="l">등록 메뉴</div><div class="v">${DB.menus.length}개</div><div class="s">재료 ${DB.ings.length}가지</div></div>
+    <div class="card"><div class="l">평균 원가율 (목표 ${num(DB.target)}%)</div><div class="v ${all.length ? (rcls(avg) === "bad" ? "red" : rcls(avg) === "warn" ? "orange" : "green") : ""}">${all.length ? pct(avg) : "-"}</div><div class="s">${DB.vat === "excl" ? "부가세 뺀 판매가 기준" : "판매가 기준"}</div></div>
+    <div class="card"><div class="l">목표 원가율 넘는 메뉴</div><div class="v ${over.length ? "red" : "green"}">${over.length}개</div><div class="s">${worst ? "가장 높음: " + esc(worst.m.name) + " " + pct(worst.r.rate) : "&nbsp;"}</div></div>
+    <div class="card"><div class="l">월 예상 마진 (매장 기준)</div><div class="v">${sold ? won(profit) : "-"}</div><div class="s">${sold ? "월 판매량 " + sold.toLocaleString() + "개 기준" : "메뉴에 월 판매량을 넣으면 계산돼요"}</div></div>`;
+  const L = menuRows();
+  if (!DB.menus.length) {
+    $("mTable").innerHTML = `<tr><td class="empty">아직 메뉴가 없어요.<br>① <b>재료 단가</b> 탭에서 재료 구입가를 넣고 → ② <b>+ 메뉴 추가</b>에서 재료와 사용량을 고르면 원가가 자동 계산돼요.<br>먼저 둘러보려면 설정 탭의 <b>예시 데이터 넣기</b>를 눌러 보세요.</td></tr>`;
+    return;
+  }
+  let h = `<tr><th>메뉴</th><th>분류</th><th>판매가</th><th>원가</th><th>원가율</th><th>매장 마진</th><th>배달 마진</th><th>목표 맞춤 가격</th><th>월 판매</th></tr>`;
+  for (const { m, r } of L) {
+    const gap = r.sug - r.price;
+    h += `<tr class="click" data-id="${m.id}"><td><b>${esc(m.name)}</b>${(m.items || []).length ? "" : ' <span class="tag">레시피 없음</span>'}</td><td>${m.cat ? `<span class="tag">${esc(m.cat)}</span>` : ""}</td>
+      <td class="n">${won(r.price)}</td><td class="n">${won(r.cost)}</td><td class="c">${r.price ? rateTag(r.rate) : "-"}</td>
+      <td class="n">${sgn(r.margin)}</td><td class="n">${num(m.dprice) || num(m.pack) || num(DB.dlv) ? sgn(r.dmargin) : "-"}</td>
+      <td class="n">${r.sug ? won(r.sug) + (r.price && gap > 0 ? ` <span class="red">(+${gap.toLocaleString()})</span>` : "") : "-"}</td><td class="n">${r.sold ? r.sold.toLocaleString() : ""}</td></tr>`;
+  }
+  if (!L.length) h += `<tr><td colspan="9" class="empty">검색 결과가 없어요.</td></tr>`;
+  $("mTable").innerHTML = h;
+}
+$("mTable").onclick = e => { const tr = e.target.closest("tr[data-id]"); if (tr) openMenu(tr.dataset.id); };
+["mQ", "mCat", "mSort"].forEach(id => $(id).addEventListener("input", renderMenus));
+$("mAdd").onclick = () => {
+  if (FREE && DB.menus.length >= FREE_MAX) return upsell(`무료판은 메뉴를 ${FREE_MAX}개까지 등록할 수 있어요.\n정식판 키를 넣으면 지금까지 입력한 내용 그대로 무제한으로 이어서 쓸 수 있어요.`);
+  openMenu(null);
+};
+
+/* ---- 메뉴 편집 창 ---- */
+let ED = null;
+function ingOpts(sel) {
+  return `<option value="">재료 선택</option>` + [...DB.ings].sort((a, b) => a.name.localeCompare(b.name))
+    .map(i => `<option value="${i.id}"${i.id === sel ? " selected" : ""}>${esc(i.name)} (${ucFmt(unitCost(i), baseU(i))})</option>`).join("");
+}
+function openMenu(id) {
+  const m = id ? DB.menus.find(x => x.id === id) : null;
+  ED = m ? JSON.parse(JSON.stringify(m)) : { id: null, name: "", cat: "", price: "", dprice: "", pack: "", extra: "", sold: "", memo: "", items: [{ ing: "", qty: "" }] };
+  if (!ED.items.length) ED.items.push({ ing: "", qty: "" });
+  const cats = [...new Set(DB.menus.map(x => x.cat).filter(Boolean))];
+  $("mBody").className = "mbox";
+  $("mBody").innerHTML = `<h3>${m ? "메뉴 수정" : "새 메뉴"}</h3>
+    <div class="f4">
+      <label class="f">메뉴 이름 *<input id="eName" value="${esc(ED.name)}" placeholder="예: 카페라떼"></label>
+      <label class="f">분류<input id="eCat" value="${esc(ED.cat)}" list="eCats" placeholder="예: 커피"><datalist id="eCats">${cats.map(c => `<option value="${esc(c)}">`).join("")}</datalist></label>
+      <label class="f">매장 판매가 (원) *<input id="ePrice" type="number" class="num" value="${esc(ED.price)}"></label>
+      <label class="f">월 판매량 (개, 선택)<input id="eSold" type="number" class="num" value="${esc(ED.sold)}" placeholder="분석용"></label>
+      <label class="f">배달 판매가 (비우면 매장가)<input id="eDprice" type="number" class="num" value="${esc(ED.dprice)}"></label>
+      <label class="f">배달 포장비 (용기·봉투 등)<input id="ePack" type="number" class="num" value="${esc(ED.pack)}"></label>
+      <label class="f">기타 원가 (가스·소모품 등, 1개당)<input id="eExtra" type="number" class="num" value="${esc(ED.extra)}"></label>
+      <label class="f">메모<input id="eMemo" value="${esc(ED.memo)}"></label>
+    </div>
+    <div class="panel" style="margin:4px 0 0">
+      <h2>레시피 (1인분에 들어가는 재료)</h2>
+      <div class="wrapx"><table class="list rcp"><thead><tr><th>재료</th><th>사용량</th><th>단위</th><th>단가</th><th>원가</th><th></th></tr></thead><tbody id="eRows"></tbody></table></div>
+      <div class="btns" style="margin-top:8px"><button class="ghost sm" id="eAddRow">+ 재료 줄 추가</button></div>
+      <div class="qadd">
+        <label class="f" style="margin:0">목록에 없는 재료 바로 등록<input id="qName" placeholder="재료 이름"></label>
+        <label class="f" style="margin:0">구입가 (원)<input id="qPrice" type="number" class="num"></label>
+        <label class="f" style="margin:0">구입량<input id="qAmt" type="number" class="num"></label>
+        <label class="f" style="margin:0">단위<select id="qUnit">${Object.keys(UNITS).map(u => `<option>${u}</option>`).join("")}</select></label>
+        <button class="ghost" id="qAdd">등록 후 추가</button>
+      </div>
+    </div>
+    <div class="kv" id="eSum"></div>
+    <div class="btns">
+      <button id="eSave">저장</button>
+      <button class="ghost" id="eClose">닫기</button>
+      <span class="sp"></span>
+      ${m ? `<button class="ghost" id="ePrint">레시피 카드 인쇄</button><button class="ghost" id="eCopy">복제</button><button class="danger" id="eDel">삭제</button>` : ""}
+    </div>`;
+  $("modal").classList.remove("hidden");
+  drawRows(); updSum();
+  const bind = (el, k) => $(el).addEventListener("input", () => { ED[k] = $(el).value; updSum(); });
+  bind("eName", "name"); bind("eCat", "cat"); bind("ePrice", "price"); bind("eSold", "sold"); bind("eDprice", "dprice"); bind("ePack", "pack"); bind("eExtra", "extra"); bind("eMemo", "memo");
+  $("eAddRow").onclick = () => { ED.items.push({ ing: "", qty: "" }); drawRows(); updSum(); };
+  $("qAdd").onclick = quickIng;
+  $("eSave").onclick = saveMenu;
+  $("eClose").onclick = closeModal;
+  if (m) {
+    $("ePrint").onclick = () => { if (FREE) return upsell("인쇄는 정식판에서 쓸 수 있어요."); printRecipe(ED); };
+    $("eCopy").onclick = () => {
+      if (FREE && DB.menus.length >= FREE_MAX) return upsell(`무료판은 메뉴를 ${FREE_MAX}개까지 등록할 수 있어요.`);
+      const c = JSON.parse(JSON.stringify(m)); c.id = uid("m"); c.name = m.name + " (복사)"; DB.menus.push(c); saveDB(); renderMenus(); openMenu(c.id); toast("복제했어요");
+    };
+    $("eDel").onclick = () => { if (!confirm(`"${m.name}" 메뉴를 삭제할까요?`)) return; DB.menus = DB.menus.filter(x => x.id !== m.id); saveDB(); closeModal(); renderAll(); toast("삭제했어요"); };
+  }
+  if (!m) $("eName").focus();
+}
+function drawRows() {
+  $("eRows").innerHTML = ED.items.map((it, k) => `<tr data-k="${k}"><td><select class="ri">${ingOpts(it.ing)}</select></td>
+    <td><input class="rq num" type="number" step="any" value="${esc(it.qty)}"></td><td class="c ru"></td><td class="n ruc"></td><td class="n rc"></td>
+    <td class="b"><button class="sm danger rx" title="줄 삭제">✕</button></td></tr>`).join("");
+}
+function updSum() {
+  [...$("eRows").children].forEach(tr => {
+    const it = ED.items[+tr.dataset.k], i = ingById(it.ing);
+    tr.querySelector(".ru").textContent = i ? baseU(i) : "";
+    tr.querySelector(".ruc").textContent = i ? ucFmt(unitCost(i), baseU(i)) : "";
+    tr.querySelector(".rc").textContent = i ? won(unitCost(i) * num(it.qty)) : "";
+  });
+  const r = calc(ED);
+  $("eSum").innerHTML = `<div>재료비 + 기타<b>${won(r.cost)}</b></div>
+    <div>원가율 (목표 ${num(DB.target)}%)<b>${r.price ? rateTag(r.rate) : "-"}</b></div>
+    <div>매장 마진 (1개)<b>${sgn(r.margin)}</b></div>
+    <div>배달 마진 (1개)<b>${sgn(r.dmargin)}</b></div>
+    <div>목표 원가율 맞춤 가격<b>${r.sug ? won(r.sug) : "-"}</b></div>
+    <div>배달 수수료 (1개)<b>${won(r.dfee)}</b></div>
+    <div>재료비만<b>${won(r.ing)}</b></div>
+    <div>월 예상 마진<b>${r.sold ? sgn(r.sold * r.margin) : "-"}</b></div>`;
+}
+$("mBody").addEventListener("input", e => {
+  const tr = e.target.closest("#eRows tr"); if (!tr || !ED) return;
+  const it = ED.items[+tr.dataset.k];
+  if (e.target.classList.contains("ri")) it.ing = e.target.value;
+  if (e.target.classList.contains("rq")) it.qty = e.target.value;
+  updSum();
+});
+$("mBody").addEventListener("click", e => {
+  if (!e.target.classList.contains("rx") || !ED) return;
+  ED.items.splice(+e.target.closest("tr").dataset.k, 1);
+  if (!ED.items.length) ED.items.push({ ing: "", qty: "" });
+  drawRows(); updSum();
+});
+function quickIng() {
+  const name = $("qName").value.trim(), price = num($("qPrice").value), amt = num($("qAmt").value);
+  if (!name || !price || !amt) return alert("재료 이름, 구입가, 구입량을 모두 넣어 주세요.");
+  if (DB.ings.some(i => i.name === name) && !confirm(`"${name}" 재료가 이미 있어요. 그래도 새로 등록할까요?`)) return;
+  const i = { id: uid("i"), name, cat: "", price, amt, unit: $("qUnit").value, yield: 100, memo: "", hist: [] };
+  i.hist.push({ d: today(), uc: unitCost(i) });
+  DB.ings.push(i); saveDB();
+  const empty = ED.items.find(x => !x.ing);
+  if (empty) empty.ing = i.id; else ED.items.push({ ing: i.id, qty: "" });
+  drawRows(); updSum(); $("qName").value = $("qPrice").value = $("qAmt").value = "";
+  toast(`"${name}" 재료를 등록했어요. 사용량을 넣어 주세요`);
+}
+function saveMenu() {
+  ED.name = ED.name.trim();
+  if (!ED.name) { alert("메뉴 이름을 넣어 주세요."); return $("eName").focus(); }
+  if (!num(ED.price)) { alert("판매가를 넣어 주세요."); return $("ePrice").focus(); }
+  const items = ED.items.filter(it => it.ing).map(it => ({ ing: it.ing, qty: num(it.qty) }));
+  const rec = { id: ED.id, name: ED.name, cat: (ED.cat || "").trim(), price: num(ED.price), dprice: num(ED.dprice) || "", pack: num(ED.pack) || "", extra: num(ED.extra) || "", sold: num(ED.sold) || "", memo: ED.memo || "", items };
+  if (rec.id) { const k = DB.menus.findIndex(x => x.id === rec.id); DB.menus[k] = rec; }
+  else {
+    if (FREE && DB.menus.length >= FREE_MAX) return upsell(`무료판은 메뉴를 ${FREE_MAX}개까지 등록할 수 있어요.`);
+    rec.id = uid("m"); DB.menus.push(rec);
+  }
+  saveDB(); closeModal(); renderAll(); toast("저장했어요");
+}
+function closeModal() { $("modal").classList.add("hidden"); $("mBody").innerHTML = ""; ED = null; }
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("modal").classList.contains("hidden")) closeModal(); });
+
+/* =====================================================================
+   4. 재료 단가 탭
+   ===================================================================== */
+function lastChange(i) {
+  const h = i.hist || []; if (h.length < 2) return "";
+  const a = h[h.length - 2].uc, b = h[h.length - 1].uc; if (!a) return "";
+  const p = (b / a - 1) * 100;
+  return `<span class="${p > 0 ? "red" : "green"}">${p > 0 ? "▲" : "▼"}${Math.abs(p).toFixed(1)}%</span> <span class="muted">${h[h.length - 1].d.slice(5).replace("-", "/")}</span>`;
+}
+function renderIngs() {
+  catOptions($("iCat"), DB.ings, "전체 분류");
+  const q = $("iQ").value.trim().toLowerCase(), cat = $("iCat").value;
+  const L = DB.ings.filter(i => (!cat || i.cat === cat) && (!q || (i.name + " " + (i.cat || "") + " " + (i.memo || "")).toLowerCase().includes(q)))
+    .sort((a, b) => (a.cat || "힣").localeCompare(b.cat || "힣") || a.name.localeCompare(b.name));
+  if (!DB.ings.length) { $("iTable").innerHTML = `<tr><td class="empty">아직 재료가 없어요. <b>+ 재료 추가</b>로 구입가와 구입량을 넣어 주세요.<br>예) 원두 25,000원 / 1kg → 1g당 25원</td></tr>`; return; }
+  let h = `<tr><th>재료</th><th>분류</th><th>구입가</th><th>구입량</th><th>수율</th><th>단가</th><th>쓰는 메뉴</th><th>최근 변동</th><th>메모·거래처</th></tr>`;
+  for (const i of L) {
+    const u = usedIn(i.id);
+    h += `<tr class="click" data-id="${i.id}"><td><b>${esc(i.name)}</b></td><td>${i.cat ? `<span class="tag">${esc(i.cat)}</span>` : ""}</td>
+      <td class="n">${won(num(i.price))}</td><td class="n">${num(i.amt).toLocaleString()}${esc(i.unit)}</td><td class="n">${num(i.yield) || 100}%</td>
+      <td class="n"><b>${ucFmt(unitCost(i), baseU(i))}</b></td><td class="c" title="${esc(u.map(m => m.name).join(", "))}">${u.length || ""}</td>
+      <td class="c">${lastChange(i)}</td><td>${esc(i.memo)}</td></tr>`;
+  }
+  if (!L.length) h += `<tr><td colspan="9" class="empty">검색 결과가 없어요.</td></tr>`;
+  $("iTable").innerHTML = h;
+}
+$("iTable").onclick = e => { const tr = e.target.closest("tr[data-id]"); if (tr) openIng(tr.dataset.id); };
+["iQ", "iCat"].forEach(id => $(id).addEventListener("input", renderIngs));
+$("iAdd").onclick = () => openIng(null);
+
+function openIng(id) {
+  const i = id ? ingById(id) : null;
+  const v = i || { name: "", cat: "", price: "", amt: "", unit: "g", yield: 100, memo: "" };
+  const cats = [...new Set(DB.ings.map(x => x.cat).filter(Boolean))];
+  $("mBody").className = "mbox sm";
+  $("mBody").innerHTML = `<h3>${i ? "재료 수정" : "새 재료"}</h3>
+    <div class="f2">
+      <label class="f">재료 이름 *<input id="gName" value="${esc(v.name)}" placeholder="예: 우유"></label>
+      <label class="f">분류<input id="gCat" value="${esc(v.cat)}" list="gCats" placeholder="예: 유제품"><datalist id="gCats">${cats.map(c => `<option value="${esc(c)}">`).join("")}</datalist></label>
+      <label class="f">구입가 (원) *<input id="gPrice" type="number" class="num" value="${esc(v.price)}"></label>
+      <div class="f2" style="gap:6px"><label class="f">구입량 *<input id="gAmt" type="number" step="any" class="num" value="${esc(v.amt)}"></label>
+        <label class="f">단위<select id="gUnit">${Object.keys(UNITS).map(u => `<option${u === v.unit ? " selected" : ""}>${u}</option>`).join("")}</select></label></div>
+      <label class="f">수율 (%) · 손질 후 쓰는 비율<input id="gYield" type="number" class="num" value="${esc(v.yield)}"></label>
+      <label class="f">메모 · 거래처<input id="gMemo" value="${esc(v.memo)}"></label>
+    </div>
+    <div class="info" id="gInfo"></div>
+    <div id="gUsed"></div>
+    <div class="btns"><button id="gSave">저장</button><button class="ghost" id="gClose">닫기</button><span class="sp"></span>${i ? `<button class="danger" id="gDel">삭제</button>` : ""}</div>`;
+  $("modal").classList.remove("hidden");
+  const read = () => ({ id: i ? i.id : "", name: $("gName").value.trim(), cat: $("gCat").value.trim(), price: num($("gPrice").value), amt: num($("gAmt").value), unit: $("gUnit").value, yield: num($("gYield").value) || 100, memo: $("gMemo").value.trim() });
+  const upd = () => {
+    const t = read(), uc = unitCost(t), u = baseU(t);
+    $("gInfo").innerHTML = uc ? `단가 <b>${ucFmt(uc, u)}</b> · ${u === "개" ? "" : "100" + u + "당 " + won(uc * 100) + " · "}${i && unitCost(i) && Math.abs(uc - unitCost(i)) > 1e-9 ? `기존보다 <b class="${uc > unitCost(i) ? "red" : "green"}">${uc > unitCost(i) ? "+" : ""}${((uc / unitCost(i) - 1) * 100).toFixed(1)}%</b>` : "구입가·구입량을 고치면 아래 메뉴 원가가 바로 다시 계산돼요"}` : "구입가와 구입량을 넣으면 단가가 계산돼요.";
+    if (!i) return;
+    const ms = usedIn(i.id);
+    if (!ms.length) { $("gUsed").innerHTML = `<p class="hint">아직 이 재료를 쓰는 메뉴가 없어요.</p>`; return; }
+    const f = unitCost(i) ? uc / unitCost(i) : 1;
+    $("gUsed").innerHTML = `<table class="list"><tr><th>이 재료를 쓰는 메뉴</th><th>원가</th><th>원가율</th>${Math.abs(f - 1) > 1e-9 ? "<th>바뀐 뒤 원가율</th>" : ""}</tr>` + ms.map(m => {
+      const a = calc(m), b = calc(m, { [i.id]: f });
+      return `<tr><td>${esc(m.name)}</td><td class="n">${won(b.cost)}</td><td class="c">${rateTag(a.rate)}</td>${Math.abs(f - 1) > 1e-9 ? `<td class="c">${rateTag(b.rate)}</td>` : ""}</tr>`;
+    }).join("") + "</table>";
+  };
+  ["gPrice", "gAmt", "gUnit", "gYield"].forEach(k => $(k).addEventListener("input", upd)); upd();
+  $("gClose").onclick = closeModal;
+  $("gSave").onclick = () => {
+    const t = read();
+    if (!t.name) { alert("재료 이름을 넣어 주세요."); return $("gName").focus(); }
+    if (!t.price || !t.amt) return alert("구입가와 구입량을 넣어 주세요.");
+    if (i && baseU(i) !== baseU(t) && usedIn(i.id).length && !confirm(`단위가 ${baseU(i)} → ${baseU(t)}(으)로 바뀌어요. 메뉴 레시피의 사용량도 새 단위 기준으로 확인해 주세요. 계속할까요?`)) return;
+    const uc = unitCost(t);
+    if (i) {
+      Object.assign(i, t); i.hist = i.hist || [];
+      const last = i.hist[i.hist.length - 1];
+      if (!last || Math.abs(last.uc - uc) > 1e-9) { if (last && last.d === today() && i.hist.length > 1) i.hist.pop(); i.hist.push({ d: today(), uc }); if (i.hist.length > 30) i.hist.shift(); }
+    } else { t.id = uid("i"); t.hist = [{ d: today(), uc }]; DB.ings.push(t); }
+    saveDB(); closeModal(); renderAll(); toast("저장했어요");
+  };
+  if (i) $("gDel").onclick = () => {
+    const ms = usedIn(i.id);
+    if (!confirm(ms.length ? `"${i.name}"은(는) 메뉴 ${ms.length}개(${ms.map(m => m.name).slice(0, 5).join(", ")}${ms.length > 5 ? " 등" : ""})에 쓰이고 있어요. 삭제하면 그 메뉴 레시피에서도 빠져요. 삭제할까요?` : `"${i.name}" 재료를 삭제할까요?`)) return;
+    DB.ings = DB.ings.filter(x => x.id !== i.id);
+    DB.menus.forEach(m => m.items = (m.items || []).filter(it => it.ing !== i.id));
+    saveDB(); closeModal(); renderAll(); toast("삭제했어요");
+  };
+  if (!i) $("gName").focus();
+}
+
+/* =====================================================================
+   5. 분석 탭 (정식판)
+   ===================================================================== */
+let SIM = { ing: "all", p: 10 };
+function renderAna() {
+  if (FREE) {
+    $("anaBody").innerHTML = `<div class="panel lock"><h2 style="justify-content:center">정식판 기능이에요</h2>
+      <p>· <b>메뉴 엔지니어링</b> — 판매량과 마진으로 메뉴를 4가지(효자·박리다매·숨은 보석·정리 후보)로 나눠 줘요<br>
+      · <b>재료값 인상 시뮬레이션</b> — "우유가 10% 오르면?" 메뉴별 원가율과 올려야 할 가격<br>
+      · <b>손익분기 매출</b> — 월 고정비를 넣으면 한 달·하루에 얼마를 팔아야 본전인지<br>
+      · <b>원가율 순위</b> 차트, 원가표·레시피 카드 인쇄, 엑셀용 CSV</p>
+      <button id="anaBuy">정식판 구매 안내 (5,000원)</button></div>`;
+    $("anaBuy").onclick = () => window.open(BUY_URL, "_blank", "noopener");
+    return;
+  }
+  const X = DB.menus.map(m => ({ m, r: calc(m) })).filter(x => x.r.price > 0);
+  if (!X.length) { $("anaBody").innerHTML = `<div class="panel empty">판매가가 있는 메뉴를 먼저 등록해 주세요.</div>`; return; }
+  const T = num(DB.target) / 100;
+  const sold = X.reduce((s, x) => s + x.r.sold, 0);
+  const W = (f) => sold ? X.reduce((s, x) => s + x.r.sold * f(x.r), 0) : 0;
+  const rev = W(r => r.price), cost = W(r => r.cost), mar = W(r => r.margin);
+  const wRate = sold ? cost / W(r => r.base) : X.reduce((s, x) => s + x.r.rate, 0) / X.length;
+  const avgPrice = sold ? rev / sold : X.reduce((s, x) => s + x.r.price, 0) / X.length;
+  let h = `<div class="cards">
+    <div class="card"><div class="l">${sold ? "판매량 반영 원가율" : "평균 원가율"} (목표 ${num(DB.target)}%)</div><div class="v ${rcls(wRate) === "bad" ? "red" : rcls(wRate) === "warn" ? "orange" : "green"}">${pct(wRate)}</div><div class="s">${sold ? "많이 팔리는 메뉴에 가중치" : "월 판매량을 넣으면 더 정확해요"}</div></div>
+    <div class="card"><div class="l">월 예상 매출</div><div class="v">${sold ? won(rev) : "-"}</div><div class="s">${sold ? "월 " + sold.toLocaleString() + "개 · 객단가 " + won(avgPrice) : "&nbsp;"}</div></div>
+    <div class="card"><div class="l">월 재료 원가</div><div class="v">${sold ? won(cost) : "-"}</div><div class="s">기타 원가 포함</div></div>
+    <div class="card"><div class="l">월 예상 마진 (고정비 빼기 전)</div><div class="v">${sold ? won(mar) : "-"}</div><div class="s">매장 판매 기준</div></div></div>`;
+
+  // 원가율 순위
+  const mx = Math.max(T * 1.5, ...X.map(x => x.r.rate));
+  h += `<div class="grid2"><div class="panel"><h2>원가율 순위 <span class="hint" style="margin:0">세로선 = 목표 ${num(DB.target)}%</span></h2>` +
+    X.filter(x => x.r.cost > 0).sort((a, b) => b.r.rate - a.r.rate).map(x => `<div class="hbar"><span title="${esc(x.m.name)}">${esc(x.m.name)}</span>
+      <div class="bar"><i style="width:${Math.min(100, x.r.rate / mx * 100)}%;background:${{ ok: "#6BAF6F", warn: "#E0B341", bad: "#E06A5F" }[rcls(x.r.rate)]}"></i><b style="left:${T / mx * 100}%"></b></div>
+      <span class="v">${pct(x.r.rate)}</span></div>`).join("") + `</div>`;
+
+  // 손익분기
+  const cr = sold ? mar / rev : X.reduce((s, x) => s + x.r.margin / x.r.price, 0) / X.length;
+  const fixed = num(DB.fixed), days = num(DB.days) || 26;
+  const bep = cr > 0 ? fixed / cr : 0;
+  h += `<div class="panel"><h2>손익분기 매출</h2>
+    <div class="f2"><label class="f">월 고정비 (임대료·인건비·공과금·대출이자 등)<input id="aFixed" type="number" class="num" value="${fixed || ""}" placeholder="예: 6000000"></label>
+    <label class="f">한 달 영업일<input id="aDays" type="number" class="num" value="${days}"></label></div>
+    ${fixed ? (cr > 0 ? `<div class="kv" style="grid-template-columns:1fr 1fr">
+      <div>한 달에 이만큼 팔아야 본전<b>${won(bep)}</b></div><div>하루 평균<b>${won(bep / days)}</b></div>
+      <div>하루 판매 개수 (객단가 ${won(avgPrice)})<b>${Math.ceil(bep / days / avgPrice).toLocaleString()}개</b></div>
+      <div>현재 판매량 기준 월 이익<b>${sold ? sgn(mar - fixed) : "-"}</b></div></div>
+      <p class="hint">매출 1만원당 남는 마진 ${won(cr * 10000)} (마진율 ${pct(cr)}) 기준이에요.${sold ? "" : " 메뉴에 월 판매량을 넣으면 실제 판매 비중이 반영돼요."}</p>` : `<p class="red">마진이 0 이하라 손익분기를 계산할 수 없어요. 판매가나 원가를 확인해 주세요.</p>`) : `<p class="hint">월 고정비를 넣으면 계산돼요.</p>`}</div></div>`;
+
+  // 메뉴 엔지니어링
+  h += `<div class="panel"><h2>메뉴 엔지니어링 <span class="hint" style="margin:0">판매량 × 1개당 마진으로 메뉴 나누기</span></h2>`;
+  const S = X.filter(x => x.r.sold > 0);
+  if (S.length < 2) h += `<p class="hint">메뉴 2개 이상에 <b>월 판매량</b>을 넣으면 볼 수 있어요. (메뉴 원가 탭에서 메뉴를 눌러 입력)</p>`;
+  else {
+    const tot = S.reduce((s, x) => s + x.r.sold, 0), popTh = tot / S.length * 0.7, marTh = S.reduce((s, x) => s + x.r.sold * x.r.margin, 0) / tot;
+    const Q = { star: ["효자 메뉴", "잘 팔리고 많이 남음 → 품질 유지, 눈에 잘 띄게"], horse: ["박리다매", "잘 팔리지만 적게 남음 → 원가 줄이기·소폭 가격 인상 검토"],
+      puzzle: ["숨은 보석", "많이 남지만 덜 팔림 → 추천·사진·메뉴판 위치로 홍보"], dog: ["정리 후보", "덜 팔리고 적게 남음 → 리뉴얼하거나 메뉴에서 빼기 검토"] };
+    S.forEach(x => { const p = x.r.sold >= popTh, g = x.r.margin >= marTh; x.q = p && g ? "star" : p ? "horse" : g ? "puzzle" : "dog"; });
+    const sw = 640, sh = 300, pad = 40, mxs = Math.max(...S.map(x => x.r.sold)) * 1.1, mns = 0;
+    const mms = S.map(x => x.r.margin), lo = Math.min(0, ...mms), hi = Math.max(...mms) * 1.1 || 1;
+    const px = v => pad + (v - mns) / (mxs - mns) * (sw - pad - 10), py = v => sh - pad - (v - lo) / (hi - lo) * (sh - pad - 10);
+    const col = { star: "#2E7D32", horse: "#BF9000", puzzle: "#2F5597", dog: "#D93025" };
+    let g = `<svg viewBox="0 0 ${sw} ${sh}" font-size="11" font-family="Malgun Gothic,sans-serif">
+      <rect x="${pad}" y="10" width="${sw - pad - 10}" height="${sh - pad - 10}" fill="#FAFBFD" stroke="#E1E6EF"/>
+      <line x1="${px(popTh)}" y1="10" x2="${px(popTh)}" y2="${sh - pad}" stroke="#999" stroke-dasharray="4 3"/>
+      <line x1="${pad}" y1="${py(marTh)}" x2="${sw - 10}" y2="${py(marTh)}" stroke="#999" stroke-dasharray="4 3"/>
+      <text x="${sw - 14}" y="24" text-anchor="end" fill="#2E7D32">효자 메뉴</text><text x="${pad + 6}" y="24" fill="#2F5597">숨은 보석</text>
+      <text x="${sw - 14}" y="${sh - pad - 6}" text-anchor="end" fill="#BF9000">박리다매</text><text x="${pad + 6}" y="${sh - pad - 6}" fill="#D93025">정리 후보</text>
+      <text x="${(sw + pad) / 2}" y="${sh - 8}" text-anchor="middle" fill="#666">월 판매량 →</text>
+      <text x="12" y="${(sh - pad) / 2}" text-anchor="middle" fill="#666" transform="rotate(-90 12 ${(sh - pad) / 2})">1개당 마진 →</text>`;
+    S.forEach(x => g += `<circle cx="${px(x.r.sold)}" cy="${py(x.r.margin)}" r="6" fill="${col[x.q]}" opacity=".85"><title>${esc(x.m.name)}: ${x.r.sold}개, 마진 ${won(x.r.margin)}</title></circle>
+      <text x="${px(x.r.sold) + 9}" y="${py(x.r.margin) + 4}" fill="#333">${esc(x.m.name)}</text>`);
+    g += `</svg>`;
+    h += `<div class="grid2"><div class="chart">${g}</div><div class="wrapx"><table class="list"><tr><th>구분</th><th>메뉴</th><th>판매</th><th>마진</th></tr>` +
+      ["star", "horse", "puzzle", "dog"].map(k => S.filter(x => x.q === k).sort((a, b) => b.r.sold - a.r.sold).map(x =>
+        `<tr title="${esc(Q[k][1])}"><td><span class="tag q ${k}">${Q[k][0]}</span></td><td>${esc(x.m.name)}</td><td class="n">${x.r.sold.toLocaleString()}</td><td class="n">${sgn(x.r.margin)}</td></tr>`).join("")).join("") +
+      `</table><p class="hint">${Object.values(Q).map(q => `<b>${q[0]}</b>: ${q[1]}`).join("<br>")}<br>기준선: 판매량 = 평균의 70%, 마진 = 판매량 가중 평균 마진(${won(marTh)})</p></div></div>`;
+  }
+  h += `</div>`;
+
+  // 인상 시뮬레이션
+  const used = DB.ings.filter(i => usedIn(i.id).length).sort((a, b) => a.name.localeCompare(b.name));
+  if (SIM.ing !== "all" && !used.some(i => i.id === SIM.ing)) SIM.ing = "all";
+  const adj = SIM.ing === "all" ? { all: 1 + SIM.p / 100 } : { [SIM.ing]: 1 + SIM.p / 100 };
+  const rows = X.map(x => ({ x, b: calc(x.m, adj) })).filter(o => Math.abs(o.b.cost - o.x.r.cost) > 0.005).sort((a, b) => (b.b.cost - b.x.r.cost) - (a.b.cost - a.x.r.cost));
+  const dMonth = rows.reduce((s, o) => s + o.x.r.sold * (o.b.cost - o.x.r.cost), 0);
+  h += `<div class="panel"><h2>재료값 인상 시뮬레이션</h2>
+    <div class="toolbar"><select id="aIng"><option value="all">재료 전체</option>${used.map(i => `<option value="${i.id}"${i.id === SIM.ing ? " selected" : ""}>${esc(i.name)}</option>`).join("")}</select>
+      <span>가격이</span><input id="aP" type="number" class="num" style="width:80px" value="${SIM.p}"><span>% 오르면?</span>
+      ${sold ? `<span class="sp"></span><b>월 원가 ${dMonth >= 0 ? "+" : ""}${won(dMonth)}</b>` : ""}</div>
+    <div class="wrapx"><table class="list"><tr><th>메뉴</th><th>판매가</th><th>원가 지금 → 인상 후</th><th>원가율 지금 → 인상 후</th><th>1개 마진 변화</th><th>목표 원가율 유지하려면</th></tr>` +
+    (rows.length ? rows.map(({ x, b }) => `<tr><td>${esc(x.m.name)}</td><td class="n">${won(x.r.price)}</td><td class="n">${won(x.r.cost)} → <b>${won(b.cost)}</b></td>
+      <td class="c">${rateTag(x.r.rate)} → ${rateTag(b.rate)}</td><td class="n red">${won(b.margin - x.r.margin)}</td>
+      <td class="n">${b.sug > x.r.price ? `<b>${won(b.sug)}</b> <span class="red">(+${(b.sug - x.r.price).toLocaleString()})</span>` : `<span class="green">지금 가격 OK</span>`}</td></tr>`).join("")
+      : `<tr><td colspan="6" class="empty">영향받는 메뉴가 없어요.</td></tr>`) + `</table></div></div>`;
+
+  $("anaBody").innerHTML = h;
+  $("aFixed").onchange = () => { DB.fixed = num($("aFixed").value); saveDB(); renderAna(); };
+  $("aDays").onchange = () => { DB.days = Math.max(1, Math.min(31, num($("aDays").value) || 26)); saveDB(); renderAna(); };
+  $("aIng").onchange = () => { SIM.ing = $("aIng").value; renderAna(); };
+  $("aP").onchange = () => { SIM.p = num($("aP").value); renderAna(); };
+}
+
+/* =====================================================================
+   6. 인쇄 · CSV · 백업
+   ===================================================================== */
+const ttl = () => (DB.store ? DB.store + " " : "");
+function printDoc(html) {
+  $("printArea").innerHTML = `<div class="pr">${html}</div>`;
+  document.body.classList.add("pdoc");
+  window.print();
+  setTimeout(() => document.body.classList.remove("pdoc"), 300);
+}
+$("mPrint").onclick = () => {
+  if (FREE) return upsell("원가표 인쇄는 정식판에서 쓸 수 있어요.");
+  if (!DB.menus.length) return toast("메뉴가 없어요");
+  const L = menuRows();
+  printDoc(`<h1>${esc(ttl())}메뉴 원가표</h1><div class="sub">${today()} · 목표 원가율 ${num(DB.target)}% · ${DB.vat === "excl" ? "부가세 뺀 판매가 기준" : "판매가 기준"}</div>
+    <table><tr><th>분류</th><th>메뉴</th><th>판매가</th><th>원가</th><th>원가율</th><th>매장 마진</th><th>배달 마진</th><th>목표 맞춤 가격</th></tr>` +
+    L.map(({ m, r }) => `<tr><td>${esc(m.cat)}</td><td>${esc(m.name)}</td><td class="n">${won(r.price)}</td><td class="n">${won(r.cost)}</td><td class="n">${pct(r.rate)}</td><td class="n">${won(r.margin)}</td><td class="n">${won(r.dmargin)}</td><td class="n">${won(r.sug)}</td></tr>`).join("") + `</table>`);
+};
+function printRecipe(m) {
+  const r = calc(m);
+  printDoc(`<h1>${esc(m.name)} <span style="font-size:13px;font-weight:normal">레시피 · 원가 카드</span></h1><div class="sub">${esc(ttl())}${esc(m.cat || "")} · ${today()}</div>
+    <table><tr><th>재료</th><th>사용량</th><th>단가</th><th>원가</th></tr>` +
+    r.rows.map(x => `<tr><td>${esc(x.i.name)}</td><td class="n">${x.qty.toLocaleString()}${baseU(x.i)}</td><td class="n">${ucFmt(x.uc, baseU(x.i))}</td><td class="n">${won(x.c)}</td></tr>`).join("") +
+    (num(m.extra) ? `<tr><td>기타 원가</td><td></td><td></td><td class="n">${won(num(m.extra))}</td></tr>` : "") +
+    `<tr class="sum"><td colspan="3">합계 원가</td><td class="n">${won(r.cost)}</td></tr></table>
+    <table><tr><th>판매가</th><td class="n">${won(r.price)}</td><th>원가율</th><td class="n">${pct(r.rate)}</td></tr>
+    <tr><th>매장 마진</th><td class="n">${won(r.margin)}</td><th>배달 마진</th><td class="n">${won(r.dmargin)}</td></tr></table>
+    ${m.memo ? `<div>메모: ${esc(m.memo)}</div>` : ""}`);
+}
+function dl(name, text, type) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+const csvCell = v => { const s = String(v == null ? "" : v); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+const csv = rows => "﻿" + rows.map(r => r.map(csvCell).join(",")).join("\r\n");
+const stamp = () => today().replace(/-/g, "");
+$("mCsv").onclick = () => {
+  if (FREE) return upsell("엑셀용 CSV는 정식판에서 쓸 수 있어요.");
+  const R = [["분류", "메뉴", "판매가", "재료비", "기타원가", "원가", "원가율(%)", "매장마진", "배달판매가", "포장비", "배달마진", "목표맞춤가격", "월판매량", "레시피"]];
+  menuRows().forEach(({ m, r }) => R.push([m.cat, m.name, r.price, Math.round(r.ing), num(m.extra), Math.round(r.cost), (r.rate * 100).toFixed(1), Math.round(r.margin), r.dp, num(m.pack), Math.round(r.dmargin), r.sug, r.sold || "",
+    r.rows.map(x => x.i.name + " " + x.qty + baseU(x.i)).join(" / ")]));
+  dl(`메뉴원가_${stamp()}.csv`, csv(R), "text/csv;charset=utf-8"); toast("CSV를 저장했어요 (엑셀에서 열 수 있어요)");
+};
+$("iCsv").onclick = () => {
+  if (FREE) return upsell("엑셀용 CSV는 정식판에서 쓸 수 있어요.");
+  const R = [["분류", "재료", "구입가", "구입량", "단위", "수율(%)", "단가(원)", "기준단위", "쓰는메뉴", "메모"]];
+  DB.ings.forEach(i => R.push([i.cat, i.name, num(i.price), num(i.amt), i.unit, num(i.yield) || 100, unitCost(i).toFixed(3), baseU(i), usedIn(i.id).map(m => m.name).join(" / "), i.memo]));
+  dl(`재료단가_${stamp()}.csv`, csv(R), "text/csv;charset=utf-8"); toast("CSV를 저장했어요");
+};
+$("sBackup").onclick = () => { dl(`메뉴원가_백업_${stamp()}.json`, JSON.stringify(DB), "application/json"); toast("백업 파일을 저장했어요"); };
+$("sRestore").onclick = () => $("sFile").click();
+$("sFile").onchange = async e => {
+  const f = e.target.files[0]; e.target.value = ""; if (!f) return;
+  let d; try { d = JSON.parse(await f.text()); } catch (x) { return alert("백업 파일을 읽을 수 없어요."); }
+  if (!d || !Array.isArray(d.menus) || !Array.isArray(d.ings)) return alert("이 앱의 백업 파일이 아니에요.");
+  if (FREE && d.menus.length > FREE_MAX) return upsell(`이 백업 파일에는 메뉴가 ${FREE_MAX}개보다 많아서 무료판에서는 불러올 수 없어요.`);
+  if (!confirm(`메뉴 ${d.menus.length}개, 재료 ${d.ings.length}개를 불러올까요?\n지금 데이터는 백업 파일 내용으로 바뀌어요.`)) return;
+  DB = Object.assign(newDB(), d); saveDB(); renderAll(); toast("불러왔어요");
+};
+$("sClear").onclick = () => {
+  if (!confirm("메뉴와 재료를 모두 삭제할까요? 되돌릴 수 없어요. (먼저 백업 파일 저장을 추천해요)")) return;
+  if (!confirm("정말 모두 삭제할까요?")) return;
+  const keep = { store: DB.store, target: DB.target, vat: DB.vat, card: DB.card, dlv: DB.dlv };
+  DB = Object.assign(newDB(), keep); saveDB(); renderAll(); toast("모두 삭제했어요");
+};
+$("sSample").onclick = () => {
+  if ((DB.menus.length || DB.ings.length) && !confirm("예시 데이터를 넣으면 지금 메뉴·재료가 예시로 바뀌어요. 계속할까요?")) return;
+  const I = (name, cat, price, amt, unit, yld, memo) => { const i = { id: uid("i"), name, cat, price, amt, unit, yield: yld || 100, memo: memo || "" }; i.hist = [{ d: today(), uc: unitCost(i) }]; return i; };
+  const ings = [I("원두", "커피", 25000, 1, "kg", 100, "로스터리 A"), I("우유", "유제품", 2900, 1, "L"), I("바닐라 시럽", "시럽", 13000, 1, "L"), I("딸기", "과일", 16000, 1, "kg", 85, "꼭지 제거"),
+    I("설탕", "기타", 2500, 1, "kg"), I("얼음", "기타", 6000, 3, "kg"), I("아이스컵+뚜껑", "포장", 9500, 100, "개"), I("크루아상 생지", "베이커리", 26000, 30, "개"), I("버터", "유제품", 9800, 450, "g")];
+  const id = n => ings.find(i => i.name === n).id;
+  const M = (name, cat, price, sold, items, extra) => ({ id: uid("m"), name, cat, price, dprice: cat === "베이커리" ? price + 300 : price + 500, pack: 250, extra: extra || "", sold, memo: "", items: items.map(([n, q]) => ({ ing: id(n), qty: q })) });
+  DB.ings = ings;
+  DB.menus = [M("아이스 아메리카노", "커피", 4000, 620, [["원두", 20], ["얼음", 180], ["아이스컵+뚜껑", 1]]),
+    M("카페라떼", "커피", 4800, 340, [["원두", 20], ["우유", 220], ["얼음", 150], ["아이스컵+뚜껑", 1]]),
+    M("바닐라라떼", "커피", 5300, 150, [["원두", 20], ["우유", 200], ["바닐라 시럽", 25], ["얼음", 150], ["아이스컵+뚜껑", 1]]),
+    M("생딸기라떼", "음료", 6500, 90, [["딸기", 90], ["우유", 180], ["설탕", 15], ["얼음", 100], ["아이스컵+뚜껑", 1]]),
+    M("버터 크루아상", "베이커리", 3800, 110, [["크루아상 생지", 1], ["버터", 8]], 150)];
+  saveDB(); renderAll(); toast("예시 카페 데이터를 넣었어요");
+};
+function bindSet() {
+  $("sStore").value = DB.store || ""; $("sTarget").value = DB.target; $("sVat").value = DB.vat; $("sCard").value = DB.card; $("sDlv").value = DB.dlv;
+}
+$("sStore").onchange = () => { DB.store = $("sStore").value.trim(); saveDB(); renderAll(); };
+$("sTarget").onchange = () => { DB.target = Math.max(1, Math.min(99, num($("sTarget").value) || 30)); saveDB(); renderAll(); };
+$("sVat").onchange = () => { DB.vat = $("sVat").value; saveDB(); renderAll(); };
+$("sCard").onchange = () => { DB.card = Math.max(0, num($("sCard").value)); saveDB(); renderAll(); };
+$("sDlv").onchange = () => { DB.dlv = Math.max(0, num($("sDlv").value)); saveDB(); renderAll(); };
+$("bLogout").onclick = () => {
+  if (!confirm("이 기기에서 라이선스 키를 지울까요? (입력한 데이터는 남아 있어요)")) return;
+  localStorage.removeItem(LS_LIC); localStorage.removeItem(LS_TOK); location.reload();
+};
+
+/* =====================================================================
+   7. 시작
+   ===================================================================== */
+let TAB = "menu";
+document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => {
+  TAB = b.dataset.tab;
+  document.querySelectorAll(".tabs button").forEach(x => x.classList.toggle("on", x === b));
+  document.querySelectorAll("main > section").forEach(s => s.classList.toggle("hidden", s.id !== "tab-" + TAB));
+  renderAll();
+});
+function renderAll() {
+  $("hStore").textContent = DB.store ? "· " + DB.store : "";
+  bindSet();
+  if (TAB === "menu") renderMenus();
+  if (TAB === "ing") renderIngs();
+  if (TAB === "ana") renderAna();
+  if (FREE) updateFreeUI();
+}
+function startApp(id) {
+  loadDB();
+  $("sLic").innerHTML = FREE ? `무료판 사용 중 (메뉴 ${FREE_MAX}개까지)` : `정식판 · 라이선스 <b>${esc(id)}</b><br>키 하나는 마지막으로 인증한 기기 1대에서 쓸 수 있어요.`;
+  $("gate").classList.add("hidden"); $("app").classList.remove("hidden");
+  updateFreeUI(); renderAll();
+}
+boot();
+</script>
+</body>
+</html>
