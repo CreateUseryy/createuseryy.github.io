@@ -381,7 +381,7 @@ $("keyBtn").onclick = submitKey;
 $("keyInput").addEventListener("keydown", e => { if (e.key === "Enter") submitKey(); });
 
 /* ---- 무료판: 키 없이 기능 제한으로 사용 (데이터는 정식판과 같은 저장소) ---- */
-const LS_FREE = "mc_free_v1", FREE_MAX = 5, BUY_URL = "https://createuseryy.github.io/?from=menucost";
+const LS_FREE = "mc_free_v1", FREE_MAX = 5, BUY_URL = "https://kmong.com/gig/908767";
 let FREE = false;
 document.querySelectorAll(".buyLink").forEach(a => a.href = BUY_URL);
 function updateFreeUI() {
@@ -789,7 +789,8 @@ function renderAna() {
       puzzle: ["숨은 보석", "많이 남지만 덜 팔림 → 추천·사진·메뉴판 위치로 홍보"], dog: ["정리 후보", "덜 팔리고 적게 남음 → 리뉴얼하거나 메뉴에서 빼기 검토"] };
     S.forEach(x => { const p = x.r.sold >= popTh, g = x.r.margin >= marTh; x.q = p && g ? "star" : p ? "horse" : g ? "puzzle" : "dog"; });
     const sw = 640, sh = 300, pad = 40, mxs = Math.max(...S.map(x => x.r.sold)) * 1.1, mns = 0;
-    const mms = S.map(x => x.r.margin), lo = Math.min(0, ...mms), hi = Math.max(...mms) * 1.1 || 1;
+    const mms = S.map(x => x.r.margin), mn = Math.min(...mms), mxm = Math.max(...mms), sp = (mxm - mn) * 0.25 || Math.abs(mxm) * 0.2 || 1000;
+    const lo = mn - sp, hi = mxm + sp;
     const px = v => pad + (v - mns) / (mxs - mns) * (sw - pad - 10), py = v => sh - pad - (v - lo) / (hi - lo) * (sh - pad - 10);
     const col = { star: "#2E7D32", horse: "#BF9000", puzzle: "#2F5597", dog: "#D93025" };
     let g = `<svg viewBox="0 0 ${sw} ${sh}" font-size="11" font-family="Malgun Gothic,sans-serif">
@@ -801,7 +802,7 @@ function renderAna() {
       <text x="${(sw + pad) / 2}" y="${sh - 8}" text-anchor="middle" fill="#666">월 판매량 →</text>
       <text x="12" y="${(sh - pad) / 2}" text-anchor="middle" fill="#666" transform="rotate(-90 12 ${(sh - pad) / 2})">1개당 마진 →</text>`;
     S.forEach(x => g += `<circle cx="${px(x.r.sold)}" cy="${py(x.r.margin)}" r="6" fill="${col[x.q]}" opacity=".85"><title>${esc(x.m.name)}: ${x.r.sold}개, 마진 ${won(x.r.margin)}</title></circle>
-      <text x="${px(x.r.sold) + 9}" y="${py(x.r.margin) + 4}" fill="#333">${esc(x.m.name)}</text>`);
+      <text x="${px(x.r.sold) + (px(x.r.sold) > sw * 0.7 ? -9 : 9)}" y="${py(x.r.margin) + 4}" text-anchor="${px(x.r.sold) > sw * 0.7 ? "end" : "start"}" fill="#333">${esc(x.m.name)}</text>`);
     g += `</svg>`;
     h += `<div class="grid2"><div class="chart">${g}</div><div class="wrapx"><table class="list"><tr><th>구분</th><th>메뉴</th><th>판매</th><th>마진</th></tr>` +
       ["star", "horse", "puzzle", "dog"].map(k => S.filter(x => x.q === k).sort((a, b) => b.r.sold - a.r.sold).map(x =>
