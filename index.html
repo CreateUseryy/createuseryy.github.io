@@ -26,6 +26,7 @@
   .card img { width:100%; aspect-ratio:4/3; object-fit:cover; display:block; background:#e8edf5; }
   .body { padding:16px 18px 18px; display:flex; flex-direction:column; flex:1; }
   .tag { align-self:flex-start; font-size:12px; color:#2f5597; background:#e8eef8; border-radius:10px; padding:3px 9px; margin-bottom:8px; }
+  .tag.free { color:#2e7d32; background:#e7f5e8; margin-left:4px; }
   .card h2 { margin:0 0 6px; font-size:19px; letter-spacing:-0.3px; }
   .desc { margin:0 0 10px; color:#555; font-size:14px; line-height:1.55; }
   .card ul { margin:0 0 14px; padding-left:18px; color:#444; font-size:13.5px; line-height:1.7; flex:1; }
@@ -170,7 +171,7 @@ window.ADS = { client: "ca-pub-1670972686032394", top: "", left: "", right: "" }
 <script>
 "use strict";
 const PRODUCTS = [
-  { id:"gagyebu", gig:898744, img:"thumb_gagyebu.jpg", tag:"가정 · 개인", name:"자동 집계 웹 가계부",
+  { id:"gagyebu", gig:898744, free:true, img:"thumb_gagyebu.jpg", tag:"가정 · 개인", name:"자동 집계 웹 가계부",
     desc:"수입 · 지출만 적으면 월별 · 연간 합계와 차트가 자동으로 완성돼요.",
     pts:["카테고리별 예산 초과 시 빨간색 경고","월 요약 · 연간 요약 · 지출 구성 차트","엑셀용 CSV, 백업 파일 저장"] },
   { id:"gantt", gig:899121, img:"thumb_gantt.jpg", tag:"프로젝트 · 팀", name:"간트차트 일정 관리",
@@ -209,7 +210,7 @@ document.getElementById("grid").innerHTML = list.map(p => {
   return `<div class="card${mine ? " mine" : ""}" id="${p.id}" data-app="/${p.id}/" role="link" tabindex="0" title="${esc(p.name)} 열기">
     <img src="${p.img}" alt="${esc(p.name)} 화면" loading="lazy">
     <div class="body">
-      <div><span class="tag">${esc(p.tag)}</span><span class="mine-badge">사용 중인 도구</span></div>
+      <div><span class="tag">${esc(p.tag)}</span>${p.free ? `<span class="tag free">무료판 있음</span>` : ""}<span class="mine-badge">사용 중인 도구</span></div>
       <h2>${esc(p.name)}</h2>
       <p class="desc">${esc(p.desc)}</p>
       <ul>${p.pts.map(t => `<li>${esc(t)}</li>`).join("")}</ul>
