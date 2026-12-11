@@ -42,6 +42,19 @@
   .info .box { background:#fff; border-radius:14px; padding:20px 22px; box-shadow:0 2px 10px rgba(20,40,80,.06); display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; }
   .info h3 { margin:0 0 6px; font-size:15px; color:#1f3864; }
   .info p { margin:0; font-size:13.5px; color:#555; line-height:1.6; }
+  .topnav { background:#1f3864; }
+  .topnav .in { max-width:1120px; margin:0 auto; padding:0 18px; display:flex; align-items:center; gap:4px; flex-wrap:wrap; min-height:52px; }
+  .topnav .logo { color:#fff; font-weight:bold; text-decoration:none; font-size:16px; margin-right:auto; padding:12px 0; }
+  .topnav .menu a { color:#dbe6f6; text-decoration:none; font-size:14px; padding:8px 11px; border-radius:6px; display:inline-block; }
+  .topnav .menu a:hover, .topnav .menu a.on { background:rgba(255,255,255,.14); color:#fff; }
+  .sec { font-size:19px; color:#1f3864; margin:0 0 12px; }
+  .sec a { font-size:13.5px; font-weight:normal; margin-left:8px; color:#2f5597; }
+  .glist { background:#fff; border-radius:14px; box-shadow:0 2px 10px rgba(20,40,80,.06); overflow:hidden; }
+  .glist a { display:block; padding:14px 20px; border-bottom:1px solid #eef1f6; text-decoration:none; color:#222; }
+  .glist a:last-child { border-bottom:0; }
+  .glist a:hover { background:#f7f9fc; }
+  .glist b { display:block; font-size:15.5px; margin-bottom:3px; }
+  .glist span { font-size:13.5px; color:#666; }
   footer { text-align:center; color:#8a94a6; font-size:12.5px; padding:30px 16px 40px; }
   footer a { color:#8a94a6; }
   /* 좌우 광고(넓은 화면에서만) */
@@ -49,11 +62,21 @@
   .ad-rail.left { left:calc(50% - 560px - 180px); }
   .ad-rail.right { right:calc(50% - 560px - 180px); }
   .ad-rail.preview { background:#e3e8f0; border:2px dashed #9aa7bd; border-radius:8px; color:#6b7890; font-size:13px; display:none; align-items:center; justify-content:center; text-align:center; }
-  @media (min-width:1500px) { body.ads-on .ad-rail { display:block; } body.ads-on .ad-rail.preview { display:flex; } }
+  .ad-top { display:none; margin:0 0 22px; min-height:90px; text-align:center; }
+  .ad-top.on { display:block; }
+  .ad-top.preview { display:flex; align-items:center; justify-content:center; background:#e3e8f0; border:2px dashed #9aa7bd; border-radius:8px; color:#6b7890; font-size:13px; }
+  @media (min-width:1120px) { body.ads-on .ad-rail { display:block; } body.ads-on .ad-rail.preview { display:flex; } }
+  /* 노트북 화면: 카드 2열로 줄여 좌우 광고 자리 확보 */
+  @media (min-width:1120px) and (max-width:1499px) {
+    body.ads-on main, body.ads-on .info { max-width:760px; }
+    body.ads-on .grid { grid-template-columns:repeat(2,1fr); }
+    body.ads-on .ad-rail.left { left:calc(50% - 380px - 175px); }
+    body.ads-on .ad-rail.right { right:calc(50% - 380px - 175px); }
+  }
 </style>
 <script>
 /* ▼ 애드센스 승인 후 여기만 채우면 됨 */
-window.ADS = { client: "ca-pub-1670972686032394",left: "", right: "" }; // client: "ca-pub-숫자", left/right: 광고 단위 슬롯 번호
+window.ADS = { client: "ca-pub-1670972686032394", top: "", left: "", right: "" }; // top: 가로 반응형, left/right: 160×600 광고 단위 슬롯 번호
 (function () {
   if (!ADS.client) return;
   const s = document.createElement("script");
@@ -64,6 +87,7 @@ window.ADS = { client: "ca-pub-1670972686032394",left: "", right: "" }; // clien
 </script>
 </head>
 <body>
+<nav class="topnav"><div class="in"><a class="logo" href="/">개발과제작 업무 도구</a><div class="menu"><a class="on" href="/">홈</a><a href="/guide/">활용 가이드</a><a href="/about.html">소개</a><a href="/contact.html">문의</a></div></div></nav>
 <header>
   <h1>개발과제작 업무 도구 모음</h1>
   <p>프로그램 설치 없이 인터넷 브라우저에서 바로 쓰는<br>가정 · 1인 사업자 · 작은 가게를 위한 웹 도구예요.</p>
@@ -71,6 +95,7 @@ window.ADS = { client: "ca-pub-1670972686032394",left: "", right: "" }; // clien
 </header>
 
 <main>
+  <div class="ad-top" id="adTop"></div>
   <div class="notice" id="notice"></div>
   <div class="grid" id="grid"></div>
 </main>
@@ -83,7 +108,27 @@ window.ADS = { client: "ca-pub-1670972686032394",left: "", right: "" }; // clien
   </div>
 </section>
 
-<footer>© 개발과제작 · 문의는 크몽 메시지로 남겨 주세요 · <a href="privacy.html">개인정보처리방침</a></footer>
+<section class="info guides">
+  <h2 class="sec">활용 가이드 <a href="/guide/">전체 보기 →</a></h2>
+  <div class="glist">
+    <a href="/guide/weekly-holiday-pay.html"><b>알바 주휴수당 계산법 – 조건부터 월급 계산 예시까지</b><span>주 15시간 기준, 개근 조건, 계산 공식과 월급 환산(× 4.345주) 방법</span></a>
+    <a href="/guide/estimate-vat.html"><b>견적서 · 거래명세서 · 청구서 차이와 부가세 계산법</b><span>세 문서를 쓰는 시점, 공급가액 · 부가세 계산, 부가세 포함 금액 역산</span></a>
+    <a href="/guide/receivables-aging.html"><b>거래처 외상값(미수금) 관리하는 법</b><span>거래처 원장, 30/60/90일 채권 연령 분석, 결제 요청 요령, 소멸시효</span></a>
+    <a href="/guide/rent-management.html"><b>월세 받는 임대인을 위한 수납 · 계약 관리 요령</b><span>호실별 수납 장부, 연체 대응, 계약 만료 통지 기간, 보증금 정산</span></a>
+    <a href="/guide/household-budget.html"><b>가계부 오래 쓰는 법 – 카테고리 나누기와 예산 세우기</b><span>고정비 · 변동비 구분, 카테고리 정하기, 현실적인 월 예산</span></a>
+  </div>
+</section>
+
+<section class="info about">
+  <h2 class="sec">이런 분들을 위해 만들었어요</h2>
+  <div class="box">
+    <div><h3>엑셀이 어려운 사장님</h3><p>수식이나 서식을 몰라도 칸에 숫자만 넣으면 합계, 그래프, 인쇄용 문서가 자동으로 만들어져요. 매장 매출, 재고, 알바 급여처럼 매일 반복되는 계산을 줄여 줘요.</p></div>
+    <div><h3>장부를 따로따로 쓰던 1인 사업자</h3><p>견적서는 한글 파일로, 거래처 외상은 수첩에, 매출은 메모 앱에 적고 계셨다면 도구별로 한 곳에 모아 정리할 수 있어요. 필요한 도구만 골라 쓰면 돼요.</p></div>
+    <div><h3>개인정보가 걱정되는 분</h3><p>입력한 내용은 서버로 보내지 않고 사용 중인 브라우저에만 저장돼요. 회원가입도 없어서 이메일이나 전화번호를 남길 필요가 없어요.</p></div>
+  </div>
+</section>
+
+<footer>© 개발과제작 · <a href="/guide/">활용 가이드</a> · <a href="/about.html">소개</a> · <a href="/contact.html">문의</a> · <a href="privacy.html">개인정보처리방침</a></footer>
 
 <aside class="ad-rail left" id="adL"></aside>
 <aside class="ad-rail right" id="adR"></aside>
@@ -91,12 +136,20 @@ window.ADS = { client: "ca-pub-1670972686032394",left: "", right: "" }; // clien
 (function () {
   const preview = new URLSearchParams(location.search).has("adpreview"); // ?adpreview 로 자리 확인
   const rails = [["adL", ADS.left], ["adR", ADS.right]];
+  const top = document.getElementById("adTop");
+  if (preview) {
+    top.classList.add("on", "preview"); top.textContent = "광고 자리 (가로 반응형)";
+  } else if (ADS.client && ADS.top) {
+    top.classList.add("on");
+    top.innerHTML = '<ins class="adsbygoogle" style="display:block" data-ad-client="' + ADS.client + '" data-ad-slot="' + ADS.top + '" data-ad-format="horizontal" data-full-width-responsive="true"></ins>';
+    (window.adsbygoogle = window.adsbygoogle || []).push({});
+  }
   if (preview) {
     document.body.classList.add("ads-on");
     rails.forEach(([id]) => { const el = document.getElementById(id); el.classList.add("preview"); el.textContent = "광고 자리\n160×600"; });
     return;
   }
-  if (!ADS.client || !(ADS.left || ADS.right) || window.innerWidth < 1500) return;
+  if (!ADS.client || !(ADS.left || ADS.right) || window.innerWidth < 1120) return;
   document.body.classList.add("ads-on");
   rails.forEach(([id, slot]) => {
     if (!slot) return;
@@ -146,7 +199,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", 
 const list = PRODUCTS.slice().sort((a, b) => (a.id === from) - (b.id === from)); // 사용 중인 도구는 맨 뒤로
 document.getElementById("grid").innerHTML = list.map(p => {
   const mine = p.id === from;
-  return `<div class="card${mine ? " mine" : ""}" data-app="/${p.id}/" role="link" tabindex="0" title="${esc(p.name)} 열기">
+  return `<div class="card${mine ? " mine" : ""}" id="${p.id}" data-app="/${p.id}/" role="link" tabindex="0" title="${esc(p.name)} 열기">
     <img src="${p.img}" alt="${esc(p.name)} 화면" loading="lazy">
     <div class="body">
       <div><span class="tag">${esc(p.tag)}</span><span class="mine-badge">사용 중인 도구</span></div>
