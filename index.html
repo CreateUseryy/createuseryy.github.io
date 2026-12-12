@@ -66,6 +66,11 @@
   .fcard ul { margin:0 0 14px; padding-left:18px; color:#444; font-size:13.5px; line-height:1.7; }
   .fcard .btn { align-self:flex-start; }
   @media (max-width:700px) { .fcard { grid-template-columns:1fr; } }
+  .mini { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:12px; margin-top:14px; }
+  .mini a { background:#fff; border-radius:12px; padding:14px 16px; box-shadow:0 2px 10px rgba(20,40,80,.07); text-decoration:none; color:#222; border-left:4px solid #2e7d32; }
+  .mini a:hover { box-shadow:0 8px 22px rgba(20,40,80,.14); }
+  .mini b { display:block; font-size:15.5px; margin-bottom:3px; }
+  .mini span { font-size:13px; color:#666; }
   footer { text-align:center; color:#8a94a6; font-size:12.5px; padding:30px 16px 40px; }
   footer a { color:#8a94a6; }
   /* 좌우 광고(넓은 화면에서만) */
@@ -98,7 +103,7 @@ window.ADS = { client: "ca-pub-1670972686032394", top: "", left: "", right: "" }
 </script>
 </head>
 <body>
-<nav class="topnav"><div class="in"><a class="logo" href="/">개발과제작 업무 도구</a><div class="menu"><a class="on" href="/">홈</a><a href="/mouse8/">무료 도구</a><a href="/guide/">활용 가이드</a><a href="/about.html">소개</a><a href="/contact.html">문의</a></div></div></nav>
+<nav class="topnav"><div class="in"><a class="logo" href="/">개발과제작 업무 도구</a><div class="menu"><a class="on" href="/">홈</a><a href="/tools/">무료 도구</a><a href="/guide/">활용 가이드</a><a href="/about.html">소개</a><a href="/contact.html">문의</a></div></div></nav>
 <header>
   <h1>개발과제작 업무 도구 모음</h1>
   <p>프로그램 설치 없이 인터넷 브라우저에서 바로 쓰는<br>가정 · 1인 사업자 · 작은 가게를 위한 웹 도구예요.</p>
@@ -106,7 +111,7 @@ window.ADS = { client: "ca-pub-1670972686032394", top: "", left: "", right: "" }
 </header>
 
 <section class="info freetools" style="margin:26px auto 0">
-  <h2 class="sec">무료 도구</h2>
+  <h2 class="sec">무료 도구 <a href="/tools/">전체 보기 →</a></h2>
   <a class="fcard" href="/mouse8/">
     <img src="thumb_mouse8.jpg" alt="8방향 마우스 감도 측정 화면" loading="lazy">
     <div class="fb">
@@ -117,6 +122,12 @@ window.ADS = { client: "ca-pub-1670972686032394", top: "", left: "", right: "" }
       <span class="btn ghost">무료로 측정하기 →</span>
     </div>
   </a>
+  <div class="mini">
+    <a href="/tools/freelancer-tax-calculator.html"><b>프리랜서 3.3% 계산기</b><span>세전 ↔ 실수령액, 기타소득 8.8%까지</span></a>
+    <a href="/tools/vat-calculator.html"><b>부가세 계산기</b><span>합계 ↔ 공급가액 · 부가세 10%</span></a>
+    <a href="/tools/weekly-holiday-pay-calculator.html"><b>주휴수당 계산기</b><span>주 근무시간 · 시급으로 주급 · 월급 환산</span></a>
+    <a href="/tools/margin-calculator.html"><b>마진율 · 판매가 계산기</b><span>원가 · 수수료 넣고 마진 · 권장 판매가</span></a>
+  </div>
 </section>
 
 <main>

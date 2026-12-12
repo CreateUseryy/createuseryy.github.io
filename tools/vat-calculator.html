@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>부가세 계산기 – 합계금액 ↔ 공급가액 · 부가세 10% (무료) | 개발과제작</title>
+<meta name="description" content="부가세 포함 금액을 넣으면 공급가액과 부가세를, 공급가액을 넣으면 합계금액을 바로 계산해요. 견적서 · 세금계산서 작성에 쓰는 무료 부가세 계산기.">
+<link rel="canonical" href="https://createuseryy.github.io/tools/vat-calculator.html">
+<link rel="stylesheet" href="../site.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1670972686032394" crossorigin="anonymous"></script>
+</head>
+<body>
+<nav class="topnav"><div class="in"><a class="logo" href="/">개발과제작 업무 도구</a><div class="menu"><a href="/">홈</a><a class="on" href="/tools/">무료 도구</a><a href="/guide/">활용 가이드</a><a href="/about.html">소개</a><a href="/contact.html">문의</a></div></div></nav>
+
+<article class="article">
+  <h1>부가세 계산기</h1>
+  <div class="meta"><span class="freebadge">무료</span>세금 · 견적 · 2026년 12월 12일</div>
+  <p>"55만 원이면 부가세 포함인가요?" 같은 질문에 바로 답할 수 있게, <b>합계금액에서 공급가액 · 부가세를 나누거나</b> <b>공급가액에 부가세를 더해</b> 줘요. 견적서, 세금계산서, 거래명세서를 쓸 때 쓰세요.</p>
+
+  <div class="calc">
+    <div class="seg" id="mode"><button class="on" data-v="total">합계금액(부가세 포함) → 나누기</button><button data-v="supply">공급가액 → 부가세 더하기</button></div>
+    <div class="row">
+      <label><span id="amtLabel">합계금액 (부가세 포함)</span><input id="amt" class="money" inputmode="numeric" placeholder="예: 550,000" value="550,000"></label>
+      <label>수량 <small>(단가를 넣었다면)</small><input id="qty" inputmode="numeric" value="1"></label>
+    </div>
+    <div class="res" id="res"></div>
+  </div>
+
+  <h2>계산 방법</h2>
+  <ul>
+    <li><b>합계금액 → 공급가액</b>: 공급가액 = 합계금액 ÷ 1.1 (원 단위 반올림), 부가세 = 합계금액 − 공급가액</li>
+    <li><b>공급가액 → 합계금액</b>: 부가세 = 공급가액 × 10% (원 미만 버림), 합계금액 = 공급가액 + 부가세</li>
+    <li>원 미만 처리(반올림 · 버림)는 회사마다 다를 수 있어 1원 정도 차이가 날 수 있어요. 세금계산서를 발행하는 프로그램의 기준에 맞추면 돼요.</li>
+  </ul>
+
+  <h2>자주 쓰는 금액</h2>
+  <table>
+    <tr><th>합계금액</th><th>공급가액</th><th>부가세</th></tr>
+    <tr><td>110,000원</td><td>100,000원</td><td>10,000원</td></tr>
+    <tr><td>330,000원</td><td>300,000원</td><td>30,000원</td></tr>
+    <tr><td>1,000,000원</td><td>909,091원</td><td>90,909원</td></tr>
+  </table>
+
+  <h2>자주 묻는 질문</h2>
+  <p><b>Q. 견적서에는 어떤 금액을 적나요?</b><br>보통 공급가액 · 부가세 · 합계를 모두 적고, 맨 위에 "부가세 별도" 또는 "부가세 포함"을 분명히 써 두는 게 좋아요. 자세한 내용은 <a href="/guide/estimate-vat.html">견적서 · 거래명세서 · 청구서 차이와 부가세 계산법</a>을 참고하세요.</p>
+  <p><b>Q. 간이과세자도 10%로 계산하나요?</b><br>간이과세자는 업종별 부가가치율을 곱해 실제 내는 세금이 더 적어요. 이 계산기는 일반과세자가 거래 금액에 붙이는 10% 기준이에요.</p>
+  <p><b>Q. 면세 품목은요?</b><br>쌀 · 채소 같은 미가공 농산물, 일부 교육 · 의료 서비스 등은 부가세가 없어요. 면세 거래는 계산할 필요가 없어요.</p>
+  <p class="note">※ 일반과세 10% 기준의 참고용 계산기예요. 신고 · 발행 전에는 사용하는 세금계산서 프로그램이나 국세청 안내를 확인하세요.</p>
+
+  <div class="related"><b>함께 쓰면 좋은 도구 · 글</b><ul>
+    <li><a href="margin-calculator.html">마진율 · 판매가 계산기</a></li>
+    <li><a href="/guide/vat-filing-schedule.html">부가세 신고 일정 정리</a></li>
+    <li><a href="/tools/">무료 도구 전체 보기</a></li>
+  </ul></div>
+</article>
+
+<footer class="site"><a href="/">홈</a>·<a href="/tools/">무료 도구</a>·<a href="/guide/">활용 가이드</a>·<a href="/about.html">소개</a>·<a href="/contact.html">문의</a>·<a href="/privacy.html">개인정보처리방침</a><br>© 개발과제작</footer>
+<script src="calc.js"></script>
+<script>
+let mode = 'total';
+function run() {
+  const a = num('amt') * Math.max(1, num('qty') || 1);
+  $('amtLabel').textContent = mode === 'total' ? '합계금액 (부가세 포함)' : '공급가액 (부가세 별도)';
+  if (!a) { rows('res', [['금액을 넣어 주세요', '']]); return; }
+  let s, v;
+  if (mode === 'total') { s = Math.round(a / 1.1); v = a - s; }
+  else { s = a; v = Math.floor(a * 0.1); }
+  rows('res', [['공급가액', won(s), mode === 'total' ? 'big' : ''], ['부가세 (10%)', won(v)], ['합계금액', won(s + v), mode === 'supply' ? 'big' : '']]);
+}
+seg('mode', v => { mode = v; run(); });
+live(run);
+</script>
+</body>
+</html>

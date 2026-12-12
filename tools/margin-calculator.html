@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>마진율 계산기 – 원가 · 수수료 넣고 마진 · 권장 판매가 계산 (무료) | 개발과제작</title>
+<meta name="description" content="원가와 판매가를 넣으면 마진, 마진율, 원가율을, 목표 마진율을 넣으면 권장 판매가를 계산해요. 카드 · 배달앱 수수료와 부가세 포함 여부까지 반영하는 무료 마진 계산기.">
+<link rel="canonical" href="https://createuseryy.github.io/tools/margin-calculator.html">
+<link rel="stylesheet" href="../site.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1670972686032394" crossorigin="anonymous"></script>
+</head>
+<body>
+<nav class="topnav"><div class="in"><a class="logo" href="/">개발과제작 업무 도구</a><div class="menu"><a href="/">홈</a><a class="on" href="/tools/">무료 도구</a><a href="/guide/">활용 가이드</a><a href="/about.html">소개</a><a href="/contact.html">문의</a></div></div></nav>
+
+<article class="article">
+  <h1>마진율 · 판매가 계산기</h1>
+  <div class="meta"><span class="freebadge">무료</span>장사 · 가격 정하기 · 2026년 12월 12일</div>
+  <p>가격을 정할 때 "원가에 30% 붙이기"와 "마진율 30%"는 다른 숫자예요. 이 계산기는 <b>원가 · 판매가 · 수수료 · 부가세</b>를 한 번에 넣고, 실제로 남는 돈과 마진율, 목표 마진을 맞추는 판매가를 계산해 줘요.</p>
+
+  <div class="calc">
+    <div class="seg" id="mode"><button class="on" data-v="check">판매가 → 마진 확인</button><button data-v="price">목표 마진율 → 판매가</button></div>
+    <div class="row">
+      <label>원가 <small>(재료 · 매입 · 포장 등)</small><input id="cost" class="money" inputmode="numeric" value="4,000"></label>
+      <label id="pLabel">판매가 <small>(손님이 내는 금액)</small><input id="price" class="money" inputmode="numeric" value="10,000"></label>
+      <label id="tLabel" hidden>목표 마진율 <small>(%)</small><input id="target" inputmode="decimal" value="40"></label>
+      <label>수수료율 <small>(카드 · 배달앱 등, %)</small><input id="fee" inputmode="decimal" value="0"></label>
+      <label>판매가에 부가세 포함?<select id="vat"><option value="1">포함 (일반과세 10%)</option><option value="0">미포함 / 면세</option></select></label>
+    </div>
+    <div class="res" id="res"></div>
+    <p class="memo" id="memo"></p>
+  </div>
+
+  <h2>용어 정리</h2>
+  <table>
+    <tr><th>용어</th><th>계산</th><th>뜻</th></tr>
+    <tr><td>마진</td><td>순매출 − 수수료 − 원가</td><td>한 개 팔 때 남는 돈</td></tr>
+    <tr><td>마진율</td><td>마진 ÷ 순매출</td><td>판매가 중 남는 비율</td></tr>
+    <tr><td>원가율</td><td>원가 ÷ 순매출</td><td>판매가 중 원가 비율</td></tr>
+    <tr><td>마크업</td><td>마진 ÷ 원가</td><td>원가 대비 얼마를 붙였는지</td></tr>
+  </table>
+  <p>순매출은 부가세를 뺀 금액이에요. 부가세 포함 가격이면 판매가 ÷ 1.1로 계산해요. 수수료는 보통 결제 금액 전체(부가세 포함)에 붙어서 그렇게 계산했어요.</p>
+  <div class="tip">원가 4,000원에 마크업 30%(5,200원)로 팔면 마진율은 23%예요. 마진율 30%를 원하면 판매가가 5,714원(부가세 별도)이어야 해요.</div>
+
+  <h2>자주 묻는 질문</h2>
+  <p><b>Q. 인건비 · 임대료도 원가에 넣어야 하나요?</b><br>메뉴 한 개의 마진을 볼 때는 재료 · 포장 같은 변동비만 넣고, 인건비 · 임대료 같은 고정비는 한 달 매출로 따로 비교하는 게 일반적이에요. <a href="/guide/fixed-cost-review.html">고정지출 점검법</a>을 참고하세요.</p>
+  <p><b>Q. 메뉴가 여러 개예요.</b><br>재료별 원가를 모아 메뉴 원가를 계산하고 싶다면 <a href="/#menucost">메뉴 원가 · 마진 계산기</a>를 써 보세요.</p>
+  <p class="note">※ 가격을 정할 때 참고하는 계산 도구예요. 실제 수수료 구조(정액 수수료 · 배달비 등)는 플랫폼마다 다를 수 있어요.</p>
+
+  <div class="related"><b>함께 쓰면 좋은 도구 · 글</b><ul>
+    <li><a href="vat-calculator.html">부가세 계산기</a></li>
+    <li><a href="/guide/daily-sales-closing.html">하루 매출 마감 정리법</a></li>
+    <li><a href="/tools/">무료 도구 전체 보기</a></li>
+  </ul></div>
+</article>
+
+<footer class="site"><a href="/">홈</a>·<a href="/tools/">무료 도구</a>·<a href="/guide/">활용 가이드</a>·<a href="/about.html">소개</a>·<a href="/contact.html">문의</a>·<a href="/privacy.html">개인정보처리방침</a><br>© 개발과제작</footer>
+<script src="calc.js"></script>
+<script>
+let mode = 'check';
+function run() {
+  const c = num('cost'), f = Math.min(num('fee'), 90) / 100, vat = $('vat').value === '1';
+  $('pLabel').hidden = mode !== 'check'; $('tLabel').hidden = mode === 'check';
+  let p;
+  const memo = [];
+  if (mode === 'check') p = num('price');
+  else {
+    const t = Math.min(num('target'), 95) / 100;
+    // 마진 = p/k − p·f − c,  마진율 = 마진 ÷ (p/k) = t  →  p = c / (1/k·(1−t) − f)
+    const k = vat ? 1.1 : 1, den = (1 - t) / k - f;
+    if (den <= 0) { rows('res', [['수수료와 목표 마진율이 너무 높아 맞출 수 없어요', '', 'bad']]); $('memo').textContent = ''; return; }
+    p = Math.ceil(c / den / 10) * 10;
+    memo.push('판매가는 10원 단위로 올렸어요.');
+  }
+  if (!p) { rows('res', [['판매가를 넣어 주세요', '']]); $('memo').textContent = ''; return; }
+  const net = vat ? p / 1.1 : p, fee = p * f, m = net - fee - c;
+  rows('res', [
+    ['판매가', won(p), mode === 'price' ? 'big' : ''],
+    ['부가세', vat ? '− ' + won(p - net) : '없음'],
+    ['수수료', '− ' + won(fee)],
+    ['원가', '− ' + won(c)],
+    ['한 개당 마진', won(m), 'big' + (m < 0 ? ' bad' : '')],
+    ['마진율 (순매출 대비)', pct(m / net * 100)],
+    ['원가율', pct(c / net * 100)],
+    ['마크업 (원가 대비)', c ? pct(m / c * 100) : '-']
+  ]);
+  if (m < 0) memo.push('팔수록 손해예요. 판매가나 원가를 다시 확인하세요.');
+  $('memo').textContent = memo.join(' ');
+}
+seg('mode', v => { mode = v; run(); });
+live(run);
+</script>
+</body>
+</html>

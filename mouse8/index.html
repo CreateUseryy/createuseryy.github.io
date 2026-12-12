@@ -26,6 +26,7 @@ input,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--sta
 .wrap{max-width:1240px;margin:0 auto;padding:0 20px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1670972686032394" crossorigin="anonymous"></script>
 </head>
 <body>
 
@@ -49,7 +50,7 @@ header p{margin:8px 0 0;color:var(--mute);max-width:68ch}
 .steps3 li b::before{content:counter(s) ". ";color:var(--acc)}
 @media(max-width:700px){.steps3{grid-template-columns:1fr}}
 </style>
-<nav class="topnav"><div class="in"><a class="logo" href="/">개발과제작 업무 도구</a><div class="menu"><a href="/">홈</a><a class="on" href="/mouse8/">무료 도구</a><a href="/guide/">활용 가이드</a><a href="/about.html">소개</a><a href="/contact.html">문의</a></div></div></nav>
+<nav class="topnav"><div class="in"><a class="logo" href="/">개발과제작 업무 도구</a><div class="menu"><a href="/">홈</a><a class="on" href="/tools/">무료 도구</a><a href="/guide/">활용 가이드</a><a href="/about.html">소개</a><a href="/contact.html">문의</a></div></div></nav>
 <header class="wrap">
 <div class="badges"><span class="free">무료</span><span>설치 · 회원가입 없음</span><span>Windows 10 · 11</span><span>측정 데이터는 서버로 보내지 않아요</span></div>
 <h1>8방향 마우스 감도 측정 · 보정</h1>
@@ -103,7 +104,7 @@ header p{margin:8px 0 0;color:var(--mute);max-width:68ch}
     </div>
    </div>
   </div>
-  <p style="font-size:14px;color:var(--mute);margin:10px 2px 0">측정은 실제 Windows 커서로 하고, 이전 클릭 위치에서 동그라미까지 거리 대비 실제로 클릭한 지점을 봐요. 정확한 측정을 위해 Windows의 <b>포인터 정확도 향상</b>을 꺼 주세요(설정 → Bluetooth 및 장치 → 마우스 → 추가 마우스 설정 → 포인터 옵션). 배율을 적용한 뒤 효과를 확인하려면 보정을 켠 상태에서 오른쪽의 <b>보정을 켠 채 측정</b>을 체크하고 다시 측정하세요.</p>
+  <p style="font-size:14px;color:var(--mute);margin:10px 2px 0">측정은 실제 Windows 커서로 하고, 이전 클릭 위치에서 동그라미까지 거리 대비 실제로 클릭한 지점을 봐요. 정확한 측정을 위해 Windows의 <b>포인터 정확도 향상</b>을 꺼 주세요(설정 → Bluetooth 및 장치 → 마우스 → 추가 마우스 설정 → 포인터 옵션). 측정은 진짜 Windows 커서로 하기 때문에 웹페이지 안에서는 보정이 커서에 적용되지 않아요. 보정된 움직임은 <b>자유 체험</b>에서 미리 볼 수 있고(Space로 켜고 끄기), 실제 적용은 bat 파일로 해요. bat를 실행한 뒤 미세 조정하려면 <b>bat 적용 후 다시 측정</b>을 체크하고 다시 재세요.</p>
  </div>
  <aside class="panel">
   <h2>방향별 배율</h2>
@@ -114,7 +115,7 @@ header p{margin:8px 0 0;color:var(--mute);max-width:68ch}
   <div class="opts">
       <label>총 클릭 수<input id="oN" type="number" min="24" max="400" step="8" value="80"></label>
    <label>원 크기 (%)<input id="oTol" type="number" min="1" max="10" step="0.5" value="3"></label>
-   <label class="chk"><input id="oOn" type="checkbox">보정을 켠 채 측정 (현재 배율 기준으로 다시 맞추기)</label>
+   <label class="chk"><input id="oOn" type="checkbox">bat 적용 후 다시 측정 (실제 보정이 켜진 상태에서만 체크)</label>
    <label class="chk"><input id="oNorm" type="checkbox" checked>평균 감도는 그대로 두기 (정규화)</label>
   </div>
  </aside>
@@ -190,7 +191,7 @@ code{font:14px ui-monospace,Consolas,monospace;background:var(--panel);padding:1
   <div class="warn"><b>주의:</b> 일부 온라인 게임의 안티치트는 입력을 바꾸는 프로그램이나 드라이버를 막거나 제재할 수 있어요. 경쟁 게임에서 쓰기 전에는 꼭 해당 게임의 정책을 확인하세요. 이 도구 사용으로 생긴 계정 제재 등은 책임지지 않아요.</div>
 
   <h2 style="margin-top:28px">자주 묻는 질문</h2>
-  <details><summary>측정 결과가 매번 조금씩 달라요.</summary><p>사람 손은 매번 똑같이 움직이지 않으니 정상이에요. 클릭 수를 120~160으로 늘리면 더 안정적이에요. 배율을 적용한 뒤 "보정을 켠 채 측정"으로 다시 재서 미세 조정하는 걸 추천해요.</p></details>
+  <details><summary>측정 결과가 매번 조금씩 달라요.</summary><p>사람 손은 매번 똑같이 움직이지 않으니 정상이에요. 클릭 수를 120~160으로 늘리면 더 안정적이에요. bat로 배율을 적용한 뒤 "bat 적용 후 다시 측정"을 체크하고 다시 재서 미세 조정하는 걸 추천해요.</p></details>
   <details><summary>"Windows의 PC 보호" 경고가 떠요.</summary><p>인터넷에서 받은 bat 파일이라 SmartScreen이 확인을 요청하는 거예요. [추가 정보] → [실행]을 누르면 돼요. 걱정되면 메모장으로 bat 내용을 먼저 열어 보세요.</p></details>
   <details><summary>원래 감도로 돌아가려면?</summary><p><code>mouse8-restore.bat</code>을 실행하거나 PC를 재시작하면 돼요. Windows 설정을 바꾸지 않기 때문에 남는 흔적이 없어요.</p></details>
   <details><summary>측정 데이터가 어딘가로 전송되나요?</summary><p>아니요. 측정·계산·파일 생성은 모두 이 브라우저 안에서 이루어지고, 배율만 이 브라우저(localStorage)에 저장돼요.</p></details>

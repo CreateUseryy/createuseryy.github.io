@@ -38,3 +38,22 @@ a { color:#2f5597; }
 footer.site { text-align:center; color:#8a94a6; font-size:12.5px; padding:30px 16px 40px; line-height:1.9; }
 footer.site a { color:#8a94a6; margin:0 4px; }
 @media (max-width:600px) { .article { padding:22px 18px 28px; margin:14px 10px; font-size:15.5px; } .article h1 { font-size:23px; } }
+/* 무료 계산기 */
+.calc { background:#f7f9fc; border:1px solid #e3e8f0; border-radius:12px; padding:18px; margin:18px 0 10px; line-height:1.5; }
+.calc .row { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; }
+.calc label { display:block; font-size:14px; color:#3b4656; font-weight:bold; }
+.calc label[hidden] { display:none; }
+.calc label small { font-weight:normal; color:#8a94a6; }
+.calc input, .calc select { width:100%; margin-top:5px; padding:10px 12px; font-size:17px; border:1px solid #cfd8e6; border-radius:8px; font-family:inherit; background:#fff; color:#222; }
+.calc input:focus, .calc select:focus { outline:3px solid #b9cdf0; border-color:#2f5597; }
+.seg { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:14px; }
+.seg button { font:inherit; font-size:14.5px; padding:8px 14px; border-radius:20px; border:1px solid #cfd8e6; background:#fff; color:#3b4656; cursor:pointer; }
+.seg button.on { background:#2f5597; border-color:#2f5597; color:#fff; font-weight:bold; }
+.res { margin-top:16px; background:#fff; border:1px solid #dfe5ee; border-radius:10px; overflow:hidden; }
+.res div { display:flex; justify-content:space-between; gap:10px; padding:10px 14px; border-bottom:1px solid #eef1f6; font-size:15px; }
+.res div:last-child { border-bottom:0; }
+.res .big { background:#eef3fb; font-size:18px; color:#1f3864; }
+.res .bad { color:#c0392b; }
+.calc .memo { font-size:13.5px; color:#6b5300; margin:10px 2px 0; }
+.calc .memo:empty { display:none; }
+.freebadge { display:inline-block; font-size:12px; color:#2e7d32; background:#e7f5e8; border-radius:10px; padding:3px 9px; margin-right:6px; }
