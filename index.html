@@ -58,6 +58,14 @@
   .glist a:hover { background:#f7f9fc; }
   .glist b { display:block; font-size:15.5px; margin-bottom:3px; }
   .glist span { font-size:13.5px; color:#666; }
+  .fcard { display:grid; grid-template-columns:minmax(0,380px) minmax(0,1fr); background:#fff; border-radius:14px; overflow:hidden; box-shadow:0 2px 10px rgba(20,40,80,.08); text-decoration:none; color:#222; transition:transform .15s, box-shadow .15s; }
+  .fcard:hover { transform:translateY(-3px); box-shadow:0 8px 22px rgba(20,40,80,.14); }
+  .fcard img { width:100%; height:100%; aspect-ratio:4/3; object-fit:cover; object-position:top left; display:block; background:#e8edf5; }
+  .fcard .fb { padding:18px 22px; display:flex; flex-direction:column; }
+  .fcard h2 { margin:0 0 6px; font-size:20px; letter-spacing:-0.3px; }
+  .fcard ul { margin:0 0 14px; padding-left:18px; color:#444; font-size:13.5px; line-height:1.7; }
+  .fcard .btn { align-self:flex-start; }
+  @media (max-width:700px) { .fcard { grid-template-columns:1fr; } }
   footer { text-align:center; color:#8a94a6; font-size:12.5px; padding:30px 16px 40px; }
   footer a { color:#8a94a6; }
   /* 좌우 광고(넓은 화면에서만) */
@@ -90,12 +98,26 @@ window.ADS = { client: "ca-pub-1670972686032394", top: "", left: "", right: "" }
 </script>
 </head>
 <body>
-<nav class="topnav"><div class="in"><a class="logo" href="/">개발과제작 업무 도구</a><div class="menu"><a class="on" href="/">홈</a><a href="/guide/">활용 가이드</a><a href="/about.html">소개</a><a href="/contact.html">문의</a></div></div></nav>
+<nav class="topnav"><div class="in"><a class="logo" href="/">개발과제작 업무 도구</a><div class="menu"><a class="on" href="/">홈</a><a href="/mouse8/">무료 도구</a><a href="/guide/">활용 가이드</a><a href="/about.html">소개</a><a href="/contact.html">문의</a></div></div></nav>
 <header>
   <h1>개발과제작 업무 도구 모음</h1>
   <p>프로그램 설치 없이 인터넷 브라우저에서 바로 쓰는<br>가정 · 1인 사업자 · 작은 가게를 위한 웹 도구예요.</p>
   <div class="chips"><span>설치 · 회원가입 없음</span><span>데이터는 내 브라우저에만 저장</span><span>한 번 구매로 계속 사용</span></div>
 </header>
+
+<section class="info freetools" style="margin:26px auto 0">
+  <h2 class="sec">무료 도구</h2>
+  <a class="fcard" href="/mouse8/">
+    <img src="thumb_mouse8.jpg" alt="8방향 마우스 감도 측정 화면" loading="lazy">
+    <div class="fb">
+      <div><span class="tag">PC · 게임</span><span class="tag free">완전 무료</span></div>
+      <h2>8방향 마우스 감도 측정 · 보정</h2>
+      <p class="desc">위 · 아래 · 대각선마다 마우스가 더 가거나 덜 가는 버릇을 클릭 몇 번으로 재고, 방향별 배율을 Windows에 바로 적용해요.</p>
+      <ul><li>8방향 오차 막대 그래프 · 레이더 차트</li><li>제안 배율 자동 계산, 슬라이더로 미세 조정</li><li>적용 · 초기화 bat 파일 자동 생성 (설치 없음)</li></ul>
+      <span class="btn ghost">무료로 측정하기 →</span>
+    </div>
+  </a>
+</section>
 
 <main>
   <div class="ad-top" id="adTop"></div>

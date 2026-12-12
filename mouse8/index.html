@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="ko" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="google" content="notranslate">
+<title>8방향 마우스 감도 측정 · 보정 (무료) | 개발과제작</title>
+<meta name="description" content="마우스를 위·아래·대각선으로 움직일 때 방향마다 감도가 다르게 느껴진다면? 클릭 몇 번으로 8방향 오차를 재고, 방향별 배율을 Windows에 바로 적용하는 무료 웹 도구예요.">
+<link rel="canonical" href="https://createuseryy.github.io/mouse8/">
+<meta property="og:title" content="8방향 마우스 감도 측정 · 보정 (무료)">
+<meta property="og:description" content="클릭 몇 번으로 방향별 마우스 오차를 재고, Windows에 방향별 배율을 적용해요. 설치·회원가입 없음.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://createuseryy.github.io/mouse8/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--ink:light-dark(#111214,#eceef0);--mute:light-dark(#5d6168,#9aa0a8);--line:light-dark(#c9ccd1,#2d3035);--panel:light-dark(#f6f7f8,#1c1e21);--stage:light-dark(#ffffff,#0c0d0e);--acc:#ff4f00;--ok:light-dark(#2f6fd6,#6aa0ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,"Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-weight:600;line-height:1.1;margin:0}
+button{font:inherit;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+button.pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--stage);border:1px solid var(--line);border-radius:6px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.topnav{background:#1f3864}
+.topnav .in{max-width:1240px;margin:0 auto;padding:0 20px;display:flex;align-items:center;gap:4px;flex-wrap:wrap;min-height:52px;font-family:"Malgun Gothic","Apple SD Gothic Neo",sans-serif}
+.topnav .logo{color:#fff;font-weight:bold;text-decoration:none;font-size:16px;margin-right:auto;padding:12px 0}
+.topnav .menu a{color:#dbe6f6;text-decoration:none;font-size:14px;padding:8px 11px;border-radius:6px;display:inline-block}
+.topnav .menu a:hover,.topnav .menu a.on{background:rgba(255,255,255,.14);color:#fff}
+header{padding:36px 20px 22px}
+header h1{font-size:clamp(30px,4.5vw,46px);line-height:1.05}
+header p{margin:8px 0 0;color:var(--mute);max-width:68ch}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.badges span{font-size:13px;padding:3px 10px;border-radius:20px;border:1px solid var(--line);background:var(--panel);color:var(--mute)}
+.badges span.free{background:#e7f5e8;border-color:#bfe3c2;color:#2e7d32;font-weight:600}
+.touchnote{display:none;margin:12px 0 0;padding:10px 14px;border-radius:8px;background:#fff8e1;border:1px solid #f3d98b;color:#6b5300;font-size:14px}
+@media (hover:none) and (pointer:coarse){.touchnote{display:block}}
+.steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0 0;padding:0;list-style:none;counter-reset:s}
+.steps3 li{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:14px;color:var(--mute);counter-increment:s}
+.steps3 li b{display:block;color:var(--ink);font-size:15px;margin-bottom:2px}
+.steps3 li b::before{content:counter(s) ". ";color:var(--acc)}
+@media(max-width:700px){.steps3{grid-template-columns:1fr}}
+</style>
+<nav class="topnav"><div class="in"><a class="logo" href="/">개발과제작 업무 도구</a><div class="menu"><a href="/">홈</a><a class="on" href="/mouse8/">무료 도구</a><a href="/guide/">활용 가이드</a><a href="/about.html">소개</a><a href="/contact.html">문의</a></div></div></nav>
+<header class="wrap">
+<div class="badges"><span class="free">무료</span><span>설치 · 회원가입 없음</span><span>Windows 10 · 11</span><span>측정 데이터는 서버로 보내지 않아요</span></div>
+<h1>8방향 마우스 감도 측정 · 보정</h1>
+<p>마우스를 오른쪽으로 밀 때와 위·대각선으로 밀 때 손이 느끼는 거리가 다르다면, 방향마다 얼마나 더 가거나 덜 가는지 재서 맞춤 배율을 계산해요. 계산한 배율은 Windows용 실행 파일(bat)로 바로 적용할 수 있어요.</p>
+<ol class="steps3">
+ <li><b>측정하기</b>주황 동그라미를 한 번에 클릭하며 80번 정도 맞혀요 (약 1~2분).</li>
+ <li><b>배율 확인</b>방향별로 더 간 곳·덜 간 곳과 제안 배율이 나와요. 슬라이더로 직접 고쳐도 돼요.</li>
+ <li><b>Windows에 적용</b>[전체 받기]로 zip을 받아 <code>mouse8-apply.bat</code>을 실행하면 끝.</li>
+</ol>
+<p class="touchnote">이 도구는 마우스로 측정해요. 휴대폰·태블릿에서는 측정이 정확하지 않으니 PC에서 열어 주세요.</p>
+</header>
+
+<style>
+.main{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:20px;align-items:start}
+@media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}}
+#stage{position:relative;aspect-ratio:4/3;max-height:72vh;width:100%;background:var(--stage);border:1px solid var(--line);border-radius:10px;overflow:hidden;touch-action:none}
+#stage.live{cursor:none}#stage.test{cursor:crosshair}#stage:fullscreen{aspect-ratio:auto;max-height:none;width:100vw;height:100vh;border:0;border-radius:0}
+#cv{position:absolute;inset:0;width:100%;height:100%}
+#hud{position:absolute;left:14px;top:12px;right:14px;display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--mute);pointer-events:none}
+#hud b{color:var(--ink);font-weight:600}
+#cover{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;background:color-mix(in srgb,var(--stage) 82%,transparent)}
+#cover[hidden]{display:none}
+#cover h2{font-size:24px;margin-bottom:8px}
+#cover p{margin:0 0 16px;color:var(--mute);max-width:46ch}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}
+.panel h2{font-size:17px;margin-bottom:10px}
+#radar{width:100%;max-width:260px;display:block;margin:0 auto 8px}
+.sl{display:grid;grid-template-columns:6.2em minmax(0,1fr) 3.4em;align-items:center;gap:8px;font-size:14px}
+.sl input[type=range]{accent-color:var(--acc);height:32px}
+.sl output{text-align:right;font-variant-numeric:tabular-nums}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:14px;margin-top:4px}
+.opts label{display:grid;gap:4px;color:var(--mute)}
+.opts input[type=number]{height:44px;padding:0 10px;width:100%}
+.chk{display:flex!important;align-items:center;gap:8px;grid-column:1/-1;color:var(--ink)!important;min-height:32px}
+.chk input{width:20px;height:20px;accent-color:var(--acc)}
+</style>
+<section class="wrap main">
+ <div>
+  <div id="stage">
+   <canvas id="cv"></canvas>
+   <div id="hud"><span id="hudL">대기 중</span><span id="hudR"></span></div>
+   <div id="cover">
+    <div>
+     <h2 id="cvT">측정 준비</h2>
+     <p id="cvP">측정은 전체화면으로 진행돼요. 평소 마우스 커서 그대로 해요. 주황 동그라미가 2개씩 나와요. 하나를 노리고 <b>화면 아무 곳이나</b> 한 번에 클릭하면, 클릭한 곳에서 가장 가까운 동그라미가 터지고 새 동그라미가 나와요. 다시 맞추려 하지 말고 한 번에 클릭하는 게 핵심이에요. 평소 에임하듯 자연스럽게 하면 돼요. Esc를 누르면 전체화면이 풀리면서 일시 정지돼요.</p>
+     <div class="row" style="justify-content:center">
+      <button class="pri" id="bTest">측정 시작</button>
+      <button id="bFree">자유 체험</button>
+     </div>
+    </div>
+   </div>
+  </div>
+  <p style="font-size:14px;color:var(--mute);margin:10px 2px 0">측정은 실제 Windows 커서로 하고, 이전 클릭 위치에서 동그라미까지 거리 대비 실제로 클릭한 지점을 봐요. 정확한 측정을 위해 Windows의 <b>포인터 정확도 향상</b>을 꺼 주세요(설정 → Bluetooth 및 장치 → 마우스 → 추가 마우스 설정 → 포인터 옵션). 배율을 적용한 뒤 효과를 확인하려면 보정을 켠 상태에서 오른쪽의 <b>보정을 켠 채 측정</b>을 체크하고 다시 측정하세요.</p>
+ </div>
+ <aside class="panel">
+  <h2>방향별 배율</h2>
+  <svg id="radar" viewBox="-120 -120 240 240" aria-label="방향별 배율 레이더"></svg>
+  <div id="sliders" style="display:grid;gap:2px"></div>
+  <div class="row" style="margin:10px 0 14px"><button id="bReset">모두 1.00</button></div>
+  <h2>측정 설정</h2>
+  <div class="opts">
+      <label>총 클릭 수<input id="oN" type="number" min="24" max="400" step="8" value="80"></label>
+   <label>원 크기 (%)<input id="oTol" type="number" min="1" max="10" step="0.5" value="3"></label>
+   <label class="chk"><input id="oOn" type="checkbox">보정을 켠 채 측정 (현재 배율 기준으로 다시 맞추기)</label>
+   <label class="chk"><input id="oNorm" type="checkbox" checked>평균 감도는 그대로 두기 (정규화)</label>
+  </div>
+ </aside>
+</section>
+
+<style>
+#res{padding:28px 0 8px}
+#res h2,#apply h2{font-size:clamp(22px,3vw,30px);margin-bottom:6px}
+.sub{color:var(--mute);margin:0 0 16px;max-width:70ch}
+.bars{display:grid;gap:6px}
+.br{display:grid;grid-template-columns:7em minmax(0,1fr) 15em;align-items:center;gap:12px;font-size:14px;font-variant-numeric:tabular-nums}
+.track{position:relative;height:26px;background:var(--panel);border:1px solid var(--line);border-radius:4px}
+.track i{position:absolute;top:3px;bottom:3px;border-radius:2px}
+.track:after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:2px;background:var(--ink)}
+.br .v b{font-weight:600}
+@media(max-width:600px){.br{grid-template-columns:5.5em minmax(0,1fr);}.br .v{grid-column:2}}
+</style>
+<section class="wrap" id="res">
+ <h2 id="resT">측정 결과가 여기에 나와요</h2>
+ <p class="sub" id="resS">가운데 선이 목표 지점(100%)이에요. 오른쪽으로 길면 그 방향으로 더 멀리 가는 것(오버슈트), 왼쪽이면 덜 가는 것이에요. 오른쪽 숫자는 현재 배율 → 제안 배율이에요.</p>
+ <div class="bars" id="bars"></div>
+ <div class="row" style="margin-top:14px"><button class="pri" id="bApply" disabled>제안 배율 적용 + 설정 파일 받기</button><button id="bAgain">적용한 배율로 다시 측정</button></div>
+</section>
+
+<style>
+#apply{padding:28px 0 48px}
+#apply textarea{width:100%;min-height:150px;padding:12px;font:14px/1.5 ui-monospace,Consolas,monospace}
+ol{padding-left:1.3em;max-width:72ch}ol li{margin-bottom:6px}
+code{font:14px ui-monospace,Consolas,monospace;background:var(--panel);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+#msg{font-size:14px;color:var(--mute);min-height:1.5em}
+</style>
+<section class="wrap" id="apply">
+ <h2>Windows에 적용하기</h2>
+ <p class="sub"><b>실행 bat 받기</b>와 <b>초기화 bat 받기</b>로 <code>mouse8-apply.bat</code>, <code>mouse8-restore.bat</code>을 처음 한 번만 받아 두면 돼요. 그다음부터는 <b>설정 파일 받기</b>로 <code>mouse8.json</code> 하나만 받고 bat을 더블클릭하면, 다운로드 폴더의 가장 최근 설정을 읽어 바로 적용하고 창은 3초 뒤 저절로 닫혀요. <b>전체 받기</b>는 적용·초기화 bat, 설정 파일, 사용법을 zip으로 묶어 줘요. Python은 필요 없어요.</p>
+ <p class="sub">아래는 지금 배율이 담긴 설정 내용이에요. 직접 고친 JSON을 붙여 넣고 <b>불러오기</b>를 누르면 이 페이지에도 반영돼요. 배율은 이 브라우저에 자동 저장돼서 다음에 와도 그대로 남아 있어요.</p>
+ <textarea id="json" spellcheck="false" aria-label="설정 JSON"></textarea>
+ <div class="row" style="margin:10px 0 4px"><button class="pri" id="bDlA">설정 파일 받기 (mouse8.json)</button><button id="bDlB">실행 bat 받기</button><button id="bDlC">초기화 bat 받기</button><button id="bDlR">전체 받기 (zip)</button><button id="bCopy">JSON 복사</button><button id="bLoad">붙여 넣은 JSON 불러오기</button></div>
+ <p id="msg"></p>
+ <ol>
+  <li><b>전체 받기 (zip)</b>을 누르고 압축을 풀어요. 안에 적용·초기화 bat, 설정 파일, 사용법이 들어 있어요.</li>
+  <li><code>mouse8-apply.bat</code>을 더블클릭해요. "Windows의 PC 보호" 창이 뜨면 <b>추가 정보 → 실행</b>을 누르세요. <b>OK: hook</b>이 나오면 적용된 거예요.</li>
+  <li>배율을 바꾸고 싶으면 여기서 다시 측정하거나 슬라이더로 조정한 뒤 <b>설정 파일 받기</b>로 새 json만 받고 bat을 다시 실행하세요.</li>
+  <li>원래대로 돌리려면 <code>mouse8-restore.bat</code>을 실행하거나 PC를 다시 시작하면 돼요. Windows 설정은 바꾸지 않아요.</li>
+ </ol>
+</section>
+
+<style>
+#guide{padding:8px 0 40px}
+#guide .gbox{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px 24px;max-width:860px}
+#guide h2{font-size:clamp(20px,2.6vw,26px);margin:0 0 10px}
+#guide h3{font-size:17px;margin:22px 0 6px}
+#guide p,#guide li{color:var(--ink);max-width:76ch;font-size:15.5px;line-height:1.75}
+#guide p{margin:0 0 10px}
+#guide .warn{background:color-mix(in srgb,#e0a800 14%,transparent);border-left:4px solid #e0a800;border-radius:6px;padding:12px 16px;margin:14px 0}
+#guide details{border-top:1px solid var(--line);padding:12px 0}
+#guide summary{cursor:pointer;font-weight:600;font-size:15.5px}
+#guide details p{margin:8px 0 0;color:var(--mute)}
+#guide a{color:var(--ok)}
+.sitefoot{text-align:center;color:var(--mute);font-size:13px;padding:10px 16px 44px;line-height:1.9}
+.sitefoot a{color:var(--mute);margin:0 4px}
+</style>
+<section class="wrap" id="guide">
+ <div class="gbox">
+  <h2>이 도구는 어떻게 동작하나요?</h2>
+  <p>사람 손목과 팔은 방향마다 움직이는 근육이 달라서, 같은 감도라도 오른쪽으로는 너무 많이 가고 위쪽으로는 덜 가는 식의 버릇이 생기기 쉬워요. 이 도구는 화면의 목표를 한 번에 클릭하게 한 뒤, <b>목표까지의 거리 대비 실제로 클릭한 거리</b>를 방향별(8방향)로 모아 중앙값을 구해요.</p>
+  <p>예를 들어 오른쪽 위 방향에서 평균 110%를 갔다면 그 방향 배율을 약 0.91로, 아래 방향에서 90%만 갔다면 약 1.11로 제안해요. <b>평균 감도는 그대로 두기</b>를 켜 두면 전체 감도는 유지하고 방향 간 차이만 고쳐요.</p>
+
+  <h3>적용 bat은 무엇을 하나요?</h3>
+  <p><code>mouse8-apply.bat</code>은 Windows에 기본으로 들어 있는 PowerShell로 작은 백그라운드 프로그램을 띄워, 마우스가 움직일 때마다 이동량에 방향별 배율을 곱해 줘요. 레지스트리나 Windows 마우스 설정은 건드리지 않고, 재부팅하거나 <code>mouse8-restore.bat</code>을 실행하면 바로 꺼져요. bat 파일은 메모장으로 열어 내용을 직접 확인할 수 있어요.</p>
+
+  <h3>게임에도 적용되나요?</h3>
+  <p>기본(hook) 방식은 바탕화면과 일반 프로그램의 커서에 적용돼요. 대부분의 3D 게임은 마우스 원시 입력(raw input)을 직접 읽기 때문에 hook 방식으로는 적용되지 않아요. 게임까지 적용하려면 오픈소스 <a href="https://github.com/oblitum/Interception" target="_blank" rel="noopener">Interception 드라이버</a>를 직접 설치·재부팅하고, <code>interception.dll</code>(x64)을 bat과 같은 폴더에 두어야 해요. 드라이버 설치는 선택 사항이고, 설치 여부는 사용자 판단이에요.</p>
+  <div class="warn"><b>주의:</b> 일부 온라인 게임의 안티치트는 입력을 바꾸는 프로그램이나 드라이버를 막거나 제재할 수 있어요. 경쟁 게임에서 쓰기 전에는 꼭 해당 게임의 정책을 확인하세요. 이 도구 사용으로 생긴 계정 제재 등은 책임지지 않아요.</div>
+
+  <h2 style="margin-top:28px">자주 묻는 질문</h2>
+  <details><summary>측정 결과가 매번 조금씩 달라요.</summary><p>사람 손은 매번 똑같이 움직이지 않으니 정상이에요. 클릭 수를 120~160으로 늘리면 더 안정적이에요. 배율을 적용한 뒤 "보정을 켠 채 측정"으로 다시 재서 미세 조정하는 걸 추천해요.</p></details>
+  <details><summary>"Windows의 PC 보호" 경고가 떠요.</summary><p>인터넷에서 받은 bat 파일이라 SmartScreen이 확인을 요청하는 거예요. [추가 정보] → [실행]을 누르면 돼요. 걱정되면 메모장으로 bat 내용을 먼저 열어 보세요.</p></details>
+  <details><summary>원래 감도로 돌아가려면?</summary><p><code>mouse8-restore.bat</code>을 실행하거나 PC를 재시작하면 돼요. Windows 설정을 바꾸지 않기 때문에 남는 흔적이 없어요.</p></details>
+  <details><summary>측정 데이터가 어딘가로 전송되나요?</summary><p>아니요. 측정·계산·파일 생성은 모두 이 브라우저 안에서 이루어지고, 배율만 이 브라우저(localStorage)에 저장돼요.</p></details>
+  <details><summary>맥이나 휴대폰에서도 되나요?</summary><p>측정은 PC 브라우저라면 어디서나 되지만, 적용 bat은 Windows 10 · 11 전용이에요. 휴대폰·태블릿은 마우스가 없어 측정이 맞지 않아요.</p></details>
+ </div>
+</section>
+<footer class="sitefoot">© 개발과제작 · <a href="/">업무 도구 모음</a> · <a href="/guide/">활용 가이드</a> · <a href="/about.html">소개</a> · <a href="/contact.html">문의</a> · <a href="/privacy.html">개인정보처리방침</a></footer>
+
+<script type="text/plain" id="tApply">@echo off
+chcp 65001 >nul
+set "M8_BAT=%~f0"
+del "%TEMP%\mouse8.log" 2>nul
+start "" powershell -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -Command "iex ((Get-Content -LiteralPath $env:M8_BAT -Raw -Encoding UTF8) -split '#PS#')[2]"
+echo.
+echo  8방향 마우스 감도 보정을 시작하는 중...
+set /a n=0
+:wait
+if exist "%TEMP%\mouse8.log" goto done
+set /a n+=1
+if %n% geq 20 goto done
+timeout /t 1 >nul
+goto wait
+:done
+echo.
+type "%TEMP%\mouse8.log" 2>nul
+echo.
+echo  OK: interception = 게임까지 적용 중
+echo  OK: hook         = 바탕화면/일반 앱 커서에 적용 중 (게임은 interception.dll 필요)
+echo  배율이 바뀌면 페이지에서 mouse8.json 을 다시 받고 이 bat 을 다시 실행하세요.
+echo  원래대로 돌리려면 mouse8-restore.bat 을 실행하세요. 재부팅해도 원래대로 돌아가요.
+echo.
+pause
+exit /b
+#PS#
+$ErrorActionPreference = 'Stop'
+$log = Join-Path $env:TEMP 'mouse8.log'
+$pidFile = Join-Path $env:TEMP 'mouse8.pid'
+try {
+  if (Test-Path $pidFile) {
+    $a = (Get-Content $pidFile) -split ','
+    $old = Get-Process -Id ([int]$a[0]) -ErrorAction SilentlyContinue
+    if ($old -and $old.StartTime.Ticks -eq [int64]$a[1]) { Stop-Process -Id $old.Id -Force }
+  }
+  $me = Get-Process -Id $PID
+  "$PID,$($me.StartTime.Ticks)" | Set-Content -LiteralPath $pidFile
+  $cs = @'
+using System;
+using System.Diagnostics;
+using System.Runtime.InteropServices;
+public static class M8 {
+  static double[] M = new double[8];
+  const double TAU = 8.0;
+  static double vx, vy, rx, ry, lastMs = -1000;
+  static readonly Stopwatch sw = Stopwatch.StartNew();
+  static void Shape(int dx, int dy, out int ox, out int oy) {
+    double now = sw.Elapsed.TotalMilliseconds, dt = now - lastMs; lastMs = now;
+    double d = dt > 50 ? 0 : Math.Exp(-dt / TAU);
+    if (d == 0) { rx = 0; ry = 0; }
+    vx = vx * d + dx; vy = vy * d + dy;
+    double k = Math.Atan2(-vy, vx) / (Math.PI / 4); k = ((k % 8) + 8) % 8;
+    int i = (int)Math.Floor(k); if (i > 7) i = 7; double t = k - i;
+    double f = M[i] * (1 - t) + M[(i + 1) % 8] * t;
+    double fx = dx * f + rx, fy = dy * f + ry;
+    ox = (int)Math.Round(fx, MidpointRounding.AwayFromZero); oy = (int)Math.Round(fy, MidpointRounding.AwayFromZero);
+    rx = fx - ox; ry = fy - oy;
+  }
+  [StructLayout(LayoutKind.Sequential)] public struct POINT { public int x, y; }
+  [StructLayout(LayoutKind.Sequential)] public struct MSLL { public POINT pt; public uint mouseData, flags, time; public IntPtr extra; }
+  [StructLayout(LayoutKind.Sequential)] public struct MSG { public IntPtr hwnd; public uint message; public IntPtr wParam, lParam; public uint time; public POINT pt; }
+  public delegate IntPtr HookProc(int code, IntPtr w, IntPtr l);
+  [DllImport("user32.dll", SetLastError = true)] static extern IntPtr SetWindowsHookEx(int id, HookProc p, IntPtr h, uint t);
+  [DllImport("user32.dll")] static extern IntPtr CallNextHookEx(IntPtr h, int c, IntPtr w, IntPtr l);
+  [DllImport("user32.dll")] static extern bool GetCursorPos(out POINT p);
+  [DllImport("user32.dll")] static extern bool SetCursorPos(int x, int y);
+  [DllImport("user32.dll")] static extern int GetMessage(out MSG m, IntPtr h, uint a, uint b);
+  [DllImport("user32.dll")] static extern bool SetProcessDPIAware();
+  [DllImport("kernel32.dll", CharSet = CharSet.Unicode)] static extern IntPtr GetModuleHandle(string n);
+  [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)] static extern IntPtr LoadLibrary(string p);
+  [StructLayout(LayoutKind.Sequential)] public struct Stroke { public ushort state, flags; public short rolling; public int x, y; public uint info; }
+  [UnmanagedFunctionPointer(CallingConvention.Cdecl)] public delegate int Pred(int dev);
+  [DllImport("interception.dll", CallingConvention = CallingConvention.Cdecl)] static extern IntPtr interception_create_context();
+  [DllImport("interception.dll", CallingConvention = CallingConvention.Cdecl)] static extern void interception_set_filter(IntPtr c, Pred p, ushort f);
+  [DllImport("interception.dll", CallingConvention = CallingConvention.Cdecl)] static extern int interception_wait_with_timeout(IntPtr c, uint ms);
+  [DllImport("interception.dll", CallingConvention = CallingConvention.Cdecl)] static extern int interception_receive(IntPtr c, int d, ref Stroke s, uint n);
+  [DllImport("interception.dll", CallingConvention = CallingConvention.Cdecl)] static extern int interception_send(IntPtr c, int d, ref Stroke s, uint n);
+  static HookProc hookProc; static IntPtr hook; static Pred pred; static IntPtr ctx;
+  static IntPtr Proc(int code, IntPtr w, IntPtr l) {
+    if (code == 0 && w.ToInt64() == 0x200) {
+      MSLL ms = (MSLL)Marshal.PtrToStructure(l, typeof(MSLL));
+      POINT c;
+      if ((ms.flags & 1) == 0 && GetCursorPos(out c)) {
+        int dx = ms.pt.x - c.x, dy = ms.pt.y - c.y;
+        if (dx != 0 || dy != 0) {
+          int ox, oy; Shape(dx, dy, out ox, out oy);
+          SetCursorPos(c.x + ox, c.y + oy);
+          return new IntPtr(1);
+        }
+      }
+    }
+    return CallNextHookEx(hook, code, w, l);
+  }
+  public static string Start(double[] m, string dll) {
+    for (int i = 0; i < 8; i++) M[i] = Math.Min(2.5, Math.Max(0.4, m[i]));
+    try { SetProcessDPIAware(); } catch { }
+    if (System.IO.File.Exists(dll) && LoadLibrary(dll) != IntPtr.Zero) {
+      try {
+        ctx = interception_create_context();
+        if (ctx != IntPtr.Zero) {
+          pred = d => (d >= 11 && d <= 20) ? 1 : 0;
+          interception_set_filter(ctx, pred, 0x1000);
+          return "interception";
+        }
+      } catch { ctx = IntPtr.Zero; }
+    }
+    hookProc = Proc;
+    hook = SetWindowsHookEx(14, hookProc, GetModuleHandle(null), 0);
+    if (hook == IntPtr.Zero) throw new Exception("SetWindowsHookEx failed: " + Marshal.GetLastWin32Error());
+    return "hook";
+  }
+  public static void Loop() {
+    if (ctx != IntPtr.Zero) {
+      Stroke s = new Stroke();
+      while (true) {
+        int d = interception_wait_with_timeout(ctx, 1000);
+        if (d <= 0) continue;
+        if (interception_receive(ctx, d, ref s, 1) <= 0) continue;
+        if ((s.flags & 1) == 0 && (s.x != 0 || s.y != 0)) { int ox, oy; Shape(s.x, s.y, out ox, out oy); s.x = ox; s.y = oy; }
+        interception_send(ctx, d, ref s, 1);
+      }
+    }
+    MSG msg;
+    while (GetMessage(out msg, IntPtr.Zero, 0, 0) > 0) { }
+  }
+}
+'@
+  Add-Type -TypeDefinition $cs
+  $here = Split-Path -Parent $env:M8_BAT
+  $dirs = @($here)
+  try { $d = (New-Object -ComObject Shell.Application).NameSpace('shell:Downloads').Self.Path; if ($d) { $dirs += $d } } catch {}
+  $dirs += (Join-Path $env:USERPROFILE 'Downloads')
+  $cfg = Get-ChildItem -LiteralPath ($dirs | Select-Object -Unique) -Filter 'mouse8*.json' -File -ErrorAction SilentlyContinue | Sort-Object LastWriteTime -Descending | Select-Object -First 1
+  if (-not $cfg) { throw 'mouse8.json not found. Download it from the page first.' }
+  $j = Get-Content -LiteralPath $cfg.FullName -Raw -Encoding UTF8 | ConvertFrom-Json
+  $keys = 'E','NE','N','NW','W','SW','S','SE'
+  $mult = [double[]]@($keys | ForEach-Object { $v = $j.multipliers.$_; if ($null -eq $v) { 1.0 } else { [double]$v } })
+  $inv = [Globalization.CultureInfo]::InvariantCulture
+  $desc = (0..7 | ForEach-Object { $keys[$_] + ' ' + $mult[$_].ToString('0.00', $inv) }) -join '  '
+  $mode = [M8]::Start($mult, (Join-Path $here 'interception.dll'))
+  $utf8 = New-Object Text.UTF8Encoding $false
+  [IO.File]::WriteAllText($log, "OK: $mode`r`nconfig: $($cfg.FullName)`r`nmult:   $desc`r`n", $utf8)
+  [M8]::Loop()
+} catch {
+  [IO.File]::WriteAllText($log, "ERROR: $($_.Exception.Message)`r`n", (New-Object Text.UTF8Encoding $false))
+}
+</script>
+<script type="text/plain" id="tRestore">@echo off
+chcp 65001 >nul
+powershell -NoProfile -ExecutionPolicy Bypass -Command "$f=Join-Path $env:TEMP 'mouse8.pid'; if(Test-Path $f){$a=(Get-Content $f) -split ','; $p=Get-Process -Id ([int]$a[0]) -ErrorAction SilentlyContinue; if($p -and $p.StartTime.Ticks -eq [int64]$a[1]){Stop-Process -Id $p.Id -Force}; Remove-Item $f -Force}"
+echo.
+echo  8방향 감도 보정을 껐어요. 원래 마우스 감도로 돌아왔어요.
+timeout /t 2 >nul
+exit
+</script>
+<script type="text/plain" id="tReadme">8방향 마우스 감도 보정 - 사용법
+
+파일
+- mouse8-apply.bat   : 배율 적용 (처음 한 번만 받아 두면 계속 써요)
+- mouse8-restore.bat : 원래대로 돌리기
+- mouse8.json        : 방향별 배율 설정
+
+1. 측정 페이지에서 [설정 파일 받기]로 mouse8.json 을 받아요. (다운로드 폴더에 저장돼요)
+2. mouse8-apply.bat 을 더블클릭하면 다운로드 폴더와 bat 이 있는 폴더 중
+   가장 최근에 받은 mouse8*.json 을 읽어서 바로 적용해요. 창은 3초 뒤 저절로 닫혀요.
+   - "Windows의 PC 보호" 창이 뜨면 [추가 정보] → [실행]을 누르세요.
+   - "OK: hook" 은 바탕화면/일반 앱 커서에 적용, "OK: interception" 은 게임까지 적용된 상태예요.
+   - 게임까지 적용하려면 Interception 드라이버를 설치·재부팅하고
+     interception.dll(x64)을 bat 과 같은 폴더에 두세요.
+3. 배율을 바꿀 때는 새 mouse8.json 을 받고 bat 을 다시 실행하면 돼요. 이전 보정은 자동으로 꺼져요.
+   (브라우저가 "mouse8 (1).json" 처럼 이름을 바꿔 저장해도 가장 최근 파일을 읽어요)
+4. 원래대로 돌리려면 mouse8-restore.bat 을 실행하거나 재부팅하세요.
+
+참고
+- Windows 설정 자체는 바꾸지 않아요. 백그라운드 프로그램이 마우스 이동량을 실시간으로 바꾸는 방식이에요.
+- 측정 페이지: https://createuseryy.github.io/mouse8/
+- 일부 게임 안티치트는 입력 변조를 막거나 제재할 수 있어요. 경쟁 게임에서는 정책을 먼저 확인하세요.
+</script>
+<script>
+{
+const D8=[['E','오른쪽'],['NE','오른쪽 위'],['N','위'],['NW','왼쪽 위'],['W','왼쪽'],['SW','왼쪽 아래'],['S','아래'],['SE','오른쪽 아래']];
+const $=id=>document.getElementById(id);
+const stage=$('stage'),cv=$('cv'),ctx=cv.getContext('2d');
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+let M=Array(8).fill(1);
+try{const s=JSON.parse(localStorage.getItem('mouse8')||'null');if(s&&s.length===8)M=s.map(Number)}catch(e){}
+
+// ---- shaping: same math as mouse8.py ----
+const TAU=8;let sm={vx:0,vy:0,t:0},corr=true;
+function interp(m,ang){let k=ang/(Math.PI/4);k=((k%8)+8)%8;const i=Math.floor(k),t=k-i;return m[i]*(1-t)+m[(i+1)%8]*t}
+function shape(dx,dy,m){const now=performance.now(),dt=now-sm.t;sm.t=now;const d=dt>50?0:Math.exp(-dt/TAU);sm.vx=sm.vx*d+dx;sm.vy=sm.vy*d+dy;if(!sm.vx&&!sm.vy)return[0,0];const f=interp(m,Math.atan2(-sm.vy,sm.vx));return[dx*f,dy*f]}
+
+// ---- sliders + radar ----
+$('sliders').innerHTML=D8.map(([k,n],i)=>`<label class="sl"><span>${n}</span><input type="range" id="s${i}" min="0.4" max="2.5" step="0.01"><output id="o${i}"></output></label>`).join('');
+function syncUI(){
+ D8.forEach((_,i)=>{$('s'+i).value=M[i];$('o'+i).textContent=M[i].toFixed(2)});
+ drawRadar();writeJSON();
+ try{localStorage.setItem('mouse8',JSON.stringify(M))}catch(e){}
+}
+D8.forEach((_,i)=>$('s'+i).addEventListener('input',e=>{M[i]=+e.target.value;syncUI()}));
+function pt(i,r){const a=i*Math.PI/4;return[(Math.cos(a)*r).toFixed(1),(-Math.sin(a)*r).toFixed(1)]}
+function drawRadar(prop){
+ const R=60,sc=m=>Math.min(105,m*R);
+ const poly=m=>m.map((v,i)=>pt(i,sc(v)).join(',')).join(' ');
+ let s=`<circle r="${R}" fill="none" stroke="var(--line)" stroke-width="1.5"/><circle r="${R*.5}" fill="none" stroke="var(--line)" stroke-dasharray="3 4"/>`;
+ s+=D8.map((_,i)=>{const[x,y]=pt(i,105);return`<line x1="0" y1="0" x2="${x}" y2="${y}" stroke="var(--line)"/>`}).join('');
+ if(prop)s+=`<polygon points="${poly(prop)}" fill="none" stroke="var(--ok)" stroke-width="2" stroke-dasharray="5 4"/>`;
+ s+=`<polygon points="${poly(M)}" fill="color-mix(in srgb,#ff4f00 18%,transparent)" stroke="#ff4f00" stroke-width="2.5"/>`;
+ s+=D8.map(([k],i)=>{const[x,y]=pt(i,114);return`<text x="${x}" y="${y}" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="var(--mute)">${k}</text>`}).join('');
+ $('radar').innerHTML=s;
+}
+$('bReset').onclick=()=>{M=Array(8).fill(1);syncUI()};
+
+// ---- JSON ----
+function writeJSON(){const o={version:1,smoothing_ms:TAU,multipliers:{}};D8.forEach(([k],i)=>o.multipliers[k]=+M[i].toFixed(3));$('json').value=JSON.stringify(o,null,2)}
+$('bCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('json').value);$('msg').textContent='복사했어요. mouse8.json으로 저장하세요.'}catch(e){$('json').select();$('msg').textContent='자동 복사가 막혀 있어요. 선택된 내용을 Ctrl+C로 복사하세요.'}};
+$('bLoad').onclick=()=>{try{const o=JSON.parse($('json').value),m=o.multipliers||{};M=D8.map(([k])=>clamp(+(m[k]??1)||1,.4,2.5));syncUI();$('msg').textContent='불러왔어요.'}catch(e){$('msg').textContent='JSON 형식이 올바르지 않아요.'}};
+
+// ---- canvas & scale ----
+let W=0,H=0,DPR=1,dirty=true;
+const cro=new ResizeObserver(()=>{DPR=devicePixelRatio||1;W=stage.clientWidth;H=stage.clientHeight;cv.width=W*DPR;cv.height=H*DPR;dirty=true});cro.observe(stage);
+const scl=()=>1; // 측정은 실제 커서 픽셀, 체험은 원시 카운트를 1px로
+// 3줄 x 5칸 격자 (중심 기준 px)
+const GX=[-.4,-.2,0,.2,.4],GY=[-.3,0,.3];
+const gpx=g=>[GX[g%5]*W,GY[(g/5)|0]*H];
+const dotR=()=>Math.max(5,Math.min(W,H)*clamp(+$('oTol').value||3,1,10)/100);
+
+let mode='idle',active=false,pos={x:0,y:0},trail=[];
+let T=null;
+function setCover(show,title,text){$('cover').hidden=!show;if(title)$('cvT').textContent=title;if(text)$('cvP').textContent=text}
+
+async function lock(){
+ try{await stage.requestPointerLock({unadjustedMovement:true});return}catch(e){}
+ try{await stage.requestPointerLock();return}catch(e){}
+ lockFail();
+}
+function goLive(){active=true;setCover(false);stage.classList.add('live');sm={vx:0,vy:0,t:0};if(T){T.seg=[];T.st={x:pos.x,y:pos.y}}hud();dirty=true}
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&mode==='test'&&active)pause();dirty=true});
+document.addEventListener('pointerlockchange',()=>{if(document.pointerLockElement===stage)goLive();else if(mode==='free'&&active)pause()});
+function lockFail(){mode='idle';active=false;setCover(true,'자유 체험을 열 수 없어요','이 화면에서는 커서 잠금이 막혀 있어요. 배율 체험은 적용 bat을 실행한 뒤 실제로 마우스를 움직여 보세요. 측정은 그대로 할 수 있어요.')}
+document.addEventListener('pointerlockerror',lockFail);
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&active&&mode==='test')pause();
+ if(e.code==='Space'&&mode==='free'&&active){e.preventDefault();corr=!corr;hud()}
+});
+function pause(){active=false;stage.classList.remove('live','test');
+ if(mode==='test'&&T&&!T.done)setCover(true,'일시 정지',`${T.k}/${T.total}번 클릭했어요. 이어서 하려면 계속을 누르세요.`),$('bTest').textContent='계속';
+ else if(T&&T.done)setCover(true,'측정 완료','아래에서 방향별 결과와 제안 배율을 확인하세요.'),$('bTest').textContent='다시 측정';
+ else setCover(true,'측정 준비','측정을 시작하거나 자유 체험으로 지금 배율을 느껴 보세요.'),$('bTest').textContent='측정 시작';
+ dirty=true}
+
+function spawn(excl){
+ const s=scl(),busy=new Set([...T.dots,...excl]);
+ const adj=(a,b)=>Math.abs(a%5-b%5)<=1&&Math.abs(((a/5)|0)-((b/5)|0))<=1; // 격자에서 붙은 칸(대각선 포함)
+ const free=[...Array(15).keys()].filter(g=>!busy.has(g)&&!T.dots.some(d=>adj(d,g))&&Math.hypot(gpx(g)[0]-pos.x*s,gpx(g)[1]-pos.y*s)>Math.min(W*.2,H*.3)*.9);
+ return free.length?free[Math.random()*free.length|0]:[...Array(15).keys()].find(g=>!busy.has(g));
+}
+$('bTest').onclick=e=>{
+ let fs=false;
+ try{if(!document.fullscreenElement&&stage.requestFullscreen){fs=true;stage.requestFullscreen({navigationUI:'hide'}).catch(()=>{$('hudR').textContent='전체화면이 막혀 있어 이 크기로 측정해요'})}}catch(err){fs=false}
+ const r=stage.getBoundingClientRect();
+ if(e&&e.clientX&&!fs)pos={x:e.clientX-r.left-W/2,y:e.clientY-r.top-H/2};else pos={x:0,y:0};
+ if(!(mode==='test'&&T&&!T.done)){
+  T={k:0,total:clamp(Math.round(+$('oN').value||80),24,400),rec:[],m:$('oOn').checked?M.slice():Array(8).fill(1),dots:[],seg:[],st:null,miss:0,last:null,done:false};
+  T.dots.push(spawn([]));T.dots.push(spawn([]));
+ }
+ mode='test';active=true;setCover(false);stage.classList.add('test');T.seg=[];T.st=(e&&e.clientX&&!fs)?{x:pos.x,y:pos.y}:null;hud();dirty=true;
+};
+$('bFree').onclick=async()=>{mode='free';corr=true;pos={x:0,y:0};trail=[];await lock()};
+$('bAgain').onclick=()=>{T=null;$('bTest').click();stage.scrollIntoView({block:'center'})};
+
+document.addEventListener('mousemove',e=>{
+ if(active&&mode==='free'&&document.pointerLockElement===stage)move(e.movementX||0,e.movementY||0);
+});
+stage.addEventListener('pointermove',e=>{
+ if(!(active&&mode==='test'&&T&&!T.done))return;
+ const r=stage.getBoundingClientRect(),evs=e.getCoalescedEvents?e.getCoalescedEvents():[];
+ for(const c of(evs.length?evs:[e])){
+  const x=c.clientX-r.left-W/2,y=c.clientY-r.top-H/2;
+  if(!T.st){T.st={x,y};continue}
+  T.seg.push({t:c.timeStamp,x,y});if(T.seg.length>4000)T.seg.shift();
+ }
+ pos={x:e.clientX-r.left-W/2,y:e.clientY-r.top-H/2};dirty=true;
+});
+stage.addEventListener('mousedown',e=>{if(active&&e.button===0&&mode==='test'&&T&&!T.done){e.preventDefault();const r=stage.getBoundingClientRect();pos={x:e.clientX-r.left-W/2,y:e.clientY-r.top-H/2};click()}});
+
+function move(dx,dy){
+ const[sx,sy]=corr?shape(dx,dy,M):[dx,dy];
+ pos.x=clamp(pos.x+sx,-W/2,W/2);pos.y=clamp(pos.y+sy,-H/2,H/2);
+ trail.push([pos.x,pos.y]);if(trail.length>90)trail.shift();
+ dirty=true;
+}
+
+function click(){
+ const s=scl(),px=pos.x*s,py=pos.y*s,now=performance.now();
+ if(!T.st)T.st={x:px,y:py};
+ const ex=pos.x-T.st.x,ey=pos.y-T.st.y;
+ // 클릭 지점에서 가장 가까운 동그라미가 터짐
+ const dd=g=>{const[gx,gy]=gpx(g);return Math.hypot(gx-px,gy-py)};
+ const hit=T.dots.reduce((b,g,k)=>dd(g)<dd(T.dots[b])?k:b,0);
+ const g=T.dots[hit],[gx,gy]=gpx(g),tx=gx/s-T.st.x,ty=gy/s-T.st.y,dist=Math.hypot(tx,ty);
+ const ux=tx/dist,uy=ty/dist,along=(ex*ux+ey*uy)/dist,el=Math.hypot(ex,ey),cos=el?(ex*ux+ey*uy)/el:0;
+ T.last={tx:gx/s,ty:gy/s,ex:pos.x,ey:pos.y,t:now};
+ if(dist*s>Math.min(W*.2,H*.3)*.8&&cos>.7&&along>.2){
+  const a=Math.atan2(-ty,tx)/(Math.PI/4),i=((Math.round(a)%8)+8)%8;
+  T.rec.push({i,along,perp:(ex*uy-ey*ux)/dist,err:Math.hypot(gx-px,gy-py)});
+ }else T.miss++;
+ T.k++;
+ if(T.k>=T.total){T.done=true;if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});mode='idle';active=false;stage.classList.remove('test');showResults();setCover(true,'측정 완료','아래에서 방향별 결과와 제안 배율을 확인하세요.');$('bTest').textContent='다시 측정'}
+ else{T.dots.splice(hit,1);T.dots.push(spawn([g]))}
+ T.st={x:pos.x,y:pos.y};T.seg=[];hud();dirty=true;
+}
+
+function tick(){if(dirty)draw();requestAnimationFrame(tick)}
+function hud(){
+ if(mode==='test'&&T)$('hudL').innerHTML=`클릭 <b>${T.k}</b> / ${T.total}`;
+ else if(mode==='free')$('hudL').innerHTML=`자유 체험 · 보정 <b>${corr?'켜짐':'꺼짐'}</b> (Space)`;
+ $('hudR').textContent=active?'Esc 멈춤':'';
+}
+function draw(){
+ dirty=false;ctx.setTransform(DPR,0,0,DPR,0,0);ctx.clearRect(0,0,W,H);
+ const cs=getComputedStyle(document.documentElement),line=cs.getPropertyValue('--line'),mute=cs.getPropertyValue('--mute'),ink=cs.getPropertyValue('--ink');
+ const cx=W/2,cy=H/2,s=scl(),now=performance.now();
+ if(mode==='test'&&T){
+  ctx.fillStyle=line;for(let g=0;g<15;g++){const[x,y]=gpx(g);ctx.beginPath();ctx.arc(cx+x,cy+y,3,0,7);ctx.fill()}
+  if(T.last&&now-T.last.t<600){const L=T.last;ctx.strokeStyle=mute;ctx.lineWidth=1.5;ctx.setLineDash([3,3]);ctx.beginPath();ctx.arc(cx+L.tx*s,cy+L.ty*s,dotR(),0,7);ctx.moveTo(cx+L.tx*s,cy+L.ty*s);ctx.lineTo(cx+L.ex*s,cy+L.ey*s);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle=ink;ctx.beginPath();ctx.arc(cx+L.ex*s,cy+L.ey*s,4,0,7);ctx.fill();dirty=true}
+  T.dots.forEach(g=>{const[x,y]=gpx(g);ctx.fillStyle='#ff4f00';ctx.beginPath();ctx.arc(cx+x,cy+y,dotR(),0,7);ctx.fill()});
+ }else if(mode==='free'){
+  ctx.strokeStyle=corr?'#ff4f00':mute;ctx.lineWidth=2;ctx.globalAlpha=.5;ctx.beginPath();trail.forEach(([x,y],k)=>k?ctx.lineTo(cx+x*s,cy+y*s):ctx.moveTo(cx+x*s,cy+y*s));ctx.stroke();ctx.globalAlpha=1;
+ }
+ if(mode==='free'){ // 체험용 커서: 십자선
+  const x=cx+pos.x*s,y=cy+pos.y*s;ctx.strokeStyle=ink;ctx.lineWidth=2;
+  ctx.beginPath();ctx.moveTo(x-9,y);ctx.lineTo(x-3,y);ctx.moveTo(x+3,y);ctx.lineTo(x+9,y);ctx.moveTo(x,y-9);ctx.lineTo(x,y-3);ctx.moveTo(x,y+3);ctx.lineTo(x,y+9);ctx.stroke();
+  ctx.fillStyle=ink;ctx.fillRect(x-1,y-1,2,2);
+ }
+}
+
+// ---- results ----
+let PROP=null;
+const med=a=>{const b=a.slice().sort((x,y)=>x-y),n=b.length;return n?(n%2?b[n>>1]:(b[n/2-1]+b[n/2])/2):NaN};
+function bend(pp){if(!isFinite(pp)||Math.abs(pp)<.03)return'';return`<span style="color:var(--mute)">${pp>0?'↺':'↻'}${Math.round(Math.abs(pp)*100)}%</span>`}
+function showResults(){
+ const st=D8.map((_,i)=>{const rr=T.rec.filter(x=>x.i===i),al=rr.map(x=>x.along),m=al.length>=3?med(al):NaN;return{m,pp:al.length>=3?med(rr.map(x=>x.perp)):NaN,n:al.length}});
+ let p=st.map((s,i)=>isFinite(s.m)?clamp(T.m[i]/s.m,.4,2.5):T.m[i]);
+ if($('oNorm').checked){const g=Math.exp(p.reduce((a,v)=>a+Math.log(v),0)/8),g0=Math.exp(T.m.reduce((a,v)=>a+Math.log(v),0)/8);p=p.map(v=>clamp(v*g0/g,.4,2.5))}
+ PROP=p;
+ const ok=st.map((s,i)=>i).filter(i=>isFinite(st[i].m));
+ if(ok.length){const w=ok.reduce((w,i)=>Math.abs(st[i].m-1)>Math.abs(st[w].m-1)?i:w,ok[0]),dev=Math.round((st[w].m-1)*100);
+  $('resT').textContent=`${D8[w][1]} 방향이 가장 크게 어긋나요: ${dev>0?'+':''}${dev}%`}
+ else $('resT').textContent='측정된 이동이 부족해요. 클릭 수를 늘려 다시 해 보세요.';
+ $('resS').textContent=`클릭한 지점이 목표까지 거리의 몇 %였는지예요. 가운데 선이 100%, 오른쪽은 더 간 것, 왼쪽은 덜 간 것. ↺/↻는 가는 동안 반시계/시계 방향으로 휜 정도예요(3% 미만은 생략). 표본 3개 미만인 방향은 배율을 그대로 둬요. 엉뚱한 방향이라 뺀 클릭 ${T.miss}번.`;
+ $('bars').innerHTML=st.map((s,i)=>{
+  const v=isFinite(s.m)?s.m:1,d=clamp((v-1)/.5,-1,1)*50,col=v>1?'#ff4f00':'var(--ok)';
+  return`<div class="br"><span>${D8[i][1]}</span><div class="track"><i style="left:${d<0?50+d:50}%;width:${Math.abs(d)}%;background:${col}"></i></div><span class="v"><b>${isFinite(s.m)?Math.round(v*100)+'%':'–'}</b> ${bend(s.pp)} n=${s.n} · ${T.m[i].toFixed(2)}→<b>${p[i].toFixed(2)}</b></span></div>`}).join('');
+ $('bApply').disabled=false;drawRadar(p);
+ document.getElementById('res').scrollIntoView({behavior:'smooth',block:'start'});
+}
+$('bApply').onclick=()=>{if(PROP){M=PROP.map(v=>+v.toFixed(3));syncUI();$('bApply').disabled=true;dl('json')}};
+
+// ---- 적용/복구 파일 (zip) ----
+const DL=null; // 일반 웹사이트: 브라우저 다운로드 사용
+function crc32(u){let t=crc32.t,c;if(!t){t=crc32.t=new Uint32Array(256);for(let n=0;n<256;n++){c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}}c=~0;for(let i=0;i<u.length;i++)c=t[(c^u[i])&255]^(c>>>8);return(~c)>>>0}
+function zip(files){
+ const enc=new TextEncoder(),parts=[],cen=[];let off=0;
+ for(const f of files){
+  const nm=enc.encode(f.name),d=enc.encode(f.text),crc=crc32(d),lh=new DataView(new ArrayBuffer(30)),ch=new DataView(new ArrayBuffer(46));
+  [[0,0x04034b50,4],[4,20,2],[6,0x800,2],[12,0x21,2],[14,crc,4],[18,d.length,4],[22,d.length,4],[26,nm.length,2]].forEach(([o,v,n])=>n===4?lh.setUint32(o,v,true):lh.setUint16(o,v,true));
+  [[0,0x02014b50,4],[4,20,2],[6,20,2],[8,0x800,2],[14,0x21,2],[16,crc,4],[20,d.length,4],[24,d.length,4],[28,nm.length,2],[42,off,4]].forEach(([o,v,n])=>n===4?ch.setUint32(o,v,true):ch.setUint16(o,v,true));
+  parts.push(lh,nm,d);cen.push(ch,nm);off+=30+nm.length+d.length;
+ }
+ const cs=cen.reduce((a,b)=>a+b.byteLength,0),e=new DataView(new ArrayBuffer(22));
+ e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cs,true);e.setUint32(16,off,true);
+ return new Blob([...parts,...cen,e]);
+}
+const crlf=s=>s.replace(/^\n/,'').replace(/\r?\n/g,'\r\n');
+function buildFiles(){
+ writeJSON();
+ return{apply:{name:'mouse8-apply.bat',text:crlf($('tApply').textContent)},restore:{name:'mouse8-restore.bat',text:crlf($('tRestore').textContent)},readme:{name:'읽어주세요.txt',text:crlf($('tReadme').textContent)},json:{name:'mouse8.json',text:$('json').value}};
+}
+// claude.ai 안에서는 downloads 기능으로, 일반 웹사이트에서는 브라우저 다운로드로 저장
+async function saveFile(name,data,isBat){
+ if(DL){
+  try{await DL.save({filename:name,data});return'saved'}
+  catch(e){if(isBat&&e&&e.code==='rejected_extension'){await DL.save({filename:name.replace(/\.bat$/,'.zip'),data:zip([{name,text:data}])});return'zipped'}throw e}
+ }
+ const blob=data instanceof Blob?data:new Blob([data],{type:'application/octet-stream'}),a=document.createElement('a');
+ a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();
+ setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);return'saved';
+}
+async function dl(kind){
+ const f=buildFiles(),say=t=>$('msg').textContent=t;
+ try{
+  if(kind==='json'){await saveFile(f.json.name,f.json.text);say('mouse8.json을 받았어요. mouse8-apply.bat을 더블클릭하면 이 설정이 적용돼요.')}
+  else if(kind==='apply'||kind==='restore'){const x=f[kind],r=await saveFile(x.name,x.text,true);say(r==='zipped'?`이 화면은 .bat을 바로 저장할 수 없어서 ${x.name}을 zip으로 받았어요.`:`${x.name}을 받았어요.`)}
+  else{await saveFile('mouse8.zip',zip([f.apply,f.restore,f.json,f.readme]));say('zip을 받았어요. 압축을 풀고 읽어주세요.txt를 확인하세요.')}
+ }catch(e){say(e&&e.code==='declined'?'다운로드를 취소했어요.':'다운로드하지 못했어요 ('+(e&&e.code||'오류')+').')}
+}
+$('bDlA').onclick=()=>dl('json');$('bDlB').onclick=()=>dl('apply');$('bDlC').onclick=()=>dl('restore');$('bDlR').onclick=()=>dl('zip');
+
+syncUI();hud();requestAnimationFrame(tick);
+}
+
+</script>
+</body>
+</html>
