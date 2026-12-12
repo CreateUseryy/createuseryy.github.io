@@ -66,6 +66,15 @@
   .fcard ul { margin:0 0 14px; padding-left:18px; color:#444; font-size:13.5px; line-height:1.7; }
   .fcard .btn { align-self:flex-start; }
   @media (max-width:700px) { .fcard { grid-template-columns:1fr; } }
+  .grid.g4 { grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:16px; margin-top:16px; }
+  a.card { text-decoration:none; color:#222; }
+  .g4 .card img { object-position:top left; }
+  .g4 .card h2 { font-size:17px; }
+  .g4 .card .btn { align-self:flex-start; margin-top:auto; }
+  .paid-head { border-top:2px solid #d5dce8; padding-top:26px; margin:6px 0 18px; }
+  .paid-head .sec { margin-bottom:6px; display:flex; align-items:center; gap:10px; }
+  .paid-head p { margin:0; font-size:14px; color:#555; }
+  .tag.paid { color:#8a4b00; background:#fff1dc; margin:0; font-size:12.5px; font-weight:normal; }
   .mini { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:12px; margin-top:14px; }
   .mini a { background:#fff; border-radius:12px; padding:14px 16px; box-shadow:0 2px 10px rgba(20,40,80,.07); text-decoration:none; color:#222; border-left:4px solid #2e7d32; }
   .mini a:hover { box-shadow:0 8px 22px rgba(20,40,80,.14); }
@@ -122,16 +131,28 @@ window.ADS = { client: "ca-pub-1670972686032394", top: "", left: "", right: "" }
       <span class="btn ghost">무료로 측정하기 →</span>
     </div>
   </a>
-  <div class="mini">
-    <a href="/tools/freelancer-tax-calculator.html"><b>프리랜서 3.3% 계산기</b><span>세전 ↔ 실수령액, 기타소득 8.8%까지</span></a>
-    <a href="/tools/vat-calculator.html"><b>부가세 계산기</b><span>합계 ↔ 공급가액 · 부가세 10%</span></a>
-    <a href="/tools/weekly-holiday-pay-calculator.html"><b>주휴수당 계산기</b><span>주 근무시간 · 시급으로 주급 · 월급 환산</span></a>
-    <a href="/tools/margin-calculator.html"><b>마진율 · 판매가 계산기</b><span>원가 · 수수료 넣고 마진 · 권장 판매가</span></a>
+  <div class="grid g4">
+    <a class="card" href="/tools/freelancer-tax-calculator.html"><img src="thumb_calc_freelancer.jpg" alt="프리랜서 3.3% 계산기 화면" loading="lazy"><div class="body">
+      <div><span class="tag">세금 · 프리랜서</span><span class="tag free">완전 무료</span></div>
+      <h2>프리랜서 3.3% 계산기</h2><p class="desc">세전 ↔ 실수령액, 기타소득 8.8%까지 바로 계산해요.</p><span class="btn ghost">바로 계산하기 →</span></div></a>
+    <a class="card" href="/tools/vat-calculator.html"><img src="thumb_calc_vat.jpg" alt="부가세 계산기 화면" loading="lazy"><div class="body">
+      <div><span class="tag">세금 · 견적</span><span class="tag free">완전 무료</span></div>
+      <h2>부가세 계산기</h2><p class="desc">합계금액 ↔ 공급가액 · 부가세 10%를 나누거나 더해요.</p><span class="btn ghost">바로 계산하기 →</span></div></a>
+    <a class="card" href="/tools/weekly-holiday-pay-calculator.html"><img src="thumb_calc_weekly.jpg" alt="주휴수당 계산기 화면" loading="lazy"><div class="body">
+      <div><span class="tag">알바 · 급여</span><span class="tag free">완전 무료</span></div>
+      <h2>주휴수당 계산기</h2><p class="desc">주 근무시간과 시급으로 주휴수당 · 주급 · 월급을 환산해요.</p><span class="btn ghost">바로 계산하기 →</span></div></a>
+    <a class="card" href="/tools/margin-calculator.html"><img src="thumb_calc_margin.jpg" alt="마진율 · 판매가 계산기 화면" loading="lazy"><div class="body">
+      <div><span class="tag">판매 · 가격</span><span class="tag free">완전 무료</span></div>
+      <h2>마진율 · 판매가 계산기</h2><p class="desc">원가 · 수수료를 넣으면 마진과 권장 판매가가 나와요.</p><span class="btn ghost">바로 계산하기 →</span></div></a>
   </div>
 </section>
 
 <main>
   <div class="ad-top" id="adTop"></div>
+  <div class="paid-head">
+    <h2 class="sec">유료 도구 <span class="tag paid">5,000원 · 1회 구매</span></h2>
+    <p>가게 · 사업 업무를 통째로 관리하는 도구예요. 무료판이 있는 도구는 먼저 써 보고 결정할 수 있어요.</p>
+  </div>
   <div class="notice" id="notice"></div>
   <div class="grid" id="grid"></div>
 </main>
