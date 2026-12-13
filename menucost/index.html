@@ -134,17 +134,7 @@
     <div id="gateMsg"></div>
     <div id="freeBox">
       <div class="or">키가 없나요?</div>
-      <button class="ghost" id="freeBtn">무료판으로 먼저 써 보기</button>
-      <table class="cmp">
-        <tr><th></th><th>무료판</th><th>정식판</th></tr>
-        <tr><td>메뉴 등록</td><td>5개까지</td><td>무제한</td></tr>
-        <tr><td>재료 등록 · 단가 자동 계산</td><td>○</td><td>○</td></tr>
-        <tr><td>원가율 · 매장/배달 마진</td><td>○</td><td>○</td></tr>
-        <tr><td>메뉴 분석 · 인상 시뮬레이션 · 손익분기</td><td>-</td><td>○</td></tr>
-        <tr><td>인쇄 · 엑셀용 CSV</td><td>-</td><td>○</td></tr>
-        <tr><td>백업 · 불러오기</td><td>○</td><td>○</td></tr>
-      </table>
-      <p class="fnote">무료판에서 입력한 내용은 정식판 키를 넣어도 그대로 이어져요.<br><a class="buyLink" href="#" target="_blank" rel="noopener">정식판 구매 안내 (5,000원) ↗</a></p>
+      <p class="fnote"><a class="buyLink" href="#" target="_blank" rel="noopener">구매 안내 (5,000원) ↗</a></p>
     </div>
   </div>
 </div>
@@ -400,16 +390,11 @@ function upsell(msg) {
   if (confirm(msg + "\n\n정식판(5,000원) 구매 안내 페이지를 열까요?\n이미 키가 있다면 [취소] 후 위쪽 [라이선스 키 입력]을 눌러 주세요.")) window.open(BUY_URL, "_blank", "noopener");
 }
 function startFree() { FREE = true; appStarted = true; startApp("무료판 (라이선스 없음)"); }
-$("freeBtn").onclick = () => {
-  localStorage.setItem(LS_FREE, "1");
-  if (appStarted) { $("gate").classList.add("hidden"); $("app").classList.remove("hidden"); return; }
-  startFree();
-};
 $("freeKey").onclick = () => { $("keyInput").value = ""; $("freeBox").classList.remove("hidden"); showGate(""); };
 
 async function boot() {
   const k = localStorage.getItem(LS_LIC);
-  if (!k) return localStorage.getItem(LS_FREE) ? startFree() : showGate("");
+  if (!k) return showGate("");  // 무료판 제거(12/14)
   const r = await checkLicense(k);
   if (r.ok) {
     const s = await lockCheck(r.id);
