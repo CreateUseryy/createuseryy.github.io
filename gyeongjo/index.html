@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="ko" translate="no">
+<head>
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NXL9Q3J6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google" content="notranslate">
+<title>경조사비 장부 – 축의금 · 부조금 받은 돈 · 낸 돈 정리 (무료) | 개발과제작</title>
+<meta name="description" content="결혼식 축의금, 장례식 부조금, 돌잔치 등 받은 돈과 낸 돈을 사람별로 정리하는 무료 경조사비 장부. 회원가입 없이 브라우저에 저장되고, 엑셀 CSV · 백업 · 인쇄를 지원해요.">
+<link rel="canonical" href="https://createuseryy.github.io/gyeongjo/">
+<style>
+  :root { --main:#2F5597; --bg:#F4F6FA; --line:#E1E6EF; --red:#D93025; --green:#2E7D32; --orange:#C55A11; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Malgun Gothic","Apple SD Gothic Neo",sans-serif; background:var(--bg); color:#222; font-size:14px; }
+  button { font:inherit; cursor:pointer; border:1px solid var(--main); background:var(--main); color:#fff; border-radius:6px; padding:7px 14px; }
+  button.ghost { background:#fff; color:var(--main); }
+  button.danger { background:#fff; color:var(--red); border-color:var(--red); }
+  button.sm { padding:3px 9px; font-size:12px; }
+  input, select, textarea { font:inherit; border:1px solid #C9D1DF; border-radius:6px; padding:7px 8px; background:#fff; min-width:0; }
+  input.num { text-align:right; }
+  .hidden { display:none !important; }
+  .sp { flex:1; }
+  .red { color:var(--red); } .green { color:var(--green); } .muted { color:#999; }
+  header { background:#fff; border-bottom:1px solid var(--line); }
+  header .in { max-width:1100px; margin:0 auto; padding:12px 16px 0; }
+  header h1 { margin:0 0 4px; font-size:20px; color:var(--main); }
+  header h1 small { font-size:12px; color:#2e7d32; background:#e7f5e8; border-radius:10px; padding:2px 8px; margin-left:8px; vertical-align:middle; font-weight:normal; }
+  header p { margin:0 0 10px; color:#667; font-size:13px; }
+  .tabs { display:flex; gap:4px; flex-wrap:wrap; }
+  .tabs button { background:none; color:#555; border:none; border-bottom:3px solid transparent; border-radius:0; padding:9px 14px; }
+  .tabs button.on { color:var(--main); border-bottom-color:var(--main); font-weight:bold; }
+  main { max-width:1100px; margin:0 auto; padding:16px; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:10px; margin-bottom:14px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:10px; padding:12px 14px; }
+  .card .k { font-size:12.5px; color:#778; } .card .v { font-size:20px; font-weight:bold; margin-top:4px; }
+  .box { background:#fff; border:1px solid var(--line); border-radius:10px; padding:14px; margin-bottom:14px; }
+  .box h2 { margin:0 0 10px; font-size:15.5px; }
+  .form { display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:8px; align-items:end; }
+  .form label { font-size:12.5px; color:#556; display:flex; flex-direction:column; gap:3px; }
+  .seg2 { display:flex; } .seg2 button { flex:1; background:#fff; color:#555; border-color:#C9D1DF; border-radius:0; }
+  .seg2 button:first-child { border-radius:6px 0 0 6px; } .seg2 button:last-child { border-radius:0 6px 6px 0; }
+  .seg2 button.on.in { background:var(--green); border-color:var(--green); color:#fff; }
+  .seg2 button.on.out { background:var(--orange); border-color:var(--orange); color:#fff; }
+  .toolbar { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:10px; }
+  table { width:100%; border-collapse:collapse; background:#fff; }
+  th, td { border-bottom:1px solid #EEF0F4; padding:8px 6px; text-align:left; vertical-align:top; }
+  th { background:#F7F9FC; font-size:12.5px; color:#556; position:sticky; top:0; }
+  td.n, th.n { text-align:right; white-space:nowrap; }
+  .tw { overflow:auto; border:1px solid var(--line); border-radius:10px; }
+  .pill { display:inline-block; font-size:11.5px; border-radius:9px; padding:1px 7px; }
+  .pill.in { background:#e7f5e8; color:var(--green); } .pill.out { background:#fdf0e6; color:var(--orange); }
+  tr.click { cursor:pointer; } tr.click:hover td { background:#F7F9FC; }
+  .empty { text-align:center; color:#999; padding:30px; }
+  .modal { position:fixed; inset:0; background:rgba(0,0,0,.35); display:flex; align-items:center; justify-content:center; padding:16px; z-index:10; }
+  .mbox { background:#fff; border-radius:12px; padding:20px; width:100%; max-width:620px; max-height:90vh; overflow:auto; }
+  .mbox h3 { margin:0 0 12px; }
+  textarea { width:100%; }
+  #toast { position:fixed; left:50%; bottom:24px; transform:translateX(-50%); background:#333; color:#fff; padding:9px 16px; border-radius:20px; opacity:0; transition:.2s; pointer-events:none; }
+  #toast.on { opacity:1; }
+  .help { font-size:12.5px; color:#778; line-height:1.6; }
+  .xstore { max-width:1100px; margin:36px auto 24px; padding:16px 16px 0; border-top:1px solid #e3e7ee; text-align:center; font-size:12.5px; }
+  .xstore a { display:inline-block; color:#8a94a6; text-decoration:none; padding:6px 14px; border:1px solid #dde2ea; border-radius:16px; background:#fff; margin:3px; }
+  .xstore a:hover { color:#2F5597; border-color:#2F5597; background:#f3f6fb; }
+  #printArea { display:none; }
+  @media print {
+    body > *:not(#printArea) { display:none !important; }
+    #printArea { display:block; font-size:12px; }
+    #printArea table { font-size:11.5px; } #printArea th { position:static; }
+  }
+</style>
+</head>
+<body>
+<header><div class="in">
+  <h1>경조사비 장부<small>완전 무료</small></h1>
+  <p>받은 돈 · 낸 돈을 적어 두면 사람별로 주고받은 금액이 정리돼요. 내용은 이 브라우저에만 저장돼요.</p>
+  <div class="tabs">
+    <button data-tab="list" class="on">내역</button>
+    <button data-tab="people">사람별</button>
+    <button data-tab="events">내 행사</button>
+    <button data-tab="set">백업 · 설정</button>
+  </div>
+</div></header>
+
+<main>
+  <section id="tab-list">
+    <div class="cards" id="sumCards"></div>
+    <div class="box">
+      <h2 id="fTitle">내역 추가</h2>
+      <div class="form">
+        <label>구분<div class="seg2" id="fDir"><button class="on in" data-v="in">받음</button><button data-v="out">보냄</button></div></label>
+        <label>날짜<input type="date" id="fDate"></label>
+        <label>이름<input id="fName" list="nameList" placeholder="홍길동" autocomplete="off"></label>
+        <label>관계<select id="fRel"></select></label>
+        <label>행사<select id="fEv"></select></label>
+        <label>금액(원)<input id="fAmt" class="num" inputmode="numeric" placeholder="50,000"></label>
+        <label>방법<select id="fHow"><option>현금</option><option>계좌이체</option><option>선물</option><option>기타</option></select></label>
+        <label>메모<input id="fMemo" placeholder="예: 딸 결혼, 화환"></label>
+        <div style="display:flex;gap:6px"><button id="fSave" style="flex:1">추가</button><button class="ghost hidden" id="fCancel">취소</button></div>
+      </div>
+      <datalist id="nameList"></datalist>
+      <p class="help" id="fHint"></p>
+    </div>
+    <div class="toolbar">
+      <input id="q" placeholder="이름 · 메모 검색" style="flex:1;min-width:160px">
+      <select id="fy"></select>
+      <select id="fd"><option value="">받음 + 보냄</option><option value="in">받음만</option><option value="out">보냄만</option></select>
+      <button class="ghost" id="bCsv">엑셀(CSV)</button>
+      <button class="ghost" id="bPrint">인쇄</button>
+    </div>
+    <div class="tw"><table><thead><tr><th>날짜</th><th>구분</th><th>이름</th><th>관계</th><th>행사</th><th class="n">금액</th><th>방법</th><th>메모</th><th></th></tr></thead><tbody id="tbList"></tbody></table></div>
+  </section>
+
+  <section id="tab-people" class="hidden">
+    <div class="toolbar">
+      <input id="pq" placeholder="이름 검색" style="flex:1;min-width:160px">
+      <select id="pf"><option value="">전체</option><option value="owe">받기만 한 사람 (갚을 차례)</option><option value="due">보내기만 한 사람</option></select>
+    </div>
+    <p class="help">받은 금액이 보낸 금액보다 많은 사람은 <b class="green">초록색</b>, 보낸 금액이 더 많은 사람은 <b style="color:#C55A11">주황색</b>이에요. 줄을 누르면 그 사람과 주고받은 내역이 나와요.</p>
+    <div class="tw"><table><thead><tr><th>이름</th><th>관계</th><th class="n">받은 돈</th><th class="n">보낸 돈</th><th class="n">차이</th><th>마지막</th></tr></thead><tbody id="tbPeople"></tbody></table></div>
+  </section>
+
+  <section id="tab-events" class="hidden">
+    <div class="box">
+      <h2>내 행사 축의금 · 부조금 한 번에 입력</h2>
+      <p class="help">결혼식 · 장례식 방명록을 보면서 한 줄에 한 명씩 <b>이름 금액 (관계)</b> 순서로 적으세요. 예) <code>김철수 100000 직장</code>, <code>이영희 5만 친구</code></p>
+      <div class="form" style="margin-bottom:8px">
+        <label>행사<select id="eEv"></select></label>
+        <label>날짜<input type="date" id="eDate"></label>
+        <label>메모(공통)<input id="eMemo" placeholder="예: 내 결혼식"></label>
+      </div>
+      <textarea id="eText" rows="8" placeholder="김철수 100000 직장&#10;이영희 5만 친구&#10;박민수 30000"></textarea>
+      <div class="toolbar" style="margin-top:8px"><button id="eGo">받은 내역으로 추가</button><span class="help" id="ePrev"></span></div>
+    </div>
+    <div class="box"><h2>행사별 합계</h2><div class="tw"><table><thead><tr><th>날짜</th><th>행사</th><th>메모</th><th class="n">인원</th><th class="n">받은 합계</th></tr></thead><tbody id="tbEvents"></tbody></table></div></div>
+  </section>
+
+  <section id="tab-set" class="hidden">
+    <div class="box">
+      <h2>백업 · 다른 기기로 옮기기</h2>
+      <p class="help">이 장부는 서버가 아닌 지금 쓰는 브라우저에 저장돼요. 브라우저 기록을 지우거나 기기를 바꾸기 전에 백업 파일을 저장해 두세요.</p>
+      <div class="toolbar"><button id="sBackup">백업 파일 저장</button><button class="ghost" id="sRestore">백업 불러오기</button><input type="file" id="sFile" accept=".json" class="hidden"></div>
+    </div>
+    <div class="box">
+      <h2>관계 · 행사 목록</h2>
+      <div class="form"><label>관계 (쉼표로 구분)<input id="sRel"></label><label>행사 (쉼표로 구분)<input id="sEv"></label></div>
+    </div>
+    <div class="box">
+      <h2>기타</h2>
+      <div class="toolbar"><button class="ghost" id="sSample">예시 데이터 넣어 보기</button><button class="danger" id="sClear">모두 삭제</button></div>
+    </div>
+  </section>
+</main>
+
+<div class="xstore">
+  <a href="https://createuseryy.github.io/tools/?from=gyeongjo" target="_blank" rel="noopener">무료 도구 더 보기 ↗</a>
+  <a href="https://createuseryy.github.io/?from=gyeongjo" target="_blank" rel="noopener">개발과제작의 다른 업무 도구 ↗</a>
+</div>
+
+<div id="modal" class="modal hidden"><div class="mbox" id="mBody"></div></div>
+<div id="printArea"></div>
+<div id="toast"></div>
+
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const LS = "gj_data_v1";
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const num = v => { const n = parseFloat(String(v == null ? "" : v).replace(/[^0-9.\-]/g, "")); return isFinite(n) ? n : 0; };
+const won = n => Math.round(n).toLocaleString("ko-KR") + "원";
+const today = () => { const t = new Date(); return new Date(t.getTime() - t.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };
+function toast(t) { const e = $("toast"); e.textContent = t; e.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove("on"), 1800); }
+
+function newDB() { return { v: 1, seq: 1, rels: ["가족", "친척", "친구", "직장", "이웃", "지인", "기타"], evs: ["결혼", "장례", "돌잔치", "생일 · 칠순", "개업", "출산", "입학 · 졸업", "기타"], items: [] }; }
+let DB = newDB();
+function load() { try { const d = JSON.parse(localStorage.getItem(LS) || "null"); if (d && Array.isArray(d.items)) DB = Object.assign(newDB(), d); } catch (e) {} }
+function save() { try { localStorage.setItem(LS, JSON.stringify(DB)); } catch (e) { alert("브라우저 저장 공간이 부족해요. 백업 파일을 저장해 주세요."); } }
+const uid = () => "g" + Date.now().toString(36) + (DB.seq++).toString(36);
+const opts = (arr, sel) => arr.map(v => `<option${v === sel ? " selected" : ""}>${esc(v)}</option>`).join("");
+
+/* ---- 입력 ---- */
+let DIR = "in", EDIT = null;
+document.querySelectorAll("#fDir button").forEach(b => b.onclick = e => { e.preventDefault(); setDir(b.dataset.v); });
+function setDir(v) { DIR = v; document.querySelectorAll("#fDir button").forEach(x => { x.className = x.dataset.v === v ? "on " + v : ""; }); }
+function fillSelects() {
+  $("fRel").innerHTML = opts(DB.rels); $("fEv").innerHTML = opts(DB.evs); $("eEv").innerHTML = opts(DB.evs);
+  $("sRel").value = DB.rels.join(", "); $("sEv").value = DB.evs.join(", ");
+}
+$("fAmt").oninput = () => { const d = $("fAmt").value.replace(/[^0-9]/g, ""); $("fAmt").value = d ? Number(d).toLocaleString("ko-KR") : ""; };
+$("fName").oninput = () => {
+  const n = $("fName").value.trim(), its = DB.items.filter(i => i.name === n);
+  if (!n || !its.length) { $("fHint").textContent = ""; return; }
+  const last = its.slice().sort((a, b) => b.date.localeCompare(a.date))[0];
+  const inn = its.filter(i => i.dir === "in").reduce((a, i) => a + i.amt, 0), out = its.filter(i => i.dir === "out").reduce((a, i) => a + i.amt, 0);
+  $("fHint").innerHTML = `<b>${esc(n)}</b>님과의 기록: 받은 돈 ${won(inn)} · 보낸 돈 ${won(out)} · 마지막 ${esc(last.date)} ${esc(last.ev)} ${last.dir === "in" ? "받음" : "보냄"} ${won(last.amt)}`;
+  if (!EDIT) $("fRel").value = last.rel;
+};
+function resetForm() {
+  EDIT = null; $("fTitle").textContent = "내역 추가"; $("fSave").textContent = "추가"; $("fCancel").classList.add("hidden");
+  $("fName").value = ""; $("fAmt").value = ""; $("fMemo").value = ""; $("fHint").textContent = "";
+  if (!$("fDate").value) $("fDate").value = today();
+}
+$("fCancel").onclick = resetForm;
+$("fSave").onclick = () => {
+  const name = $("fName").value.trim(), amt = num($("fAmt").value);
+  if (!name) return alert("이름을 넣어 주세요."), $("fName").focus();
+  if (!amt && $("fHow").value !== "선물") return alert("금액을 넣어 주세요."), $("fAmt").focus();
+  const it = { dir: DIR, date: $("fDate").value || today(), name, rel: $("fRel").value, ev: $("fEv").value, amt, how: $("fHow").value, memo: $("fMemo").value.trim() };
+  if (EDIT) Object.assign(DB.items.find(i => i.id === EDIT), it); else DB.items.push(Object.assign({ id: uid() }, it));
+  save(); toast(EDIT ? "고쳤어요" : "추가했어요"); resetForm(); renderAll(); $("fName").focus();
+};
+$("fName").onkeydown = $("fAmt").onkeydown = $("fMemo").onkeydown = e => { if (e.key === "Enter") $("fSave").click(); };
+function editItem(id) {
+  const i = DB.items.find(x => x.id === id); if (!i) return;
+  EDIT = id; setDir(i.dir); $("fDate").value = i.date; $("fName").value = i.name; $("fRel").value = i.rel; $("fEv").value = i.ev;
+  $("fAmt").value = i.amt ? i.amt.toLocaleString("ko-KR") : ""; $("fHow").value = i.how; $("fMemo").value = i.memo;
+  $("fTitle").textContent = "내역 고치기"; $("fSave").textContent = "저장"; $("fCancel").classList.remove("hidden");
+  showTab("list"); window.scrollTo({ top: 0, behavior: "smooth" });
+}
+function delItem(id) {
+  if (!confirm("이 내역을 지울까요?")) return;
+  DB.items = DB.items.filter(i => i.id !== id); save(); renderAll(); toast("지웠어요");
+}
+
+/* ---- 내역 ---- */
+function filtered() {
+  const q = $("q").value.trim(), y = $("fy").value, d = $("fd").value;
+  return DB.items.filter(i => (!y || i.date.startsWith(y)) && (!d || i.dir === d) && (!q || (i.name + " " + i.memo + " " + i.rel + " " + i.ev).includes(q)))
+    .sort((a, b) => b.date.localeCompare(a.date) || b.id.localeCompare(a.id));
+}
+function renderList() {
+  const years = [...new Set(DB.items.map(i => i.date.slice(0, 4)))].sort().reverse(), cur = $("fy").value;
+  $("fy").innerHTML = `<option value="">전체 기간</option>` + years.map(y => `<option value="${y}"${y === cur ? " selected" : ""}>${y}년</option>`).join("");
+  const L = filtered();
+  const inn = L.filter(i => i.dir === "in").reduce((a, i) => a + i.amt, 0), out = L.filter(i => i.dir === "out").reduce((a, i) => a + i.amt, 0);
+  const label = $("fy").value ? $("fy").value + "년 " : "";
+  $("sumCards").innerHTML = [[label + "받은 돈", won(inn), "green"], [label + "보낸 돈", won(out), "red"], ["차이 (받음 − 보냄)", won(inn - out), ""], ["기록 건수", L.length + "건", ""]]
+    .map(([k, v, c]) => `<div class="card"><div class="k">${k}</div><div class="v ${c}">${v}</div></div>`).join("");
+  $("tbList").innerHTML = L.length ? L.map(i => `<tr><td>${esc(i.date)}</td><td><span class="pill ${i.dir}">${i.dir === "in" ? "받음" : "보냄"}</span></td><td><b>${esc(i.name)}</b></td><td>${esc(i.rel)}</td><td>${esc(i.ev)}</td><td class="n">${won(i.amt)}</td><td>${esc(i.how)}</td><td>${esc(i.memo)}</td>
+    <td style="white-space:nowrap"><button class="ghost sm" data-e="${i.id}">고치기</button> <button class="danger sm" data-d="${i.id}">삭제</button></td></tr>`).join("")
+    : `<tr><td colspan="9" class="empty">${DB.items.length ? "조건에 맞는 내역이 없어요." : "아직 기록이 없어요. 위에서 첫 내역을 추가하거나 [백업 · 설정]에서 예시 데이터를 넣어 보세요."}</td></tr>`;
+  $("nameList").innerHTML = [...new Set(DB.items.map(i => i.name))].map(n => `<option value="${esc(n)}">`).join("");
+}
+$("tbList").onclick = e => { const b = e.target.closest("button"); if (!b) return; if (b.dataset.e) editItem(b.dataset.e); if (b.dataset.d) delItem(b.dataset.d); };
+["q", "fy", "fd"].forEach(id => $(id).addEventListener("input", renderList));
+
+/* ---- 사람별 ---- */
+function people() {
+  const m = new Map();
+  DB.items.forEach(i => {
+    const p = m.get(i.name) || { name: i.name, rel: i.rel, inn: 0, out: 0, last: null };
+    if (i.dir === "in") p.inn += i.amt; else p.out += i.amt;
+    if (!p.last || i.date >= p.last.date) { p.last = i; p.rel = i.rel; }
+    m.set(i.name, p);
+  });
+  return [...m.values()];
+}
+function renderPeople() {
+  const q = $("pq").value.trim(), f = $("pf").value;
+  const P = people().filter(p => (!q || p.name.includes(q)) && (!f || (f === "owe" ? p.inn > 0 && !p.out : p.out > 0 && !p.inn)))
+    .sort((a, b) => b.last.date.localeCompare(a.last.date));
+  $("tbPeople").innerHTML = P.length ? P.map(p => { const d = p.inn - p.out;
+    return `<tr class="click" data-n="${esc(p.name)}"><td><b>${esc(p.name)}</b></td><td>${esc(p.rel)}</td><td class="n">${won(p.inn)}</td><td class="n">${won(p.out)}</td>
+    <td class="n" style="color:${d > 0 ? "#2E7D32" : d < 0 ? "#C55A11" : "#999"}">${d > 0 ? "+" : ""}${won(d)}</td><td>${esc(p.last.date)} ${esc(p.last.ev)} ${p.last.dir === "in" ? "받음" : "보냄"}</td></tr>`; }).join("")
+    : `<tr><td colspan="6" class="empty">해당하는 사람이 없어요.</td></tr>`;
+}
+$("tbPeople").onclick = e => {
+  const tr = e.target.closest("tr[data-n]"); if (!tr) return;
+  const n = tr.dataset.n, L = DB.items.filter(i => i.name === n).sort((a, b) => b.date.localeCompare(a.date));
+  $("mBody").innerHTML = `<h3>${esc(n)}님과 주고받은 내역</h3><div class="tw"><table><tr><th>날짜</th><th>구분</th><th>행사</th><th class="n">금액</th><th>메모</th></tr>
+    ${L.map(i => `<tr><td>${esc(i.date)}</td><td><span class="pill ${i.dir}">${i.dir === "in" ? "받음" : "보냄"}</span></td><td>${esc(i.ev)}</td><td class="n">${won(i.amt)}</td><td>${esc(i.memo)}</td></tr>`).join("")}</table></div>
+    <div class="toolbar" style="margin-top:12px"><span class="sp"></span><button class="ghost" id="mAdd">이 사람 내역 추가</button><button id="mClose">닫기</button></div>`;
+  $("modal").classList.remove("hidden");
+  $("mClose").onclick = closeModal;
+  $("mAdd").onclick = () => { closeModal(); resetForm(); $("fName").value = n; $("fName").oninput(); showTab("list"); $("fAmt").focus(); };
+};
+function closeModal() { $("modal").classList.add("hidden"); }
+$("modal").onclick = e => { if (e.target.id === "modal") closeModal(); };
+["pq", "pf"].forEach(id => $(id).addEventListener("input", renderPeople));
+
+/* ---- 내 행사 일괄 입력 ---- */
+function parseLines() {
+  const rel = new Set(DB.rels);
+  return $("eText").value.split(/\n/).map(s => s.trim()).filter(Boolean).map(line => {
+    const parts = line.split(/[\s,\t]+/); let amt = 0, name = [], r = "";
+    parts.forEach(p => {
+      const m = p.match(/^([\d,.]+)(만|만원|원)?$/);
+      if (m && !amt) { amt = num(m[1]) * (m[2] && m[2].startsWith("만") ? 10000 : 1); }
+      else if (rel.has(p)) r = p; else name.push(p);
+    });
+    return { name: name.join(" "), amt, rel: r || "지인", ok: !!name.length && amt > 0, line };
+  });
+}
+$("eText").oninput = () => { const L = parseLines(), ok = L.filter(x => x.ok);
+  $("ePrev").textContent = L.length ? `${ok.length}명 · 합계 ${won(ok.reduce((a, x) => a + x.amt, 0))}` + (L.length > ok.length ? ` (읽지 못한 줄 ${L.length - ok.length}개)` : "") : ""; };
+$("eGo").onclick = () => {
+  const L = parseLines(), ok = L.filter(x => x.ok), bad = L.filter(x => !x.ok);
+  if (!ok.length) return alert("읽을 수 있는 줄이 없어요. 한 줄에 '이름 금액' 순서로 적어 주세요.");
+  if (!confirm(`${ok.length}명, 합계 ${won(ok.reduce((a, x) => a + x.amt, 0))}을 받은 내역으로 추가할까요?` + (bad.length ? `\n\n읽지 못한 줄 ${bad.length}개는 빼고 추가해요:\n` + bad.map(x => x.line).join("\n") : ""))) return;
+  const date = $("eDate").value || today(), ev = $("eEv").value, memo = $("eMemo").value.trim();
+  ok.forEach(x => DB.items.push({ id: uid(), dir: "in", date, name: x.name, rel: x.rel, ev, amt: x.amt, how: "현금", memo }));
+  save(); $("eText").value = bad.map(x => x.line).join("\n"); $("eText").oninput(); renderAll(); toast(`${ok.length}명 추가했어요`);
+};
+function renderEvents() {
+  const m = new Map();
+  DB.items.filter(i => i.dir === "in").forEach(i => { const k = i.date + "|" + i.ev + "|" + i.memo; const e = m.get(k) || { date: i.date, ev: i.ev, memo: i.memo, n: 0, sum: 0 }; e.n++; e.sum += i.amt; m.set(k, e); });
+  const E = [...m.values()].filter(e => e.n >= 2).sort((a, b) => b.date.localeCompare(a.date));
+  $("tbEvents").innerHTML = E.length ? E.map(e => `<tr><td>${esc(e.date)}</td><td>${esc(e.ev)}</td><td>${esc(e.memo)}</td><td class="n">${e.n}명</td><td class="n"><b>${won(e.sum)}</b></td></tr>`).join("")
+    : `<tr><td colspan="5" class="empty">같은 날 같은 행사로 2명 이상 받은 기록이 생기면 여기에 모아 보여 줘요.</td></tr>`;
+}
+
+/* ---- 내보내기 · 백업 ---- */
+const stamp = () => today().replace(/-/g, "");
+function dl(name, text, type) { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); }
+const csv = R => "﻿" + R.map(r => r.map(v => { v = String(v == null ? "" : v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }).join(",")).join("\r\n");
+$("bCsv").onclick = () => {
+  const R = [["날짜", "구분", "이름", "관계", "행사", "금액", "방법", "메모"]];
+  filtered().forEach(i => R.push([i.date, i.dir === "in" ? "받음" : "보냄", i.name, i.rel, i.ev, i.amt, i.how, i.memo]));
+  dl(`경조사비_${stamp()}.csv`, csv(R), "text/csv;charset=utf-8"); toast("CSV를 저장했어요 (엑셀에서 열 수 있어요)");
+};
+$("bPrint").onclick = () => {
+  const L = filtered();
+  $("printArea").innerHTML = `<h2>경조사비 장부 ${$("fy").value ? "(" + $("fy").value + "년)" : ""}</h2>
+    <p>받은 돈 ${won(L.filter(i => i.dir === "in").reduce((a, i) => a + i.amt, 0))} · 보낸 돈 ${won(L.filter(i => i.dir === "out").reduce((a, i) => a + i.amt, 0))} · ${L.length}건</p>
+    <table><tr><th>날짜</th><th>구분</th><th>이름</th><th>관계</th><th>행사</th><th class="n">금액</th><th>메모</th></tr>
+    ${L.map(i => `<tr><td>${esc(i.date)}</td><td>${i.dir === "in" ? "받음" : "보냄"}</td><td>${esc(i.name)}</td><td>${esc(i.rel)}</td><td>${esc(i.ev)}</td><td class="n">${won(i.amt)}</td><td>${esc(i.memo)}</td></tr>`).join("")}</table>`;
+  window.print();
+};
+$("sBackup").onclick = () => { dl(`경조사비_백업_${stamp()}.json`, JSON.stringify(DB), "application/json"); toast("백업 파일을 저장했어요"); };
+$("sRestore").onclick = () => $("sFile").click();
+$("sFile").onchange = async e => {
+  const f = e.target.files[0]; e.target.value = ""; if (!f) return;
+  let d; try { d = JSON.parse(await f.text()); } catch (x) { return alert("백업 파일을 읽을 수 없어요."); }
+  if (!d || !Array.isArray(d.items)) return alert("경조사비 장부 백업 파일이 아니에요.");
+  if (!confirm(`내역 ${d.items.length}건을 불러올까요?\n지금 데이터는 백업 파일 내용으로 바뀌어요.`)) return;
+  DB = Object.assign(newDB(), d); save(); fillSelects(); renderAll(); toast("불러왔어요");
+};
+const listOf = v => [...new Set(v.split(/[,，]/).map(s => s.trim()).filter(Boolean))];
+$("sRel").onchange = () => { const l = listOf($("sRel").value); if (l.length) DB.rels = l; save(); fillSelects(); };
+$("sEv").onchange = () => { const l = listOf($("sEv").value); if (l.length) DB.evs = l; save(); fillSelects(); };
+$("sClear").onclick = () => {
+  if (!confirm("모든 내역을 삭제할까요? 되돌릴 수 없어요. (먼저 백업 파일 저장을 추천해요)") || !confirm("정말 모두 삭제할까요?")) return;
+  DB.items = []; save(); renderAll(); toast("모두 삭제했어요");
+};
+$("sSample").onclick = () => {
+  if (DB.items.length && !confirm("예시 데이터를 넣으면 지금 내역이 예시로 바뀌어요. 계속할까요?")) return;
+  const y = new Date().getFullYear(), I = (dir, date, name, rel, ev, amt, memo) => ({ id: uid(), dir, date, name, rel, ev, amt, how: "계좌이체", memo: memo || "" });
+  DB.items = [
+    I("out", `${y - 1}-04-12`, "김민준", "친구", "결혼", 100000, "대학 동기"), I("out", `${y - 1}-09-03`, "박서연", "직장", "장례", 50000, "부친상"),
+    I("out", `${y}-03-22`, "이도윤", "친척", "돌잔치", 100000), I("out", `${y}-06-15`, "최지우", "직장", "결혼", 50000),
+    I("in", `${y}-10-18`, "김민준", "친구", "결혼", 100000, "내 결혼식"), I("in", `${y}-10-18`, "박서연", "직장", "결혼", 50000, "내 결혼식"),
+    I("in", `${y}-10-18`, "정하은", "친구", "결혼", 100000, "내 결혼식"), I("in", `${y}-10-18`, "이도윤", "친척", "결혼", 200000, "내 결혼식"),
+    I("in", `${y}-10-18`, "한지호", "직장", "결혼", 50000, "내 결혼식")];
+  save(); renderAll(); showTab("list"); toast("예시 데이터를 넣었어요");
+};
+
+/* ---- 시작 ---- */
+let TAB = "list";
+function showTab(t) {
+  TAB = t;
+  document.querySelectorAll(".tabs button").forEach(x => x.classList.toggle("on", x.dataset.tab === t));
+  document.querySelectorAll("main > section").forEach(s => s.classList.toggle("hidden", s.id !== "tab-" + t));
+  renderAll();
+}
+document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => showTab(b.dataset.tab));
+function renderAll() { if (TAB === "list") renderList(); if (TAB === "people") renderPeople(); if (TAB === "events") renderEvents(); }
+load(); fillSelects(); $("fDate").value = today(); $("eDate").value = today(); resetForm(); renderAll();
+</script>
+</body>
+</html>
