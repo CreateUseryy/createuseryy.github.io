@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>관리자 · 방문 통계</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;background:#f4f6fb;color:#1d2433}
+.wrap{max-width:1000px;margin:0 auto;padding:28px 16px 60px}
+h1{font-size:22px;margin:0 0 4px}
+.sub{color:#6b7385;font-size:13px;margin-bottom:20px}
+.card{background:#fff;border-radius:14px;box-shadow:0 2px 10px rgba(20,40,90,.07);padding:18px 20px;margin-bottom:16px}
+#login{max-width:360px;margin:80px auto}
+#login input{width:100%;padding:12px;border:1px solid #cfd6e4;border-radius:10px;font-size:15px;margin:10px 0}
+button{background:#2563eb;color:#fff;border:0;border-radius:10px;padding:11px 16px;font-size:14px;cursor:pointer}
+button.ghost{background:#eef2fb;color:#2563eb}
+#err{color:#d93025;font-size:13px;min-height:18px}
+.sum{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.sum div{background:#f4f7ff;border-radius:12px;padding:12px}
+.sum b{display:block;font-size:24px;margin-top:4px}
+.sum span{font-size:12px;color:#6b7385}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.tab{background:#eef2fb;color:#3b4560;padding:7px 12px;border-radius:20px;font-size:13px;cursor:pointer;border:0}
+.tab.on{background:#2563eb;color:#fff}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:9px 8px;border-bottom:1px solid #eef1f6;text-align:right;white-space:nowrap}
+th{font-size:12px;color:#6b7385;font-weight:600;cursor:pointer;user-select:none}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:#f7f9ff}
+tbody tr.sel{background:#eaf1ff}
+td small{display:block;color:#98a0b3;font-size:11px}
+#chart{display:flex;align-items:flex-end;gap:3px;height:150px;padding-top:10px}
+#chart div{flex:1;background:#7aa2f7;border-radius:3px 3px 0 0;position:relative;min-height:1px}
+#chart div:hover{background:#2563eb}
+#chart div:hover::after{content:attr(data-t);position:absolute;bottom:100%;left:50%;transform:translateX(-50%);background:#1d2433;color:#fff;font-size:11px;padding:3px 6px;border-radius:5px;white-space:nowrap;margin-bottom:4px}
+.axis{display:flex;justify-content:space-between;font-size:11px;color:#98a0b3;margin-top:4px}
+.note{font-size:12px;color:#98a0b3;margin-top:8px}
+@media(max-width:640px){.sum{grid-template-columns:repeat(2,1fr)}.hide-m{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="login" class="card">
+    <h1>관리자</h1>
+    <div class="sub">방문 통계를 보려면 비밀번호를 입력하세요.</div>
+    <form onsubmit="login(event)">
+      <input id="pw" type="password" placeholder="비밀번호" autocomplete="current-password">
+      <div id="err"></div>
+      <button style="width:100%">확인</button>
+    </form>
+  </div>
+
+  <div id="app" hidden>
+    <div class="bar" style="justify-content:space-between">
+      <div><h1>방문 통계</h1><div class="sub" id="upd"></div></div>
+      <div><button class="ghost" onclick="load()">새로고침</button> <button class="ghost" onclick="logout()">로그아웃</button></div>
+    </div>
+    <div class="card">
+      <div class="sum">
+        <div><span>오늘</span><b id="s0">0</b></div>
+        <div><span>최근 7일</span><b id="s7">0</b></div>
+        <div><span>최근 30일</span><b id="s30">0</b></div>
+        <div><span>누적</span><b id="sAll">0</b></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="bar"><b id="ctitle" style="font-size:14px">일별 방문자 (최근 30일)</b></div>
+      <div id="chart"></div>
+      <div class="axis"><span id="a0"></span><span id="a1"></span></div>
+    </div>
+    <div class="card">
+      <div class="bar" id="tabs"></div>
+      <table>
+        <thead><tr>
+          <th data-k="name">페이지</th><th data-k="d0">오늘</th><th data-k="d1" class="hide-m">어제</th>
+          <th data-k="d7">7일</th><th data-k="d30">30일</th><th data-k="all">누적</th>
+        </tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <div class="note">숫자 = 순방문자 수(같은 기기에서 같은 날 여러 번 열어도 1명). 2026-12-14부터 집계. 행을 누르면 위 그래프가 그 페이지로 바뀝니다.</div>
+    </div>
+  </div>
+</div>
+<script>
+const API = "https://license-lock.devmake.workers.dev/stats";
+let DATA = null, cat = "도구", sortK = "all", sel = null;
+const kst = off => new Date(Date.now() + 9*3600e3 - off*86400e3).toISOString().slice(0,10);
+const SITE_PAGES = ["/", "/tools/", "/guide/", "/about.html", "/contact.html", "/privacy.html"];
+function category(p){ if (SITE_PAGES.includes(p)) return "사이트"; if (p.startsWith("/guide/")) return "가이드"; return "도구"; }
+
+async function login(e){
+  e && e.preventDefault();
+  const pw = document.getElementById("pw").value;
+  if (!pw) return;
+  sessionStorage.setItem("adm", pw);
+  await load();
+}
+function logout(){ sessionStorage.removeItem("adm"); location.reload(); }
+async function load(){
+  const pw = sessionStorage.getItem("adm"); if (!pw) return;
+  const err = document.getElementById("err"); err.textContent = "확인 중…";
+  try {
+    const r = await fetch(API, { method: "POST", body: JSON.stringify({ pw }) });
+    const j = await r.json();
+    if (!j.ok) { sessionStorage.removeItem("adm"); err.textContent = j.msg || "오류"; document.getElementById("login").hidden = false; document.getElementById("app").hidden = true; return; }
+    err.textContent = ""; DATA = j;
+    document.getElementById("login").hidden = true; document.getElementById("app").hidden = false;
+    document.getElementById("upd").textContent = "기준 " + new Date().toLocaleString("ko-KR");
+    render();
+  } catch (x) { err.textContent = "서버에 연결하지 못했어요."; }
+}
+function rowsData(){
+  const titles = {}; DATA.pages.forEach(p => titles[p.page] = p.title);
+  const all = {}; DATA.totals.forEach(t => all[t.page] = t.total);
+  const d = [kst(0), kst(1), kst(6), kst(29)];
+  const m = {};
+  Object.keys(all).forEach(p => m[p] = { page: p, name: (titles[p] || p).split(/ [·|\-–] /)[0], cat: category(p), d0: 0, d1: 0, d7: 0, d30: 0, all: all[p] });
+  DATA.daily.forEach(r => {
+    const o = m[r.page]; if (!o) return;
+    if (r.day === d[0]) o.d0 += r.n;
+    if (r.day === d[1]) o.d1 += r.n;
+    if (r.day >= d[2]) o.d7 += r.n;
+    if (r.day >= d[3]) o.d30 += r.n;
+  });
+  return Object.values(m);
+}
+function render(){
+  const list = rowsData();
+  const cats = ["전체", "도구", "가이드", "사이트"];
+  document.getElementById("tabs").innerHTML = cats.map(c => `<button class="tab${c===cat?" on":""}" onclick="cat='${c}';sel=null;render()">${c} (${list.filter(o=>c==="전체"||o.cat===c).length})</button>`).join("");
+  const rows = list.filter(o => cat === "전체" || o.cat === cat);
+  rows.sort((a,b) => sortK === "name" ? a.name.localeCompare(b.name) : (b[sortK] - a[sortK]) || (b.all - a.all));
+  const sum = k => rows.reduce((s,o) => s + o[k], 0);
+  document.getElementById("s0").textContent = sum("d0").toLocaleString();
+  document.getElementById("s7").textContent = sum("d7").toLocaleString();
+  document.getElementById("s30").textContent = sum("d30").toLocaleString();
+  document.getElementById("sAll").textContent = sum("all").toLocaleString();
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" })[c]);
+  document.getElementById("rows").innerHTML = rows.length ? rows.map(o => `<tr data-p="${esc(o.page)}" class="${o.page===sel?"sel":""}"><td>${esc(o.name)}<small>${esc(o.page)}</small></td><td>${o.d0}</td><td class="hide-m">${o.d1}</td><td>${o.d7}</td><td>${o.d30}</td><td><b>${o.all}</b></td></tr>`).join("")
+    : `<tr><td colspan="6" style="text-align:center;color:#98a0b3;padding:30px">아직 기록이 없어요.</td></tr>`;
+  document.querySelectorAll("#rows tr[data-p]").forEach(tr => tr.onclick = () => { sel = sel === tr.dataset.p ? null : tr.dataset.p; render(); });
+  // 그래프
+  const pages = sel ? [sel] : rows.map(o => o.page);
+  const days = []; for (let i = 29; i >= 0; i--) days.push(kst(i));
+  const cnt = {}; DATA.daily.forEach(r => { if (pages.includes(r.page)) cnt[r.day] = (cnt[r.day] || 0) + r.n; });
+  const mx = Math.max(1, ...days.map(d => cnt[d] || 0));
+  document.getElementById("chart").innerHTML = days.map(d => `<div style="height:${(cnt[d]||0)/mx*100}%" data-t="${d.slice(5)} · ${cnt[d]||0}명"></div>`).join("");
+  document.getElementById("a0").textContent = days[0].slice(5); document.getElementById("a1").textContent = days[29].slice(5);
+  const selRow = list.find(o => o.page === sel);
+  document.getElementById("ctitle").textContent = "일별 방문자 (최근 30일) · " + (selRow ? selRow.name : cat);
+}
+document.querySelectorAll("th[data-k]").forEach(th => th.onclick = () => { sortK = th.dataset.k; render(); });
+if (sessionStorage.getItem("adm")) load();
+</script>
+</body>
+</html>
