@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NXL9Q3J6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>대출 이자 계산기 – 원리금균등 · 원금균등 · 만기일시 상환 비교 (무료) | 개발과제작</title>
+<meta name="description" content="대출금액 · 금리 · 기간을 넣으면 원리금균등, 원금균등, 만기일시 상환 방식별 월 상환액과 총 이자를 한 번에 비교해요. 거치기간과 월별 상환 스케줄까지 보여주는 무료 대출 이자 계산기.">
+<link rel="canonical" href="https://createuseryy.github.io/tools/loan-repayment-calculator.html">
+<link rel="stylesheet" href="../site.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1670972686032394" crossorigin="anonymous"></script>
+<style>
+.sch { max-height:420px; overflow:auto; margin-top:8px; }
+.sch table { font-size:13.5px; }
+.sch td, .sch th { text-align:right; white-space:nowrap; }
+details summary { cursor:pointer; font-weight:bold; color:#2f5597; margin-top:14px; }
+</style>
+</head>
+<body>
+<nav class="topnav"><div class="in"><a class="logo" href="/">개발과제작 업무 도구</a><div class="menu"><a href="/">홈</a><a href="/guide/">활용 가이드</a><a href="/about.html">소개</a><a href="/contact.html">문의</a></div></div></nav>
+
+<article class="article">
+  <h1>대출 이자 · 상환 방식 비교 계산기</h1>
+  <div class="meta"><span class="freebadge">무료</span>대출 · 이자 · 2026년 12월 15일</div>
+  <p>같은 돈을 같은 금리로 빌려도 <b>어떻게 갚느냐</b>에 따라 매달 내는 돈과 전체 이자가 꽤 달라져요. 대출금액 · 금리 · 기간을 넣으면 원리금균등, 원금균등, 만기일시 세 가지 방식을 한 번에 비교하고, 월별 상환 스케줄도 보여줘요.</p>
+
+  <div class="calc">
+    <div class="seg" id="type"><button class="on" data-v="eq">원리금균등</button><button data-v="pr">원금균등</button><button data-v="bl">만기일시</button></div>
+    <div class="row">
+      <label>대출금액<input id="amt" class="money" inputmode="numeric" value="100,000,000"></label>
+      <label>연 금리 <small>(%)</small><input id="rate" inputmode="decimal" value="4.5"></label>
+      <label>대출 기간 <small>(년)</small><input id="years" inputmode="decimal" value="10"></label>
+      <label>거치기간 <small>(개월, 이자만 내는 기간)</small><input id="grace" inputmode="numeric" value="0"></label>
+    </div>
+    <div class="res" id="res"></div>
+    <div class="res" id="cmp"></div>
+    <p class="memo" id="memo"></p>
+    <details><summary>월별 상환 스케줄 보기</summary><div class="sch"><table id="sch"></table></div></details>
+  </div>
+
+  <h2>상환 방식 3가지 차이</h2>
+  <table>
+    <tr><th>방식</th><th>매달 내는 돈</th><th>총 이자</th><th>이런 분께</th></tr>
+    <tr><td>원리금균등</td><td>처음부터 끝까지 같음</td><td>중간</td><td>매달 나가는 돈을 일정하게 맞추고 싶을 때</td></tr>
+    <tr><td>원금균등</td><td>처음이 가장 많고 점점 줄어듦</td><td>가장 적음</td><td>초반 부담을 감당할 수 있고 이자를 줄이고 싶을 때</td></tr>
+    <tr><td>만기일시</td><td>매달 이자만, 마지막에 원금 전부</td><td>가장 많음</td><td>짧은 기간 빌리거나 만기에 목돈이 들어올 때</td></tr>
+  </table>
+  <p>원금균등이 이자가 적은 이유는 원금을 빨리 갚아서 이자가 붙는 잔액이 빨리 줄어들기 때문이에요. 대신 첫 달 상환액이 원리금균등보다 커요.</p>
+  <div class="tip">거치기간은 원금을 갚지 않고 이자만 내는 기간이에요. 당장은 편하지만 그만큼 원금이 늦게 줄어서 전체 이자는 늘어나요. 거치기간을 0과 12로 바꿔 보면서 총 이자를 비교해 보세요.</div>
+
+  <h2>자주 묻는 질문</h2>
+  <p><b>Q. 은행 앱에 나오는 금액과 조금 달라요.</b><br>은행은 일 단위로 이자를 계산하거나 원 단위를 자르는 방식이 조금씩 달라서 몇 원~몇백 원 차이가 날 수 있어요. 이 계산기는 매달 같은 비율(연 금리 ÷ 12)로 계산해요.</p>
+  <p><b>Q. 변동금리 대출이에요.</b><br>금리가 바뀌면 그때부터 상환액이 다시 계산돼요. 금리를 0.5%p, 1%p 올려 넣어 보면 금리가 오를 때 월 부담이 얼마나 늘지 미리 볼 수 있어요.</p>
+  <p><b>Q. 중간에 일부를 갚으면요?</b><br>남은 원금이 줄어 이후 이자가 줄어요. 다만 중도상환수수료가 붙을 수 있으니 대출 약정서에서 수수료율과 면제 기간을 확인하세요.</p>
+  <p class="note">※ 참고용 계산이에요. 실제 상환액은 금융회사의 계산 방식, 금리 변동, 수수료에 따라 다를 수 있어요.</p>
+
+  <div class="related"><b>함께 쓰면 좋은 도구 · 글</b><ul>
+    <li><a href="savings-interest-calculator.html">예금 · 적금 이자 계산기</a></li>
+    <li><a href="jeonse-wolse-calculator.html">전월세 전환 · 비교 계산기</a></li>
+    <li><a href="/guide/fixed-cost-review.html">고정지출 점검법</a></li>
+    <li><a href="/tools/">무료 도구 전체 보기</a></li>
+  </ul></div>
+</article>
+
+<footer class="site"><a href="/">홈</a>·<a href="/tools/">무료 도구</a>·<a href="/guide/">활용 가이드</a>·<a href="/about.html">소개</a>·<a href="/contact.html">문의</a>·<a href="/privacy.html">개인정보처리방침</a><br>© 개발과제작</footer>
+<script src="calc.js"></script>
+<script>
+let type = 'eq';
+const NAMES = { eq: '원리금균등', pr: '원금균등', bl: '만기일시' };
+function plan(t, P, r, n, g) {
+  const out = []; let bal = P;
+  if (t === 'bl') g = 0;
+  for (let i = 1; i <= g; i++) out.push([P * r, 0, P * r, P]);
+  const m = n - g;
+  const pmt = r ? P * r * Math.pow(1 + r, m) / (Math.pow(1 + r, m) - 1) : P / m;
+  for (let i = 1; i <= m; i++) {
+    const it = bal * r; let pr;
+    if (t === 'eq') pr = pmt - it;
+    else if (t === 'pr') pr = P / m;
+    else pr = i === m ? bal : 0;
+    if (i === m) pr = bal;
+    bal -= pr;
+    out.push([pr + it, pr, it, Math.max(bal, 0)]);
+  }
+  return out;
+}
+function run() {
+  const P = num('amt'), r = num('rate') / 100 / 12, n = Math.round(num('years') * 12);
+  const g = Math.min(Math.round(num('grace')), Math.max(n - 1, 0));
+  if (!P || !n) { rows('res', [['대출금액과 기간을 넣어 주세요', '']]); $('cmp').innerHTML = ''; $('sch').innerHTML = ''; $('memo').textContent = ''; return; }
+  if (n > 600) { rows('res', [['기간은 50년까지 넣어 주세요', '', 'bad']]); return; }
+  const all = {}; for (const t of ['eq', 'pr', 'bl']) all[t] = plan(t, P, r, n, g);
+  const s = all[type], ti = s.reduce((a, x) => a + x[2], 0), tp = s.reduce((a, x) => a + x[0], 0);
+  const firstPay = s[g] || s[0], memo = [];
+  const lines = [];
+  if (g && type !== 'bl') lines.push(['거치기간 월 납입 (이자만)', won(s[0][0])]);
+  if (type === 'eq') lines.push(['매달 상환액', won(firstPay[0]), 'big']);
+  else if (type === 'pr') { lines.push(['첫 회 상환액 (가장 많음)', won(firstPay[0]), 'big']); lines.push(['마지막 회 상환액', won(s[n - 1][0])]); }
+  else { lines.push(['매달 이자', won(s[0][0]), 'big']); lines.push(['마지막 달 (원금 + 이자)', won(s[n - 1][0])]); }
+  lines.push(['총 이자', won(ti), 'big'], ['총 상환액 (원금 + 이자)', won(tp)], ['상환 횟수', n + '회 (' + (n / 12).toLocaleString('ko-KR') + '년)']);
+  rows('res', lines);
+  const best = Math.min(...['eq', 'pr', 'bl'].map(t => all[t].reduce((a, x) => a + x[2], 0)));
+  rows('cmp', [['방식별 총 이자 비교', '']].concat(['eq', 'pr', 'bl'].map(t => {
+    const x = all[t].reduce((a, y) => a + y[2], 0);
+    return [NAMES[t] + (t === type ? ' (선택)' : ''), won(x) + (x > best + 1 ? ' (+' + won(x - best) + ')' : ' 최소')];
+  })));
+  if (type === 'bl' && g) memo.push('만기일시 상환은 거치기간이 따로 없어 무시했어요.');
+  $('memo').textContent = memo.join(' ');
+  let h = '<tr><th>회차</th><th>상환액</th><th>원금</th><th>이자</th><th>남은 원금</th></tr>';
+  s.forEach((x, i) => { h += `<tr><td>${i + 1}</td><td>${won(x[0])}</td><td>${won(x[1])}</td><td>${won(x[2])}</td><td>${won(x[3])}</td></tr>`; });
+  $('sch').innerHTML = h;
+}
+seg('type', v => { type = v; run(); });
+live(run);
+</script>
+<script data-vc>(function(){try{if(location.hostname!=="createuseryy.github.io")return;if(localStorage.getItem("vc:me"))return;var p=location.pathname.replace(/index\.html$/,""),d=new Date().toLocaleDateString("sv"),k="vc:"+p;if(localStorage.getItem(k)===d)return;localStorage.setItem(k,d);navigator.sendBeacon("https://license-lock.devmake.workers.dev/hit",JSON.stringify({p:p,t:document.title}))}catch(e){}})();</script>
+</body>
+</html>

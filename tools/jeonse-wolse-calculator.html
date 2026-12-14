@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NXL9Q3J6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>전월세 전환 계산기 – 전세 ↔ 월세 환산 · 어느 쪽이 유리한지 비교 (무료) | 개발과제작</title>
+<meta name="description" content="전세보증금을 월세로, 월세를 전세로 바꾸면 얼마인지 전월세 전환율로 계산하고, 대출금리 · 예금금리 기준으로 전세와 월세 중 매달 실제 부담이 적은 쪽을 비교해요. 법정 전환율 상한 안내 포함 무료 계산기.">
+<link rel="canonical" href="https://createuseryy.github.io/tools/jeonse-wolse-calculator.html">
+<link rel="stylesheet" href="../site.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1670972686032394" crossorigin="anonymous"></script>
+</head>
+<body>
+<nav class="topnav"><div class="in"><a class="logo" href="/">개발과제작 업무 도구</a><div class="menu"><a href="/">홈</a><a href="/guide/">활용 가이드</a><a href="/about.html">소개</a><a href="/contact.html">문의</a></div></div></nav>
+
+<article class="article">
+  <h1>전월세 전환 · 비교 계산기</h1>
+  <div class="meta"><span class="freebadge">무료</span>집 · 임대차 · 2026년 12월 15일</div>
+  <p>"보증금 1억을 빼면 월세를 얼마 올려야 하지?", "전세 대출 받아서 들어가는 게 나을까, 월세가 나을까?" 이런 고민에 쓰는 계산기예요. <b>전세 ↔ 월세 환산</b>과 <b>매달 실제 부담 비교</b>를 할 수 있어요.</p>
+
+  <div class="calc">
+    <div class="seg" id="mode"><button class="on" data-v="toW">전세 → 월세</button><button data-v="toJ">월세 → 전세</button><button data-v="cmp">전세 vs 월세 비교</button></div>
+    <div class="row">
+      <label id="lJ">전세보증금<input id="jeonse" class="money" inputmode="numeric" value="300,000,000"></label>
+      <label id="lD">월세 보증금<input id="dep" class="money" inputmode="numeric" value="100,000,000"></label>
+      <label id="lW" hidden>월세<input id="rent" class="money" inputmode="numeric" value="900,000"></label>
+      <label id="lR">전월세 전환율 <small>(연 %)</small><input id="conv" inputmode="decimal" value="5.25"></label>
+      <label id="lI" hidden>내 돈의 금리 <small>(대출이면 대출금리, 내 돈이면 예금금리 %)</small><input id="irate" inputmode="decimal" value="4"></label>
+    </div>
+    <div class="res" id="res"></div>
+    <p class="memo" id="memo"></p>
+  </div>
+
+  <h2>계산 방법</h2>
+  <table>
+    <tr><th>구하는 것</th><th>계산</th></tr>
+    <tr><td>전세 → 월세</td><td>(전세보증금 − 월세 보증금) × 전환율 ÷ 12</td></tr>
+    <tr><td>월세 → 전세</td><td>월세 보증금 + 월세 × 12 ÷ 전환율</td></tr>
+    <tr><td>전세의 한 달 비용</td><td>전세보증금 × 내 돈의 금리 ÷ 12</td></tr>
+    <tr><td>월세의 한 달 비용</td><td>월세 + 월세 보증금 × 내 돈의 금리 ÷ 12</td></tr>
+  </table>
+  <p>전세도 공짜가 아니에요. 보증금을 대출로 마련했다면 대출이자가, 내 돈이라면 그 돈을 예금에 넣었을 때 받을 이자가 사실상의 비용이에요. 그래서 비교할 때는 <b>내 돈의 금리</b>를 같이 넣어야 해요.</p>
+  <div class="tip">계약 기간 중에 전세 일부를 월세로 바꿀 때 집주인이 적용할 수 있는 전환율에는 법정 상한이 있어요. 주택임대차보호법 시행령에 따라 <b>연 10%와 '한국은행 기준금리 + 연 2%p' 중 낮은 비율</b>이에요. 기준금리 3.25%(2026년 11월 26일 인상) 기준으로 <b>5.25%</b>예요. 기준금리가 바뀌면 이 숫자도 바뀌어요.</div>
+
+  <h2>자주 묻는 질문</h2>
+  <p><b>Q. 새로 계약할 때도 상한이 적용되나요?</b><br>법정 상한은 기존 계약을 전세에서 월세로 바꾸는 경우에 적용돼요. 새 계약 조건은 시장 시세로 정해지니 주변 매물의 실제 전환율과 비교해 보세요. 이 계산기의 '월세 → 전세'로 매물마다 전환율을 맞춰 넣어 보면 비교하기 쉬워요.</p>
+  <p><b>Q. 비교 결과 차이가 크지 않아요.</b><br>한 달 몇만 원 차이라면 보증금을 돌려받지 못할 위험, 이사 비용, 세액공제(월세)처럼 숫자 밖의 조건도 함께 따져 보세요.</p>
+  <p class="note">※ 참고용 계산이에요. 법령 · 기준금리는 바뀔 수 있으니 계약 전에는 최신 기준을 확인하세요.</p>
+
+  <div class="related"><b>함께 쓰면 좋은 도구 · 글</b><ul>
+    <li><a href="loan-repayment-calculator.html">대출 이자 · 상환 방식 비교 계산기</a></li>
+    <li><a href="savings-interest-calculator.html">예금 · 적금 이자 계산기</a></li>
+    <li><a href="year-end-tax-calculator.html">연말정산 미리계산기 (월세 세액공제 포함)</a></li>
+    <li><a href="/tools/">무료 도구 전체 보기</a></li>
+  </ul></div>
+</article>
+
+<footer class="site"><a href="/">홈</a>·<a href="/tools/">무료 도구</a>·<a href="/guide/">활용 가이드</a>·<a href="/about.html">소개</a>·<a href="/contact.html">문의</a>·<a href="/privacy.html">개인정보처리방침</a><br>© 개발과제작</footer>
+<script src="calc.js"></script>
+<script>
+let mode = 'toW';
+const LEGAL = 5.25;
+function run() {
+  $('lJ').hidden = mode === 'toJ'; $('lW').hidden = mode === 'toW';
+  $('lR').hidden = mode === 'cmp'; $('lI').hidden = mode !== 'cmp';
+  const J = num('jeonse'), D = num('dep'), W = num('rent'), c = num('conv') / 100, i = num('irate') / 100;
+  const memo = [];
+  if (mode === 'toW') {
+    if (!J) { rows('res', [['전세보증금을 넣어 주세요', '']]); $('memo').textContent = ''; return; }
+    if (D >= J) { rows('res', [['월세 보증금이 전세보증금보다 작아야 해요', '', 'bad']]); $('memo').textContent = ''; return; }
+    const w = (J - D) * c / 12;
+    rows('res', [['월세로 바꿀 금액', won(J - D)], ['적용 전환율', (c * 100).toLocaleString('ko-KR', { maximumFractionDigits: 2 }) + '%'], ['환산 월세', won(w), 'big'], ['1년 월세 합계', won(w * 12)]]);
+    if (c * 100 > LEGAL + 1e-9) memo.push('계약 기간 중 전환이라면 법정 상한(' + LEGAL + '%)을 넘는 전환율이에요. 상한으로 계산하면 월 ' + won((J - D) * LEGAL / 1200) + '이에요.');
+  } else if (mode === 'toJ') {
+    if (!W || !c) { rows('res', [['월세와 전환율을 넣어 주세요', '']]); $('memo').textContent = ''; return; }
+    const j = D + W * 12 / c;
+    rows('res', [['월세 보증금', won(D)], ['월세를 보증금으로 환산', won(W * 12 / c)], ['전세로 치면', won(j), 'big']]);
+  } else {
+    if (!J || (!W && !D)) { rows('res', [['전세보증금과 월세 조건을 넣어 주세요', '']]); $('memo').textContent = ''; return; }
+    const cj = J * i / 12, cw = W + D * i / 12, diff = cj - cw;
+    const be = J > D ? W * 12 / (J - D) * 100 : NaN;
+    rows('res', [
+      ['전세 한 달 비용 (보증금 이자)', won(cj)],
+      ['월세 한 달 비용 (월세 + 보증금 이자)', won(cw)],
+      [diff > 0 ? '월세가 한 달에' : '전세가 한 달에', won(Math.abs(diff)) + ' 덜 들어요', 'big'],
+      ['1년이면', won(Math.abs(diff) * 12)],
+      ['두 조건이 같아지는 금리', isFinite(be) ? pct(be) : '-']
+    ]);
+    if (isFinite(be)) memo.push('내 돈의 금리가 ' + pct(be) + '보다 높으면 월세, 낮으면 전세가 유리해요.');
+  }
+  $('memo').textContent = memo.join(' ');
+}
+seg('mode', v => { mode = v; run(); });
+live(run);
+</script>
+<script data-vc>(function(){try{if(location.hostname!=="createuseryy.github.io")return;if(localStorage.getItem("vc:me"))return;var p=location.pathname.replace(/index\.html$/,""),d=new Date().toLocaleDateString("sv"),k="vc:"+p;if(localStorage.getItem(k)===d)return;localStorage.setItem(k,d);navigator.sendBeacon("https://license-lock.devmake.workers.dev/hit",JSON.stringify({p:p,t:document.title}))}catch(e){}})();</script>
+</body>
+</html>

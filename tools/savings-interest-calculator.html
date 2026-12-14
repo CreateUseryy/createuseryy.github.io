@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NXL9Q3J6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>예금 · 적금 이자 계산기 – 세후 이자 · 만기 수령액 (단리 · 월복리, 무료) | 개발과제작</title>
+<meta name="description" content="예금 · 적금 금액, 기간, 금리를 넣으면 이자소득세 15.4%를 뗀 세후 이자와 만기 수령액을 계산해요. 단리 · 월복리, 비과세까지 지원하고 적금 금리가 예금 금리로 치면 몇 %인지도 알려주는 무료 계산기.">
+<link rel="canonical" href="https://createuseryy.github.io/tools/savings-interest-calculator.html">
+<link rel="stylesheet" href="../site.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1670972686032394" crossorigin="anonymous"></script>
+</head>
+<body>
+<nav class="topnav"><div class="in"><a class="logo" href="/">개발과제작 업무 도구</a><div class="menu"><a href="/">홈</a><a href="/guide/">활용 가이드</a><a href="/about.html">소개</a><a href="/contact.html">문의</a></div></div></nav>
+
+<article class="article">
+  <h1>예금 · 적금 이자 계산기 (세후)</h1>
+  <div class="meta"><span class="freebadge">무료</span>저축 · 이자 · 2026년 12월 15일</div>
+  <p>"연 5% 적금"이라고 해서 100만 원을 넣으면 5만 원이 붙는 건 아니에요. 적금은 매달 넣은 돈마다 맡긴 기간이 다르고, 이자에서 세금도 떼요. 금액 · 기간 · 금리를 넣으면 <b>세후 이자와 만기에 실제로 받는 돈</b>을 계산해 줘요.</p>
+
+  <div class="calc">
+    <div class="seg" id="kind"><button class="on" data-v="sav">적금 (매달 넣기)</button><button data-v="dep">예금 (한 번에 넣기)</button></div>
+    <div class="row">
+      <label id="mLabel">월 납입액<input id="monthly" class="money" inputmode="numeric" value="500,000"></label>
+      <label id="dLabel" hidden>예치 금액<input id="deposit" class="money" inputmode="numeric" value="10,000,000"></label>
+      <label>기간 <small>(개월)</small><input id="months" inputmode="numeric" value="12"></label>
+      <label>연 금리 <small>(%)</small><input id="rate" inputmode="decimal" value="4"></label>
+      <label>이자 방식<select id="comp"><option value="s">단리</option><option value="c">월복리</option></select></label>
+      <label>세금<select id="tax"><option value="15.4">일반과세 (15.4%)</option><option value="0">비과세 (0%)</option><option value="x">직접 입력</option></select></label>
+      <label id="txLabel" hidden>세율 <small>(%)</small><input id="taxr" inputmode="decimal" value="9.5"></label>
+    </div>
+    <div class="res" id="res"></div>
+    <p class="memo" id="memo"></p>
+  </div>
+
+  <h2>계산 방법</h2>
+  <table>
+    <tr><th>상품</th><th>단리 이자</th></tr>
+    <tr><td>예금</td><td>예치 금액 × 연 금리 × 개월 ÷ 12</td></tr>
+    <tr><td>적금</td><td>월 납입액 × 연 금리 ÷ 12 × (1 + 2 + … + 개월 수)</td></tr>
+  </table>
+  <p>적금은 첫 달에 넣은 돈은 12개월, 마지막 달에 넣은 돈은 1개월만 이자가 붙어요. 그래서 <b>12개월 적금의 실제 이자는 같은 금리 예금의 약 절반(13/24)</b>이에요. 월복리는 매달 붙은 이자에도 다시 이자가 붙는 방식이라 단리보다 조금 더 많아요.</p>
+  <div class="tip">이자소득세는 이자의 14%, 여기에 지방소득세(그 10%)가 붙어 합계 15.4%예요. 비과세 종합저축이나 조합 예탁금처럼 세율이 다른 상품은 '직접 입력'에 해당 세율을 넣으세요.</div>
+
+  <h2>자주 묻는 질문</h2>
+  <p><b>Q. 적금 금리 5%와 예금 금리 3% 중 뭐가 나아요?</b><br>같은 돈을 처음부터 다 갖고 있다면 예금이 유리할 수 있어요. 계산 결과의 '예금 금리로 치면'을 보면 적금 이자를 전체 원금 기준 연 금리로 바꿔서 비교할 수 있어요.</p>
+  <p><b>Q. 은행 앱 금액과 조금 달라요.</b><br>은행마다 일 단위 계산, 세금 원 단위 절사 방식이 달라서 몇십 원 정도 차이가 날 수 있어요.</p>
+  <p class="note">※ 참고용 계산이에요. 우대금리 조건, 중도해지 이율, 상품별 세금 혜택은 가입한 금융회사 안내를 확인하세요.</p>
+
+  <div class="related"><b>함께 쓰면 좋은 도구 · 글</b><ul>
+    <li><a href="loan-repayment-calculator.html">대출 이자 · 상환 방식 비교 계산기</a></li>
+    <li><a href="jeonse-wolse-calculator.html">전월세 전환 · 비교 계산기</a></li>
+    <li><a href="/gagyebu/">자동 집계 웹 가계부</a></li>
+    <li><a href="/tools/">무료 도구 전체 보기</a></li>
+  </ul></div>
+</article>
+
+<footer class="site"><a href="/">홈</a>·<a href="/tools/">무료 도구</a>·<a href="/guide/">활용 가이드</a>·<a href="/about.html">소개</a>·<a href="/contact.html">문의</a>·<a href="/privacy.html">개인정보처리방침</a><br>© 개발과제작</footer>
+<script src="calc.js"></script>
+<script>
+let kind = 'sav';
+function run() {
+  $('mLabel').hidden = kind !== 'sav'; $('dLabel').hidden = kind === 'sav';
+  $('txLabel').hidden = $('tax').value !== 'x';
+  const n = Math.round(num('months')), r = num('rate') / 100, rm = r / 12, comp = $('comp').value === 'c';
+  const tr = ($('tax').value === 'x' ? Math.min(num('taxr'), 100) : parseFloat($('tax').value)) / 100;
+  if (!n || n > 600) { rows('res', [['기간을 1~600개월로 넣어 주세요', '']]); $('memo').textContent = ''; return; }
+  let principal, interest;
+  if (kind === 'sav') {
+    const M = num('monthly'); principal = M * n; interest = 0;
+    for (let k = 1; k <= n; k++) interest += comp ? M * (Math.pow(1 + rm, k) - 1) : M * rm * k;
+  } else {
+    const D = num('deposit'); principal = D;
+    interest = comp ? D * (Math.pow(1 + rm, n) - 1) : D * r * n / 12;
+  }
+  if (!principal) { rows('res', [['금액을 넣어 주세요', '']]); $('memo').textContent = ''; return; }
+  const tax = Math.floor(interest * tr / 10) * 10, after = interest - tax;
+  const list = [
+    ['원금 합계', won(principal)],
+    ['세전 이자', won(interest)],
+    ['이자 과세 (' + (Math.round(tr * 1000) / 10) + '%)', tax ? '− ' + won(tax) : '없음'],
+    ['세후 이자', won(after), 'big'],
+    ['만기 수령액', won(principal + after), 'big']
+  ];
+  if (kind === 'sav') list.push(['예금 금리로 치면 (원금 전체 기준, 세전)', pct(interest / principal * 12 / n * 100)]);
+  list.push(['세후 수익률 (기간 전체)', pct(after / principal * 100)]);
+  rows('res', list);
+  $('memo').textContent = kind === 'sav' ? '적금은 나중에 넣은 돈일수록 이자가 붙는 기간이 짧아서, 표시 금리보다 실제 이자가 적어요.' : '';
+}
+seg('kind', v => { kind = v; run(); });
+live(run);
+</script>
+<script data-vc>(function(){try{if(location.hostname!=="createuseryy.github.io")return;if(localStorage.getItem("vc:me"))return;var p=location.pathname.replace(/index\.html$/,""),d=new Date().toLocaleDateString("sv"),k="vc:"+p;if(localStorage.getItem(k)===d)return;localStorage.setItem(k,d);navigator.sendBeacon("https://license-lock.devmake.workers.dev/hit",JSON.stringify({p:p,t:document.title}))}catch(e){}})();</script>
+</body>
+</html>
