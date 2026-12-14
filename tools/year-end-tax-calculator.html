@@ -43,7 +43,8 @@
     <div class="row">
       <label>소득 없는 배우자<select id="sp"><option value="0">없음</option><option value="1">있음</option></select></label>
       <label>부양가족 수 <small>(본인 · 배우자 제외)</small><input id="dep" inputmode="numeric" value="0"></label>
-      <label>그중 8세 이상 자녀 <small>(20세 이하)</small><input id="kid" inputmode="numeric" value="0"></label>
+      <label>그중 9세 이상 자녀 <small>(20세 이하)</small><input id="kid" inputmode="numeric" value="0"></label>
+      <label>18세 미만 자녀 <small>(카드 공제 한도용)</small><input id="kid18" inputmode="numeric" value="0"></label>
       <label>70세 이상 가족 <small>(경로우대)</small><input id="old" inputmode="numeric" value="0"></label>
       <label>장애인 가족 <small>(본인 포함)</small><input id="dis" inputmode="numeric" value="0"></label>
     </div>
@@ -134,7 +135,8 @@ function cardDed(g) { // 신용카드 등 소득공제
   let floor = g * 0.25;
   const parts = [[num('cc'), .15], [num('ck'), .30], [num('mk'), .40], [num('bus'), .40]];
   const after = parts.map(([v, r]) => { const used = Math.min(v, floor); floor -= used; return (v - used) * r; });
-  const basicLim = g <= 7000 * M ? 300 * M : 250 * M;
+  const k18 = Math.min(cnt('kid18'), 2); // 2026년~ 18세 미만 자녀 1명당 한도 +50만(7천만 초과 +25만), 최대 2명
+  const basicLim = g <= 7000 * M ? (300 + 50 * k18) * M : (250 + 25 * k18) * M;
   const extraLim = g <= 7000 * M ? 300 * M : 200 * M;
   const total = after.reduce((a, b) => a + b, 0);
   const basic = Math.min(total, basicLim);
