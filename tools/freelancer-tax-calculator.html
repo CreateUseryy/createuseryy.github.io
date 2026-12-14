@@ -99,6 +99,6 @@ function run() {
 seg('mode', v => { mode = v; run(); });
 live(run);
 </script>
-<script data-vc>(function(){try{if(location.hostname!=="createuseryy.github.io")return;var p=location.pathname.replace(/index\.html$/,""),d=new Date().toLocaleDateString("sv"),k="vc:"+p;if(localStorage.getItem(k)===d)return;localStorage.setItem(k,d);navigator.sendBeacon("https://license-lock.devmake.workers.dev/hit",JSON.stringify({p:p,t:document.title}))}catch(e){}})();</script>
+<script data-vc>(function(){try{if(location.hostname!=="createuseryy.github.io")return;if(localStorage.getItem("vc:me"))return;var p=location.pathname.replace(/index\.html$/,""),d=new Date().toLocaleDateString("sv"),k="vc:"+p;if(localStorage.getItem(k)===d)return;localStorage.setItem(k,d);navigator.sendBeacon("https://license-lock.devmake.workers.dev/hit",JSON.stringify({p:p,t:document.title}))}catch(e){}})();</script>
 </body>
 </html>

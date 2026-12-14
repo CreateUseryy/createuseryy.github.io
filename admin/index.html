@@ -80,7 +80,7 @@ td small{display:block;color:#98a0b3;font-size:11px}
         </tr></thead>
         <tbody id="rows"></tbody>
       </table>
-      <div class="note">숫자 = 순방문자 수(같은 기기에서 같은 날 여러 번 열어도 1명). 2026-12-14부터 집계. 행을 누르면 위 그래프가 그 페이지로 바뀝니다.</div>
+      <div class="note">숫자 = 순방문자 수(같은 기기에서 같은 날 여러 번 열어도 1명). 2026-12-14부터 집계. 여기 로그인한 기기·브라우저는 집계에서 빠집니다. 행을 누르면 위 그래프가 그 페이지로 바뀝니다.</div>
     </div>
   </div>
 </div>
@@ -107,6 +107,7 @@ async function load(){
     const j = await r.json();
     if (!j.ok) { sessionStorage.removeItem("adm"); err.textContent = j.msg || "오류"; document.getElementById("login").hidden = false; document.getElementById("app").hidden = true; return; }
     err.textContent = ""; DATA = j;
+    localStorage.setItem("vc:me", "1"); // 관리자가 로그인한 기기는 방문 집계에서 제외
     document.getElementById("login").hidden = true; document.getElementById("app").hidden = false;
     document.getElementById("upd").textContent = "기준 " + new Date().toLocaleString("ko-KR");
     render();
