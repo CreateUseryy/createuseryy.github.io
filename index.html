@@ -149,6 +149,9 @@ window.ADS = { client: "ca-pub-1670972686032394", top: "", left: "", right: "" }
     <a class="card" href="/moim/"><img src="thumb_moim.jpg" alt="모임 회비 관리 화면" loading="lazy"><div class="body">
       <div><span class="tag">동호회 · 계모임</span><span class="tag free">무료·유료</span></div>
       <h2>모임 회비 관리</h2><p class="desc">회원별 월 회비 납부표와 입출금 장부를 무료판(회원 10명)으로 써 보세요.</p><span class="btn ghost">무료판 열기 →</span></div></a>
+    <a class="card" href="/leave/"><img src="thumb_leave.jpg" alt="직원 연차 관리 화면" loading="lazy"><div class="body">
+      <div><span class="tag">인사 · 총무</span><span class="tag free">무료·유료</span></div>
+      <h2>직원 연차 관리</h2><p class="desc">입사일만 넣으면 연차가 자동 계산돼요. 무료판은 직원 5명까지 써 볼 수 있어요.</p><span class="btn ghost">무료판 열기 →</span></div></a>
     <a class="card" href="/gagyebu/"><img src="thumb_gagyebu.jpg" alt="자동 집계 웹 가계부 화면" loading="lazy"><div class="body">
       <div><span class="tag">가정 · 개인</span><span class="tag free">무료·유료</span></div>
       <h2>자동 집계 웹 가계부</h2><p class="desc">수입 · 지출만 적으면 월별 합계와 차트가 자동으로 완성돼요. 무료판 거래 50건까지.</p><span class="btn ghost">무료판 열기 →</span></div></a>
@@ -295,6 +298,9 @@ const PRODUCTS = [
   { id:"moim", gig:915205, free:true, img:"thumb_moim.jpg", tag:"동호회 · 계모임", name:"모임 회비 관리",
     desc:"회원별 월 회비 납부표와 입출금 장부, 결산 보고까지 총무 일을 한 곳에서 해요.",
     pts:["칸을 눌러 납부 체크 · 밀린 회비 자동 계산","미납 안내 · 결산 보고 문자 자동 작성","무료판 회원 10명까지, 정식판 무제한"] },
+  { id:"leave", gig:957709, free:true, img:"thumb_leave.jpg", tag:"인사 · 총무", name:"직원 연차 관리",
+    desc:"입사일만 넣으면 근로기준법 기준으로 연차가 계산되고, 남은 연차와 사용촉진 시기까지 한눈에 봐요.",
+    pts:["1년 미만 월차 · 근속 가산 · 회계연도 기준 자동 계산","반차 · 반반차 사용 기록 · 월간 달력","사용촉진 통지서 인쇄 · 무료판 직원 5명까지"] },
 ];
 const from = new URLSearchParams(location.search).get("from");
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
