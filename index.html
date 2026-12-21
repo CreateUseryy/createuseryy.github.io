@@ -78,6 +78,13 @@
   .g4 .card img { object-position:top left; }
   .g4 .card h2 { font-size:17px; }
   .g4 .card .btn { align-self:flex-start; margin-top:auto; }
+  .btns { display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
+  .g4 .card .btns, .fcard .btns { margin-top:auto; }
+  .g4 .card .btns .btn { margin-top:0; }
+  .btn.guide { background:#eef3fb; color:#2f5597; border:1px solid #c9d6ec; }
+  .btn.guide:hover { background:#dde8f8; }
+  .fcard { cursor:pointer; }
+  .foot .btns { flex-direction:column; align-items:stretch; text-align:center; flex-shrink:0; }
   .paid-head { border-top:2px solid #d5dce8; padding-top:26px; margin:6px 0 18px; }
   .paid-head .sec { margin-bottom:6px; display:flex; align-items:center; gap:10px; }
   .paid-head p { margin:0; font-size:14px; color:#555; }
@@ -129,53 +136,53 @@ window.ADS = { client: "ca-pub-1670972686032394", top: "", left: "", right: "" }
 
 <section class="info freetools" style="margin:26px auto 0">
   <h2 class="sec">무료 도구 <a href="/tools/">전체 보기 →</a></h2>
-  <a class="fcard" href="/mouse8/">
+  <div class="fcard" data-app="/mouse8/" role="link" tabindex="0">
     <img src="thumb_mouse8.jpg" alt="8방향 마우스 감도 측정 화면" loading="lazy">
     <div class="fb">
       <div><span class="tag">PC · 게임</span><span class="tag free">완전 무료</span></div>
       <h2>8방향 마우스 감도 측정 · 보정</h2>
       <p class="desc">위 · 아래 · 대각선마다 마우스가 더 가거나 덜 가는 버릇을 클릭 몇 번으로 재고, 방향별 배율을 Windows에 바로 적용해요.</p>
       <ul><li>8방향 오차 막대 그래프 · 레이더 차트</li><li>제안 배율 자동 계산, 슬라이더로 미세 조정</li><li>적용 · 초기화 bat 파일 자동 생성 (설치 없음)</li></ul>
-      <span class="btn ghost">무료로 측정하기 →</span>
+      <div class="btns"><a class="btn ghost" href="/mouse8/">무료로 측정하기 →</a><a class="btn guide" href="/guide/mouse-8-direction.html">가이드</a></div>
     </div>
-  </a>
+  </div>
   <div class="grid g4">
-    <a class="card" href="/tools/year-end-tax-calculator.html"><img src="thumb_calc_yearend.jpg" alt="연말정산 미리계산기 화면" loading="lazy"><div class="body">
+    <div class="card" data-app="/tools/year-end-tax-calculator.html" role="link" tabindex="0"><img src="thumb_calc_yearend.jpg" alt="연말정산 미리계산기 화면" loading="lazy"><div class="body">
       <div><span class="tag">세금 · 직장인</span><span class="tag free">완전 무료</span></div>
-      <h2>연말정산 미리계산기</h2><p class="desc">2026년 귀속 결정세액과 환급 · 추가납부 예상액을 미리 계산해요.</p><span class="btn ghost">바로 계산하기 →</span></div></a>
-    <a class="card" href="/gyeongjo/"><img src="thumb_gyeongjo.jpg" alt="경조사비 장부 화면" loading="lazy"><div class="body">
+      <h2>연말정산 미리계산기</h2><p class="desc">2026년 귀속 결정세액과 환급 · 추가납부 예상액을 미리 계산해요.</p><div class="btns"><a class="btn ghost" href="/tools/year-end-tax-calculator.html">바로 계산하기 →</a><a class="btn guide" href="/guide/year-end-tax-guide.html">가이드</a></div></div></div>
+    <div class="card" data-app="/gyeongjo/" role="link" tabindex="0"><img src="thumb_gyeongjo.jpg" alt="경조사비 장부 화면" loading="lazy"><div class="body">
       <div><span class="tag">가정 · 개인</span><span class="tag free">완전 무료</span></div>
-      <h2>경조사비 장부</h2><p class="desc">축의금 · 부조금 받은 돈과 낸 돈을 사람별로 정리해요.</p><span class="btn ghost">장부 열기 →</span></div></a>
-    <a class="card" href="/moim/"><img src="thumb_moim.jpg" alt="모임 회비 관리 화면" loading="lazy"><div class="body">
+      <h2>경조사비 장부</h2><p class="desc">축의금 · 부조금 받은 돈과 낸 돈을 사람별로 정리해요.</p><div class="btns"><a class="btn ghost" href="/gyeongjo/">장부 열기 →</a><a class="btn guide" href="/guide/gift-money-ledger.html">가이드</a></div></div></div>
+    <div class="card" data-app="/moim/" role="link" tabindex="0"><img src="thumb_moim.jpg" alt="모임 회비 관리 화면" loading="lazy"><div class="body">
       <div><span class="tag">동호회 · 계모임</span><span class="tag free">무료·유료</span></div>
-      <h2>모임 회비 관리</h2><p class="desc">회원별 월 회비 납부표와 입출금 장부를 무료판(회원 10명)으로 써 보세요.</p><span class="btn ghost">무료판 열기 →</span></div></a>
-    <a class="card" href="/leave/"><img src="thumb_leave.jpg" alt="직원 연차 관리 화면" loading="lazy"><div class="body">
+      <h2>모임 회비 관리</h2><p class="desc">회원별 월 회비 납부표와 입출금 장부를 무료판(회원 10명)으로 써 보세요.</p><div class="btns"><a class="btn ghost" href="/moim/">무료판 열기 →</a><a class="btn guide" href="/guide/club-dues.html">가이드</a></div></div></div>
+    <div class="card" data-app="/leave/" role="link" tabindex="0"><img src="thumb_leave.jpg" alt="직원 연차 관리 화면" loading="lazy"><div class="body">
       <div><span class="tag">인사 · 총무</span><span class="tag free">무료·유료</span></div>
-      <h2>직원 연차 관리</h2><p class="desc">입사일만 넣으면 연차가 자동 계산돼요. 무료판은 직원 5명까지 써 볼 수 있어요.</p><span class="btn ghost">무료판 열기 →</span></div></a>
-    <a class="card" href="/gagyebu/"><img src="thumb_gagyebu.jpg" alt="자동 집계 웹 가계부 화면" loading="lazy"><div class="body">
+      <h2>직원 연차 관리</h2><p class="desc">입사일만 넣으면 연차가 자동 계산돼요. 무료판은 직원 5명까지 써 볼 수 있어요.</p><div class="btns"><a class="btn ghost" href="/leave/">무료판 열기 →</a><a class="btn guide" href="/guide/annual-leave.html">가이드</a></div></div></div>
+    <div class="card" data-app="/gagyebu/" role="link" tabindex="0"><img src="thumb_gagyebu.jpg" alt="자동 집계 웹 가계부 화면" loading="lazy"><div class="body">
       <div><span class="tag">가정 · 개인</span><span class="tag free">무료·유료</span></div>
-      <h2>자동 집계 웹 가계부</h2><p class="desc">수입 · 지출만 적으면 월별 합계와 차트가 자동으로 완성돼요. 무료판 거래 50건까지.</p><span class="btn ghost">무료판 열기 →</span></div></a>
-    <a class="card" href="/tools/freelancer-tax-calculator.html"><img src="thumb_calc_freelancer.jpg" alt="프리랜서 3.3% 계산기 화면" loading="lazy"><div class="body">
+      <h2>자동 집계 웹 가계부</h2><p class="desc">수입 · 지출만 적으면 월별 합계와 차트가 자동으로 완성돼요. 무료판 거래 50건까지.</p><div class="btns"><a class="btn ghost" href="/gagyebu/">무료판 열기 →</a><a class="btn guide" href="/guide/household-budget.html">가이드</a></div></div></div>
+    <div class="card" data-app="/tools/freelancer-tax-calculator.html" role="link" tabindex="0"><img src="thumb_calc_freelancer.jpg" alt="프리랜서 3.3% 계산기 화면" loading="lazy"><div class="body">
       <div><span class="tag">세금 · 프리랜서</span><span class="tag free">완전 무료</span></div>
-      <h2>프리랜서 3.3% 계산기</h2><p class="desc">세전 ↔ 실수령액, 기타소득 8.8%까지 바로 계산해요.</p><span class="btn ghost">바로 계산하기 →</span></div></a>
-    <a class="card" href="/tools/vat-calculator.html"><img src="thumb_calc_vat.jpg" alt="부가세 계산기 화면" loading="lazy"><div class="body">
+      <h2>프리랜서 3.3% 계산기</h2><p class="desc">세전 ↔ 실수령액, 기타소득 8.8%까지 바로 계산해요.</p><div class="btns"><a class="btn ghost" href="/tools/freelancer-tax-calculator.html">바로 계산하기 →</a><a class="btn guide" href="/guide/freelancer-tax.html">가이드</a></div></div></div>
+    <div class="card" data-app="/tools/vat-calculator.html" role="link" tabindex="0"><img src="thumb_calc_vat.jpg" alt="부가세 계산기 화면" loading="lazy"><div class="body">
       <div><span class="tag">세금 · 견적</span><span class="tag free">완전 무료</span></div>
-      <h2>부가세 계산기</h2><p class="desc">합계금액 ↔ 공급가액 · 부가세 10%를 나누거나 더해요.</p><span class="btn ghost">바로 계산하기 →</span></div></a>
-    <a class="card" href="/tools/weekly-holiday-pay-calculator.html"><img src="thumb_calc_weekly.jpg" alt="주휴수당 계산기 화면" loading="lazy"><div class="body">
+      <h2>부가세 계산기</h2><p class="desc">합계금액 ↔ 공급가액 · 부가세 10%를 나누거나 더해요.</p><div class="btns"><a class="btn ghost" href="/tools/vat-calculator.html">바로 계산하기 →</a><a class="btn guide" href="/guide/estimate-vat.html">가이드</a></div></div></div>
+    <div class="card" data-app="/tools/weekly-holiday-pay-calculator.html" role="link" tabindex="0"><img src="thumb_calc_weekly.jpg" alt="주휴수당 계산기 화면" loading="lazy"><div class="body">
       <div><span class="tag">알바 · 급여</span><span class="tag free">완전 무료</span></div>
-      <h2>주휴수당 계산기</h2><p class="desc">주 근무시간과 시급으로 주휴수당 · 주급 · 월급을 환산해요.</p><span class="btn ghost">바로 계산하기 →</span></div></a>
-    <a class="card" href="/tools/margin-calculator.html"><img src="thumb_calc_margin.jpg" alt="마진율 · 판매가 계산기 화면" loading="lazy"><div class="body">
+      <h2>주휴수당 계산기</h2><p class="desc">주 근무시간과 시급으로 주휴수당 · 주급 · 월급을 환산해요.</p><div class="btns"><a class="btn ghost" href="/tools/weekly-holiday-pay-calculator.html">바로 계산하기 →</a><a class="btn guide" href="/guide/weekly-holiday-pay.html">가이드</a></div></div></div>
+    <div class="card" data-app="/tools/margin-calculator.html" role="link" tabindex="0"><img src="thumb_calc_margin.jpg" alt="마진율 · 판매가 계산기 화면" loading="lazy"><div class="body">
       <div><span class="tag">판매 · 가격</span><span class="tag free">완전 무료</span></div>
-      <h2>마진율 · 판매가 계산기</h2><p class="desc">원가 · 수수료를 넣으면 마진과 권장 판매가가 나와요.</p><span class="btn ghost">바로 계산하기 →</span></div></a>
-    <a class="card" href="/tools/loan-repayment-calculator.html"><img src="thumb_calc_loan.jpg" alt="대출 이자 계산기 화면" loading="lazy"><div class="body">
+      <h2>마진율 · 판매가 계산기</h2><p class="desc">원가 · 수수료를 넣으면 마진과 권장 판매가가 나와요.</p><div class="btns"><a class="btn ghost" href="/tools/margin-calculator.html">바로 계산하기 →</a><a class="btn guide" href="/guide/margin-pricing.html">가이드</a></div></div></div>
+    <div class="card" data-app="/tools/loan-repayment-calculator.html" role="link" tabindex="0"><img src="thumb_calc_loan.jpg" alt="대출 이자 계산기 화면" loading="lazy"><div class="body">
       <div><span class="tag">대출 · 이자</span><span class="tag free">완전 무료</span></div>
-      <h2>대출 이자 · 상환 방식 비교 계산기</h2><p class="desc">원리금균등 · 원금균등 · 만기일시 월 상환액과 총 이자를 한 번에 비교해요.</p><span class="btn ghost">바로 계산하기 →</span></div></a>
-    <a class="card" href="/tools/savings-interest-calculator.html"><img src="thumb_calc_savings.jpg" alt="예금 적금 이자 계산기 화면" loading="lazy"><div class="body">
+      <h2>대출 이자 · 상환 방식 비교 계산기</h2><p class="desc">원리금균등 · 원금균등 · 만기일시 월 상환액과 총 이자를 한 번에 비교해요.</p><div class="btns"><a class="btn ghost" href="/tools/loan-repayment-calculator.html">바로 계산하기 →</a><a class="btn guide" href="/guide/loan-repayment-methods.html">가이드</a></div></div></div>
+    <div class="card" data-app="/tools/savings-interest-calculator.html" role="link" tabindex="0"><img src="thumb_calc_savings.jpg" alt="예금 적금 이자 계산기 화면" loading="lazy"><div class="body">
       <div><span class="tag">저축 · 이자</span><span class="tag free">완전 무료</span></div>
-      <h2>예금 · 적금 이자 계산기</h2><p class="desc">세금 15.4%를 뗀 세후 이자와 만기 수령액을 계산해요.</p><span class="btn ghost">바로 계산하기 →</span></div></a>
-    <a class="card" href="/tools/jeonse-wolse-calculator.html"><img src="thumb_calc_jeonse.jpg" alt="전월세 전환 계산기 화면" loading="lazy"><div class="body">
+      <h2>예금 · 적금 이자 계산기</h2><p class="desc">세금 15.4%를 뗀 세후 이자와 만기 수령액을 계산해요.</p><div class="btns"><a class="btn ghost" href="/tools/savings-interest-calculator.html">바로 계산하기 →</a><a class="btn guide" href="/guide/savings-interest.html">가이드</a></div></div></div>
+    <div class="card" data-app="/tools/jeonse-wolse-calculator.html" role="link" tabindex="0"><img src="thumb_calc_jeonse.jpg" alt="전월세 전환 계산기 화면" loading="lazy"><div class="body">
       <div><span class="tag">집 · 임대차</span><span class="tag free">완전 무료</span></div>
-      <h2>전월세 전환 · 비교 계산기</h2><p class="desc">전세 ↔ 월세 환산, 어느 쪽이 한 달에 덜 드는지 비교해요.</p><span class="btn ghost">바로 계산하기 →</span></div></a>
+      <h2>전월세 전환 · 비교 계산기</h2><p class="desc">전세 ↔ 월세 환산, 어느 쪽이 한 달에 덜 드는지 비교해요.</p><div class="btns"><a class="btn ghost" href="/tools/jeonse-wolse-calculator.html">바로 계산하기 →</a><a class="btn guide" href="/guide/jeonse-wolse.html">가이드</a></div></div></div>
   </div>
 </section>
 
@@ -302,6 +309,7 @@ const PRODUCTS = [
     desc:"입사일만 넣으면 근로기준법 기준으로 연차가 계산되고, 남은 연차와 사용촉진 시기까지 한눈에 봐요.",
     pts:["1년 미만 월차 · 근속 가산 · 회계연도 기준 자동 계산","반차 · 반반차 사용 기록 · 월간 달력","사용촉진 통지서 인쇄 · 무료판 직원 5명까지"] },
 ];
+const GUIDE = {"gagyebu": "household-budget", "gantt": "gantt-schedule", "estimate": "estimate-vat", "payroll": "weekly-holiday-pay", "sales": "daily-sales-closing", "stock": "inventory-basics", "booking": "booking-no-show", "rent": "rent-management", "academy": "academy-tuition-refund", "credit": "receivables-aging", "menucost": "menu-cost", "moim": "club-dues", "leave": "annual-leave"};
 const from = new URLSearchParams(location.search).get("from");
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
 const list = PRODUCTS.slice().sort((a, b) => (a.id === from) - (b.id === from)); // 사용 중인 도구는 맨 뒤로
@@ -316,8 +324,8 @@ document.getElementById("grid").innerHTML = list.map(p => {
       <ul>${p.pts.map(t => `<li>${esc(t)}</li>`).join("")}</ul>
       <div class="foot">
         <span class="price">5,000원<small>1회 구매</small><br>${p.gig ? `<a class="buy" href="https://kmong.com/gig/${p.gig}" target="_blank" rel="noopener">구매 안내 ↗</a>` : `<small>판매 준비 중 · 무료판 사용 가능</small>`}</span>
-        ${mine ? `<a class="btn ghost" href="/${p.id}/">이 도구로 돌아가기</a>`
-               : `<a class="btn ghost" href="/${p.id}/">도구 열기 →</a>`}
+        <div class="btns">${mine ? `<a class="btn ghost" href="/${p.id}/">이 도구로 돌아가기</a>`
+               : `<a class="btn ghost" href="/${p.id}/">도구 열기 →</a>`}${GUIDE[p.id] ? `<a class="btn guide" href="/guide/${GUIDE[p.id]}.html">가이드</a>` : ""}</div>
       </div>
     </div></div>`;
 }).join("");
@@ -325,16 +333,16 @@ document.getElementById("grid").innerHTML = list.map(p => {
 const grid = document.getElementById("grid");
 function openCard(e) {
   if (e.target.closest("a")) return;
-  const card = e.target.closest(".card");
+  const card = e.target.closest("[data-app]");
   if (!card) return;
   const url = card.dataset.app;
   if (e.ctrlKey || e.metaKey || e.shiftKey || e.button === 1) window.open(url, "_blank", "noopener");
   else location.href = url;
 }
-grid.addEventListener("click", openCard);
-grid.addEventListener("auxclick", e => { if (e.button === 1) openCard(e); });
-grid.addEventListener("keydown", e => {
-  if ((e.key === "Enter" || e.key === " ") && e.target.classList.contains("card")) { e.preventDefault(); location.href = e.target.dataset.app; }
+document.addEventListener("click", openCard);
+document.addEventListener("auxclick", e => { if (e.button === 1) openCard(e); });
+document.addEventListener("keydown", e => {
+  if ((e.key === "Enter" || e.key === " ") && e.target.dataset && e.target.dataset.app) { e.preventDefault(); location.href = e.target.dataset.app; }
 });
 if (from && PRODUCTS.some(p => p.id === from)) {
   const n = document.getElementById("notice");

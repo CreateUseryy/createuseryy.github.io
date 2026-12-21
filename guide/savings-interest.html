@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NXL9Q3J6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>예금 · 적금 이자 계산법 – 세후 이자와 적금 금리의 함정 | 개발과제작</title>
+<meta name="description" content="예금과 적금의 이자 계산 방식 차이, 이자소득세 15.4%를 뺀 세후 이자, 적금 연 4%가 실제로는 절반 정도인 이유를 예시로 정리하고 계산기 사용법을 설명해요.">
+<link rel="canonical" href="https://createuseryy.github.io/guide/savings-interest.html">
+<link rel="stylesheet" href="../site.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1670972686032394" crossorigin="anonymous"></script>
+</head>
+<body>
+<nav class="topnav"><div class="in"><a class="logo" href="/">개발과제작 업무 도구</a><div class="menu"><a href="/">홈</a><a class="on" href="/guide/">활용 가이드</a><a href="/about.html">소개</a><a href="/contact.html">문의</a></div></div></nav>
+
+<article class="article">
+  <h1>예금 · 적금 이자 계산법 – 세후 이자와 적금 금리의 함정</h1>
+  <div class="meta">저축 · 이자 · 2026년 12월 21일</div>
+
+  <p>"연 4% 적금에 매달 50만 원씩 1년 넣으면 이자가 24만 원쯤 되겠지?" 이렇게 생각했다가 만기 때 통장을 보고 놀라는 분이 많아요. 실제로 받는 이자는 그 절반도 안 되거든요. 이 글에서는 예금과 적금의 이자 계산 방식이 어떻게 다른지, 세금은 얼마나 떼는지, 그리고 계산기로 만기 금액을 미리 확인하는 방법을 정리했어요.</p>
+
+  <div class="toc"><b>목차</b><ol>
+    <li>예금과 적금의 차이</li><li>예금 이자 계산</li><li>적금 이자 계산 – 왜 절반일까</li><li>이자에 붙는 세금</li><li>단리와 복리</li><li>계산기 사용 순서</li><li>자주 묻는 질문</li>
+  </ol></div>
+
+  <h2>1. 예금과 적금의 차이</h2>
+  <ul>
+    <li><b>정기예금</b>: 목돈을 한 번에 넣고 정해진 기간 동안 맡겨 두는 상품이에요. 넣은 돈 전체가 처음부터 끝까지 이자를 받아요.</li>
+    <li><b>정기적금</b>: 매달 일정 금액을 나눠 넣는 상품이에요. 첫 달에 넣은 돈은 12개월 이자를 받지만, 마지막 달에 넣은 돈은 1개월 이자만 받아요.</li>
+  </ul>
+
+  <h2>2. 예금 이자 계산</h2>
+  <div class="tip"><b>예금 이자(단리) = 원금 × 연이율 × (예치 개월 ÷ 12)</b></div>
+  <p>600만 원을 연 4%로 1년 맡기면 세전 이자는 600만 × 0.04 = <b>24만 원</b>이에요. 6개월만 맡기면 12만 원이고요.</p>
+
+  <h2>3. 적금 이자 계산 – 왜 절반일까</h2>
+  <p>적금은 매달 넣은 돈마다 남은 기간이 달라요. 1년 적금이면 첫 달 돈은 12개월, 둘째 달 돈은 11개월 … 마지막 달 돈은 1개월만 이자가 붙어요.</p>
+  <div class="tip"><b>적금 이자(단리) = 월 납입액 × 연이율 ÷ 12 × n(n+1) ÷ 2</b><br>n = 납입 개월 수</div>
+  <p>월 50만 원, 연 4%, 12개월이면 500,000 × 0.04 ÷ 12 × 78 = <b>130,000원</b>이에요. 같은 600만 원을 예금으로 1년 맡겼을 때(24만 원)의 절반 남짓이에요. 그래서 적금 연 4%는 예금으로 치면 대략 연 2.2% 정도의 효과라고 보면 돼요.</p>
+  <table>
+    <tr><th>연 4% · 총 원금 600만 원</th><th>세전 이자</th><th>세금 15.4%</th><th>세후 이자</th><th>만기 수령액</th></tr>
+    <tr><td>정기예금 600만 원 · 12개월</td><td>240,000원</td><td>36,960원</td><td>203,040원</td><td>6,203,040원</td></tr>
+    <tr><td>정기적금 월 50만 원 · 12개월</td><td>130,000원</td><td>20,020원</td><td>109,980원</td><td>6,109,980원</td></tr>
+  </table>
+  <p>그렇다고 적금이 손해라는 뜻은 아니에요. 목돈이 없을 때 매달 저축하는 습관을 만드는 데는 적금이 가장 확실해요. 다만 금리를 비교할 때는 "적금 금리 ≒ 예금 금리의 약 절반 효과"라는 점을 기억해 두면 좋아요.</p>
+
+  <h2>4. 이자에 붙는 세금</h2>
+  <p>예금 · 적금 이자에는 <b>이자소득세 14% + 지방소득세 1.4% = 15.4%</b>가 붙어요. 은행이 이자를 줄 때 미리 떼고 주기 때문에 따로 신고할 필요는 없어요.</p>
+  <ul>
+    <li><b>비과세 상품</b>: 조건을 충족하는 사람은 비과세종합저축 같은 상품으로 세금 없이 이자를 받을 수 있어요. 대상 요건이 정해져 있으니 은행에 확인하세요.</li>
+    <li><b>금융소득종합과세</b>: 이자 · 배당 소득이 1년에 2,000만 원을 넘으면 다른 소득과 합쳐서 종합소득세를 신고해야 해요. 일반적인 저축 규모에서는 해당되지 않는 경우가 대부분이에요.</li>
+  </ul>
+
+  <h2>5. 단리와 복리</h2>
+  <p>단리는 원금에만 이자가 붙고, 복리는 이자에도 다시 이자가 붙어요. 1년짜리 상품에서는 차이가 크지 않지만 기간이 길수록 벌어져요.</p>
+  <table>
+    <tr><th>1,000만 원 · 연 4%</th><th>단리</th><th>연 복리</th></tr>
+    <tr><td>1년 뒤</td><td>1,040만 원</td><td>1,040만 원</td></tr>
+    <tr><td>5년 뒤</td><td>1,200만 원</td><td>약 1,217만 원</td></tr>
+    <tr><td>10년 뒤</td><td>1,400만 원</td><td>약 1,480만 원</td></tr>
+  </table>
+  <p>(세금을 빼기 전 금액이에요.) 시중 예금 · 적금은 대부분 단리라서, 오래 모을 계획이라면 만기 때 원금과 이자를 다시 예금에 넣는 식으로 복리 효과를 낼 수 있어요.</p>
+
+  <h2>6. 계산기 사용 순서</h2>
+  <ol>
+    <li>예금인지 적금인지 고르고, 예금이면 원금, 적금이면 월 납입액을 넣어요.</li>
+    <li>연이율과 기간(개월)을 넣어요.</li>
+    <li>세전 이자, 세금 15.4%, 세후 이자, 만기 수령액이 나와요.</li>
+    <li>두 은행의 금리를 비교할 때는 금리만 바꿔 가며 세후 이자 차이를 보세요. 0.3%p 차이가 실제로 몇 천 원인지 알면 우대조건을 맞출지 판단하기 쉬워요.</li>
+  </ol>
+
+  <figure><img src="../thumb_calc_savings.jpg" alt="예금 적금 이자 계산기 화면" loading="lazy"><figcaption>세금 15.4%를 뗀 세후 이자와 만기 수령액을 계산하는 화면</figcaption></figure>
+
+  <h2>7. 자주 묻는 질문</h2>
+  <h3>우대금리는 어떻게 넣나요?</h3>
+  <p>기본금리에 우대금리를 더한 최종 금리를 넣으면 돼요. 다만 우대조건(카드 실적, 자동이체 등)을 못 채우면 기본금리만 적용되니, 조건을 채울 수 있는지 먼저 따져 보세요.</p>
+  <h3>중도에 해지하면 어떻게 되나요?</h3>
+  <p>대부분 약정 금리보다 훨씬 낮은 중도해지 금리가 적용돼요. 급하게 돈이 필요할 수 있다면 예금담보대출이나 기간이 짧은 상품을 함께 고려해 보세요.</p>
+
+  <div class="warn">실제 이자는 상품별 이자 계산 방식(일할 계산, 월복리 등)에 따라 조금 다를 수 있어요. 정확한 금액은 가입한 금융기관 안내를 확인하세요.</div>
+
+  <div class="cta">설명한 내용을 직접 해 보려면 <a href="/tools/savings-interest-calculator.html">예금 · 적금 이자 계산기</a>를 열어 보세요. 설치 · 회원가입 없이 브라우저에서 바로 쓸 수 있어요.</div>
+
+  <div class="related"><b>함께 보면 좋은 글</b><ul>
+    <li><a href="loan-repayment-methods.html">대출 상환 방식 비교 – 원리금균등 · 원금균등 · 만기일시 이자 차이</a></li>
+    <li><a href="fixed-cost-review.html">고정지출 · 구독료 점검하는 법 – 매달 새는 돈 찾기 체크리스트</a></li>
+  </ul></div>
+</article>
+
+<footer class="site"><a href="/">홈</a>·<a href="/tools/">무료 도구</a>·<a href="/guide/">활용 가이드</a>·<a href="/about.html">소개</a>·<a href="/contact.html">문의</a>·<a href="/privacy.html">개인정보처리방침</a><br>© 개발과제작</footer>
+<script data-vc>(function(){try{if(location.hostname!=="createuseryy.github.io")return;if(localStorage.getItem("vc:me"))return;var p=location.pathname.replace(/index\.html$/,""),d=new Date().toLocaleDateString("sv"),k="vc:"+p;if(localStorage.getItem(k)===d)return;localStorage.setItem(k,d);navigator.sendBeacon("https://license-lock.devmake.workers.dev/hit",JSON.stringify({p:p,t:document.title}))}catch(e){}})();</script>
+</body>
+</html>

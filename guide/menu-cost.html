@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NXL9Q3J6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>메뉴 원가 계산하는 법 – 레시피 원가율과 배달 마진까지 | 개발과제작</title>
+<meta name="description" content="식당 · 카페 메뉴의 재료 단가와 수율, 레시피별 원가 계산 방법, 목표 원가율로 판매가 정하기, 배달앱 수수료를 뺀 실제 마진, 메뉴 엔지니어링까지 예시로 정리했어요.">
+<link rel="canonical" href="https://createuseryy.github.io/guide/menu-cost.html">
+<link rel="stylesheet" href="../site.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1670972686032394" crossorigin="anonymous"></script>
+</head>
+<body>
+<nav class="topnav"><div class="in"><a class="logo" href="/">개발과제작 업무 도구</a><div class="menu"><a href="/">홈</a><a class="on" href="/guide/">활용 가이드</a><a href="/about.html">소개</a><a href="/contact.html">문의</a></div></div></nav>
+
+<article class="article">
+  <h1>메뉴 원가 계산하는 법 – 레시피 원가율과 배달 마진까지</h1>
+  <div class="meta">식당 · 카페 · 2026년 12월 21일</div>
+
+  <p>식당이나 카페를 하면서 "이 메뉴 하나 팔면 얼마 남지?"에 바로 답할 수 있는 사장님은 많지 않아요. 재료를 kg · 박스 단위로 사고, 메뉴에는 g 단위로 들어가고, 손질하면서 버리는 부분도 있어서 계산이 번거롭거든요. 그런데 재료값이 오를 때마다 원가를 모르면 가격을 올려야 할지, 메뉴를 빼야 할지 판단할 수가 없어요. 이 글에서는 메뉴 원가를 계산하는 순서를 예시와 함께 정리했어요.</p>
+
+  <div class="toc"><b>목차</b><ol>
+    <li>원가율이란</li><li>재료 단가와 수율</li><li>레시피 원가 계산 예시</li><li>목표 원가율로 판매가 정하기</li><li>배달 마진은 따로 계산</li><li>메뉴 엔지니어링</li><li>계산기 사용 순서</li><li>자주 묻는 질문</li>
+  </ol></div>
+
+  <h2>1. 원가율이란</h2>
+  <div class="tip"><b>원가율 = 메뉴 1개 재료 원가 ÷ 판매가 × 100</b></div>
+  <p>아메리카노 원가가 900원이고 4,500원에 판다면 원가율은 20%예요. 보통 식당은 30~35%, 카페는 25~30% 정도를 목표로 많이 잡아요. 원가율에는 인건비 · 임대료가 들어가지 않기 때문에, 원가율이 너무 높으면 나머지 비용을 내고 남는 게 없어요.</p>
+  <p>판매가에 부가세 10%가 포함돼 있다면, 실제로 남는 돈을 보려면 <b>부가세를 뺀 금액(판매가 ÷ 1.1)</b>으로 원가율을 계산하는 게 정확해요. 4,500원짜리라면 공급가액 약 4,091원 기준으로 원가율은 22%가 돼요.</p>
+
+  <h2>2. 재료 단가와 수율</h2>
+  <p>재료는 1g(또는 1ml, 1개)당 단가로 바꿔 두면 레시피 계산이 쉬워져요.</p>
+  <div class="tip"><b>실제 g당 단가 = 구입가 ÷ 구입량 ÷ 수율</b><br>수율 = 손질하고 실제로 쓰는 비율</div>
+  <table>
+    <tr><th>재료</th><th>구입</th><th>수율</th><th>실제 g당 단가</th></tr>
+    <tr><td>양파</td><td>15kg 18,000원</td><td>85%</td><td>약 1.41원</td></tr>
+    <tr><td>돼지고기 앞다리</td><td>1kg 12,000원</td><td>90%</td><td>약 13.3원</td></tr>
+    <tr><td>원두</td><td>1kg 25,000원</td><td>100%</td><td>25원</td></tr>
+  </table>
+  <p>수율을 빼먹으면 원가가 실제보다 낮게 나와요. 양파 껍질 · 꼭지, 고기 손질 손실, 커피 추출 전 버리는 샷처럼 버려지는 양을 한 번 재 보고 수율로 넣어 두세요.</p>
+
+  <h2>3. 레시피 원가 계산 예시</h2>
+  <p>제육볶음 1인분을 예로 들어 볼게요. (가격은 계산을 위한 예시예요.)</p>
+  <table>
+    <tr><th>재료</th><th>사용량</th><th>g당 단가</th><th>원가</th></tr>
+    <tr><td>돼지고기</td><td>200g</td><td>13.3원</td><td>2,660원</td></tr>
+    <tr><td>양파</td><td>60g</td><td>1.41원</td><td>85원</td></tr>
+    <tr><td>양념장</td><td>50g</td><td>8원</td><td>400원</td></tr>
+    <tr><td>밥 · 반찬</td><td>1인분</td><td>–</td><td>900원</td></tr>
+    <tr><td><b>합계</b></td><td></td><td></td><td><b>4,045원</b></td></tr>
+  </table>
+  <p>11,000원에 판다면 부가세를 뺀 10,000원 기준 원가율은 약 40%예요. 목표가 35%라면 가격을 올리거나, 고기 양 · 반찬 구성을 조정하거나, 더 싼 매입처를 찾아야 한다는 신호예요. 밥 · 반찬 · 일회용품처럼 모든 메뉴에 들어가는 공통 원가도 꼭 넣으세요.</p>
+
+  <h2>4. 목표 원가율로 판매가 정하기</h2>
+  <div class="tip"><b>추천 판매가(부가세 제외) = 원가 ÷ 목표 원가율</b><br>4,045원 ÷ 0.35 = 약 11,557원 → 부가세 포함 약 12,700원</div>
+  <p>계산상 가격이 주변 시세보다 너무 높다면 가격만 올리기보다 레시피를 함께 손보는 게 현실적이에요. 재료값이 10% 올랐을 때 원가율이 몇 %p 오르는지도 미리 계산해 두면 가격 인상 시기를 판단하기 쉬워요.</p>
+
+  <h2>5. 배달 마진은 따로 계산</h2>
+  <p>같은 메뉴라도 배달은 남는 돈이 크게 달라요.</p>
+  <div class="tip"><b>배달 마진 = 배달 판매가 − 원가 − 포장비 − 배달앱 수수료</b></div>
+  <p>제육볶음을 배달로 12,000원에 팔고, 포장비 500원, 수수료(중개 + 결제) 15%를 가정하면 12,000 − 4,045 − 500 − 1,800 = <b>5,655원</b>이에요. 여기서 부가세와 배달비 부담분까지 빼면 더 줄어들어요. 매장 가격과 배달 가격을 다르게 정하는 가게가 많은 이유예요.</p>
+
+  <h2>6. 메뉴 엔지니어링</h2>
+  <p>메뉴마다 <b>판매량</b>과 <b>개당 마진</b>을 놓고 네 가지로 나눠 보는 방법이에요.</p>
+  <table>
+    <tr><th>구분</th><th>판매량</th><th>마진</th><th>할 일</th></tr>
+    <tr><td>효자 메뉴</td><td>많음</td><td>높음</td><td>품질 유지, 메뉴판 잘 보이는 곳에</td></tr>
+    <tr><td>인기 · 저마진</td><td>많음</td><td>낮음</td><td>원가 줄이기, 가격 소폭 인상 검토</td></tr>
+    <tr><td>고마진 · 비인기</td><td>적음</td><td>높음</td><td>추천 · 세트 구성으로 노출 늘리기</td></tr>
+    <tr><td>정리 후보</td><td>적음</td><td>낮음</td><td>메뉴에서 빼거나 다른 메뉴와 재료 통합</td></tr>
+  </table>
+  <p>메뉴 수가 많을수록 재료 재고와 손실이 늘어나요. 정리 후보 메뉴를 빼는 것만으로도 식재료 폐기가 줄어드는 경우가 많아요.</p>
+
+  <h2>7. 계산기 사용 순서</h2>
+  <ol>
+    <li><b>재료 단가</b> 탭에서 재료별 구입가 · 구입량 · 수율을 넣어요. g(ml, 개)당 단가가 자동으로 계산돼요.</li>
+    <li><b>메뉴 원가</b> 탭에서 메뉴를 추가하고 레시피(재료와 사용량)를 넣으면 원가와 원가율이 나와요. 목표보다 높은 메뉴는 색으로 표시돼요.</li>
+    <li><b>설정</b>에서 목표 원가율, 부가세 포함 여부, 카드 · 배달앱 수수료를 넣으면 매장 · 배달 마진이 함께 계산돼요.</li>
+    <li>재료값이 바뀌면 재료 단가 탭에서 구입가만 고치세요. 그 재료가 들어간 모든 메뉴의 원가가 같이 바뀌어요.</li>
+  </ol>
+
+  <figure><img src="../thumb_menucost.jpg" alt="메뉴 원가 마진 계산기 화면" loading="lazy"><figcaption>레시피를 넣으면 메뉴별 원가율과 매장 · 배달 마진이 계산되는 화면</figcaption></figure>
+
+  <h2>8. 자주 묻는 질문</h2>
+  <h3>양념처럼 여러 재료를 섞어 만드는 건 어떻게 계산하나요?</h3>
+  <p>양념 한 통을 만드는 데 들어간 재료 원가를 모두 더하고, 완성된 양(g)으로 나누면 g당 단가가 나와요. 그 단가를 하나의 재료처럼 쓰면 돼요.</p>
+  <h3>얼마나 자주 원가를 다시 계산해야 하나요?</h3>
+  <p>주요 재료 가격이 크게 바뀔 때마다, 그리고 최소한 분기에 한 번은 확인하는 걸 추천해요.</p>
+
+  <div class="warn">예시의 가격과 수수료율은 이해를 돕기 위한 가정이에요. 실제 매입가와 배달앱 계약 조건으로 계산하세요.</div>
+
+  <div class="cta">설명한 내용을 직접 해 보려면 <a href="/menucost/">메뉴 원가 · 마진 계산기</a>를 열어 보세요. 설치 · 회원가입 없이 브라우저에서 바로 쓸 수 있어요.</div>
+
+  <div class="related"><b>함께 보면 좋은 글</b><ul>
+    <li><a href="margin-pricing.html">마진율 계산법과 판매가 정하는 법 – 수수료 · 부가세까지 넣어서</a></li>
+    <li><a href="inventory-basics.html">작은 가게 재고관리 기초 – 입출고 기록과 안전재고 정하기</a></li>
+  </ul></div>
+</article>
+
+<footer class="site"><a href="/">홈</a>·<a href="/tools/">무료 도구</a>·<a href="/guide/">활용 가이드</a>·<a href="/about.html">소개</a>·<a href="/contact.html">문의</a>·<a href="/privacy.html">개인정보처리방침</a><br>© 개발과제작</footer>
+<script data-vc>(function(){try{if(location.hostname!=="createuseryy.github.io")return;if(localStorage.getItem("vc:me"))return;var p=location.pathname.replace(/index\.html$/,""),d=new Date().toLocaleDateString("sv"),k="vc:"+p;if(localStorage.getItem(k)===d)return;localStorage.setItem(k,d);navigator.sendBeacon("https://license-lock.devmake.workers.dev/hit",JSON.stringify({p:p,t:document.title}))}catch(e){}})();</script>
+</body>
+</html>

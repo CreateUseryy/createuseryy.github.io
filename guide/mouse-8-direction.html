@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NXL9Q3J6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>마우스 방향별 감도 차이 맞추는 법 – 8방향 측정 · 보정 가이드 | 개발과제작</title>
+<meta name="description" content="마우스를 위 · 아래 · 대각선으로 움직일 때 생기는 방향별 오버슈트 · 언더슈트의 원인, 측정 전 Windows 설정, 8방향 측정 방법과 결과 읽는 법, bat 파일로 적용 · 되돌리는 방법을 정리했어요.">
+<link rel="canonical" href="https://createuseryy.github.io/guide/mouse-8-direction.html">
+<link rel="stylesheet" href="../site.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1670972686032394" crossorigin="anonymous"></script>
+</head>
+<body>
+<nav class="topnav"><div class="in"><a class="logo" href="/">개발과제작 업무 도구</a><div class="menu"><a href="/">홈</a><a class="on" href="/guide/">활용 가이드</a><a href="/about.html">소개</a><a href="/contact.html">문의</a></div></div></nav>
+
+<article class="article">
+  <h1>마우스 방향별 감도 차이 맞추는 법 – 8방향 측정 · 보정 가이드</h1>
+  <div class="meta">PC · 게임 · 2026년 12월 21일</div>
+
+  <p>게임에서 오른쪽 적은 잘 맞히는데 위쪽이나 대각선 적은 자꾸 지나치거나 덜 가는 느낌이 들 때가 있어요. 감도를 올리면 한쪽이 나아지고 다른 쪽이 나빠지고요. 이런 경우는 마우스 감도 자체보다 <b>방향마다 손이 움직이는 거리가 다른</b> 게 원인일 수 있어요. 이 글에서는 방향별 감도 차이가 왜 생기는지, 어떻게 재고 맞추는지 정리했어요.</p>
+
+  <div class="toc"><b>목차</b><ol>
+    <li>방향별 감도 차이가 생기는 이유</li><li>측정 전에 확인할 설정</li><li>8방향 측정 방법</li><li>결과 읽는 법</li><li>Windows에 적용하고 되돌리기</li><li>보정 후 적응하는 요령</li><li>자주 묻는 질문</li>
+  </ol></div>
+
+  <h2>1. 방향별 감도 차이가 생기는 이유</h2>
+  <ul>
+    <li><b>손목과 팔의 구조</b>: 좌우는 손목을 꺾어서, 위아래는 손가락이나 팔을 밀고 당겨서 움직이는 경우가 많아요. 쓰는 근육이 달라서 같은 힘으로 움직여도 거리가 달라져요.</li>
+    <li><b>마우스 잡는 법</b>: 팜 · 클로 · 핑거팁 그립에 따라 대각선 방향 움직임이 특히 달라져요.</li>
+    <li><b>책상과 자세</b>: 마우스패드 위치, 팔꿈치를 책상에 걸치는지, 모니터 정면에 앉는지에 따라서도 버릇이 생겨요.</li>
+    <li><b>센서 각도</b>: 마우스를 살짝 비스듬히 잡으면 센서 기준의 "위"와 내 손의 "위"가 어긋나서 대각선 오차가 커질 수 있어요.</li>
+  </ul>
+  <p>이런 차이는 사람마다 달라서, 남의 감도 설정을 그대로 따라 해도 잘 안 맞는 이유가 되기도 해요.</p>
+
+  <h2>2. 측정 전에 확인할 설정</h2>
+  <ol>
+    <li><b>포인터 정확도 향상 끄기</b>: Windows 설정 → Bluetooth 및 장치 → 마우스 → 추가 마우스 설정 → 포인터 옵션에서 체크를 해제해요. 이 옵션은 빠르게 움직일수록 커서가 더 멀리 가게 만드는 가속 기능이라, 켜져 있으면 측정이 흔들려요.</li>
+    <li><b>마우스 프로그램의 가속 · 각도 보정 끄기</b>: 제조사 소프트웨어에 가속이나 직선 보정(앵글 스내핑) 기능이 있다면 꺼 두세요.</li>
+    <li><b>평소 DPI · 감도 그대로</b>: 측정은 평소 쓰는 설정에서 해야 의미가 있어요.</li>
+    <li><b>평소 자세</b>: 게임할 때와 같은 자세, 같은 마우스패드에서 재요.</li>
+  </ol>
+
+  <h2>3. 8방향 측정 방법</h2>
+  <p>측정은 화면에 나타나는 주황 동그라미를 <b>한 번에 클릭</b>하는 방식이에요.</p>
+  <ol>
+    <li>PC에서 도구를 열고 [측정 시작]을 누르면 전체화면이 돼요.</li>
+    <li>동그라미가 두 개씩 나와요. 하나를 노리고 평소 에임하듯 한 번에 움직여서 클릭해요. 클릭한 곳에서 가장 가까운 동그라미가 터지고 새 동그라미가 나와요.</li>
+    <li>빗나가도 다시 맞추려고 하지 마세요. <b>첫 동작에서 어디까지 갔는지</b>가 측정값이에요.</li>
+    <li>80번 정도(약 1~2분) 클릭하면 8방향에 고르게 데이터가 모여요. Esc를 누르면 일시 정지돼요.</li>
+  </ol>
+  <p>도구는 직전 클릭 위치에서 목표까지의 거리와 실제로 이동한 거리를 비교해서 방향별로 모으고, 튀는 값의 영향을 줄이려고 <b>중앙값</b>을 써요.</p>
+
+  <h2>4. 결과 읽는 법</h2>
+  <p>결과는 방향별 막대 그래프와 레이더 차트로 나와요. 가운데 선이 목표(100%)예요.</p>
+  <table>
+    <tr><th>측정 결과</th><th>뜻</th><th>제안 배율</th></tr>
+    <tr><td>오른쪽 위 110%</td><td>그 방향으로 10% 더 감 (오버슈트)</td><td>약 0.91</td></tr>
+    <tr><td>아래 90%</td><td>그 방향으로 10% 덜 감 (언더슈트)</td><td>약 1.11</td></tr>
+    <tr><td>오른쪽 100%</td><td>정확함</td><td>1.00</td></tr>
+  </table>
+  <p>제안 배율은 대략 100 ÷ 측정값(%)이에요. <b>"평균 감도는 그대로 두기"</b>를 켜 두면 전체 감도는 유지한 채 방향 사이의 차이만 고쳐요. 슬라이더로 배율을 직접 조정할 수도 있고, [자유 체험]에서 Space를 눌러 보정이 켜진 움직임을 미리 볼 수 있어요.</p>
+  <div class="tip"><b>오차가 몇 % 이내면 괜찮을까?</b> · 손의 흔들림 때문에 매번 몇 %씩은 차이가 나요. 한 번 측정만으로 판단하지 말고 두세 번 재서 같은 방향이 계속 높거나 낮게 나오는지 확인하세요.</div>
+
+  <h2>5. Windows에 적용하고 되돌리기</h2>
+  <ol>
+    <li>[전체 받기]로 zip을 받아 압축을 풀어요. 적용 · 초기화 bat, 설정 파일(mouse8.json), 사용법이 들어 있어요.</li>
+    <li>mouse8-apply.bat을 더블클릭해요. "Windows의 PC 보호" 창이 뜨면 추가 정보 → 실행을 눌러요. "OK: hook"이 나오면 적용된 거예요.</li>
+    <li>배율을 바꾸고 싶으면 도구에서 다시 조정한 뒤 [설정 파일 받기]로 새 json만 받고 bat을 다시 실행하면 돼요.</li>
+    <li>원래대로 돌리려면 mouse8-restore.bat을 실행하거나 PC를 다시 시작해요.</li>
+  </ol>
+  <p>적용 bat은 Windows에 기본으로 있는 PowerShell로 작은 백그라운드 프로그램을 띄워 마우스 이동량에 방향별 배율을 곱해요. 레지스트리나 Windows 마우스 설정은 바꾸지 않고, Python 같은 별도 설치도 필요 없어요. bat 파일은 메모장으로 열어 내용을 직접 확인할 수 있어요.</p>
+
+  <figure><img src="../thumb_mouse8.jpg" alt="8방향 마우스 감도 측정 결과 화면" loading="lazy"><figcaption>방향별 오차 막대 그래프와 제안 배율이 나오는 측정 결과 화면</figcaption></figure>
+
+  <h2>6. 보정 후 적응하는 요령</h2>
+  <ul>
+    <li><b>바로 판단하지 않기</b>: 손은 이미 기존 버릇에 익숙해요. 보정 직후에는 오히려 어색할 수 있으니 며칠은 써 보고 판단하세요.</li>
+    <li><b>다시 측정하기</b>: bat을 적용한 상태에서 "bat 적용 후 다시 측정"을 체크하고 재면 남은 오차만 추가로 고칠 수 있어요.</li>
+    <li><b>조금씩 바꾸기</b>: 차이가 큰 방향도 한 번에 다 고치기보다 제안값의 절반쯤부터 적용해 보는 것도 방법이에요.</li>
+    <li><b>자세 먼저</b>: 특정 방향 오차가 아주 크다면 마우스 잡는 각도나 의자 · 책상 높이를 먼저 바꿔 보는 것도 좋아요.</li>
+  </ul>
+
+  <h2>7. 자주 묻는 질문</h2>
+  <h3>노트북 터치패드나 태블릿에서도 되나요?</h3>
+  <p>이 도구는 마우스로 측정하도록 만들어졌어요. 터치 기기에서는 정확하지 않으니 마우스를 연결한 Windows PC에서 써 주세요.</p>
+  <h3>게임에서 문제가 되지 않나요?</h3>
+  <p>입력 장치의 이동량을 바꾸는 방식이라 게임 파일을 건드리지 않아요. 다만 게임마다 외부 입력 프로그램에 대한 정책이 다를 수 있으니, 대회나 경쟁전에서는 각 게임의 규정을 먼저 확인하세요.</p>
+  <h3>측정 데이터는 어디로 가나요?</h3>
+  <p>측정과 계산은 모두 브라우저 안에서 이뤄지고 서버로 보내지 않아요. 배율은 이 브라우저에만 저장돼요.</p>
+
+  <div class="warn">보정은 손 버릇을 보완하는 도구예요. 손목이나 팔에 통증이 있다면 감도 조정보다 자세와 휴식을 먼저 챙기세요.</div>
+
+  <div class="cta">설명한 내용을 직접 해 보려면 <a href="/mouse8/">8방향 마우스 감도 측정 · 보정</a>를 열어 보세요. 설치 · 회원가입 없이 브라우저에서 바로 쓸 수 있어요.</div>
+
+  <div class="related"><b>함께 보면 좋은 글</b><ul>
+    <li><a href="fixed-cost-review.html">고정지출 · 구독료 점검하는 법 – 매달 새는 돈 찾기 체크리스트</a></li>
+    <li><a href="household-budget.html">가계부 오래 쓰는 법 – 카테고리 나누기와 예산 세우기</a></li>
+  </ul></div>
+</article>
+
+<footer class="site"><a href="/">홈</a>·<a href="/tools/">무료 도구</a>·<a href="/guide/">활용 가이드</a>·<a href="/about.html">소개</a>·<a href="/contact.html">문의</a>·<a href="/privacy.html">개인정보처리방침</a><br>© 개발과제작</footer>
+<script data-vc>(function(){try{if(location.hostname!=="createuseryy.github.io")return;if(localStorage.getItem("vc:me"))return;var p=location.pathname.replace(/index\.html$/,""),d=new Date().toLocaleDateString("sv"),k="vc:"+p;if(localStorage.getItem(k)===d)return;localStorage.setItem(k,d);navigator.sendBeacon("https://license-lock.devmake.workers.dev/hit",JSON.stringify({p:p,t:document.title}))}catch(e){}})();</script>
+</body>
+</html>

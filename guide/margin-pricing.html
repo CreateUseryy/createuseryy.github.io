@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NXL9Q3J6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>마진율 계산법과 판매가 정하는 법 – 수수료 · 부가세까지 넣어서 | 개발과제작</title>
+<meta name="description" content="마진율과 마크업의 차이, 수수료와 부가세를 반영한 판매가 공식, 오픈마켓 · 배달앱 예시를 정리하고 마진율 계산기로 권장 판매가를 구하는 방법을 설명해요.">
+<link rel="canonical" href="https://createuseryy.github.io/guide/margin-pricing.html">
+<link rel="stylesheet" href="../site.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1670972686032394" crossorigin="anonymous"></script>
+</head>
+<body>
+<nav class="topnav"><div class="in"><a class="logo" href="/">개발과제작 업무 도구</a><div class="menu"><a href="/">홈</a><a class="on" href="/guide/">활용 가이드</a><a href="/about.html">소개</a><a href="/contact.html">문의</a></div></div></nav>
+
+<article class="article">
+  <h1>마진율 계산법과 판매가 정하는 법 – 수수료 · 부가세까지 넣어서</h1>
+  <div class="meta">판매 · 가격 · 2026년 12월 21일</div>
+
+  <p>장사를 하다 보면 "원가에 30% 붙여서 팔면 마진 30%지?"라고 생각하기 쉬워요. 그런데 실제로 계산해 보면 마진은 23%밖에 안 돼요. 여기에 카드 수수료, 오픈마켓 · 배달앱 수수료, 부가세까지 빠지면 남는 돈은 더 줄어요. 이 글에서는 마진율을 정확히 계산하는 법과, 원하는 마진을 남기려면 판매가를 얼마로 정해야 하는지 정리했어요.</p>
+
+  <div class="toc"><b>목차</b><ol>
+    <li>마진율과 마크업의 차이</li><li>판매가를 거꾸로 구하는 공식</li><li>수수료가 있을 때</li><li>부가세는 어떻게 넣나</li><li>계산기 사용 순서</li><li>가격 정할 때 함께 볼 것</li><li>자주 묻는 질문</li>
+  </ol></div>
+
+  <h2>1. 마진율과 마크업의 차이</h2>
+  <p>두 숫자는 기준이 달라요.</p>
+  <ul>
+    <li><b>마진율</b> = (판매가 − 원가) ÷ <b>판매가</b> × 100</li>
+    <li><b>마크업(원가 가산율)</b> = (판매가 − 원가) ÷ <b>원가</b> × 100</li>
+  </ul>
+  <table>
+    <tr><th>원가</th><th>판매가</th><th>이익</th><th>마크업</th><th>마진율</th></tr>
+    <tr><td>10,000원</td><td>13,000원</td><td>3,000원</td><td>30%</td><td>23.1%</td></tr>
+    <tr><td>10,000원</td><td>15,000원</td><td>5,000원</td><td>50%</td><td>33.3%</td></tr>
+    <tr><td>10,000원</td><td>20,000원</td><td>10,000원</td><td>100%</td><td>50.0%</td></tr>
+  </table>
+  <p>"원가의 2배에 판다"는 마크업 100%이고, 마진율로는 50%예요. 거래처와 이야기할 때나 목표를 세울 때는 어느 기준인지 먼저 맞춰야 오해가 없어요.</p>
+
+  <h2>2. 판매가를 거꾸로 구하는 공식</h2>
+  <p>원하는 마진율이 정해져 있다면 판매가는 이렇게 구해요.</p>
+  <div class="tip"><b>판매가 = 원가 ÷ (1 − 목표 마진율)</b><br>원가 10,000원, 목표 마진율 30% → 10,000 ÷ 0.7 = 약 14,286원</div>
+  <p>원가에 30%를 곱해서 더한 13,000원과 비교하면 1,286원 차이가 나요. 한 개에선 작아 보여도 한 달에 500개를 팔면 64만 원이 넘는 차이예요.</p>
+
+  <h2>3. 수수료가 있을 때</h2>
+  <p>오픈마켓, 배달앱, 카드 결제처럼 <b>판매가에 비례해서</b> 떼어 가는 수수료가 있으면 공식에 수수료율도 넣어야 해요.</p>
+  <div class="tip"><b>판매가 = 원가 ÷ (1 − 목표 마진율 − 수수료율)</b></div>
+  <table>
+    <tr><th>원가 10,000원 · 목표 마진 30%</th><th>수수료율</th><th>필요한 판매가</th></tr>
+    <tr><td>현금 · 계좌이체만</td><td>0%</td><td>14,286원</td></tr>
+    <tr><td>카드 결제 위주</td><td>2%</td><td>14,706원</td></tr>
+    <tr><td>오픈마켓</td><td>12%</td><td>17,241원</td></tr>
+    <tr><td>배달앱 (중개 + 결제 수수료 가정)</td><td>15%</td><td>18,182원</td></tr>
+  </table>
+  <p>수수료율은 업체와 요금제마다 다르니 내 계약 조건으로 바꿔 넣으세요. 배송비나 포장비처럼 <b>한 개당 고정으로</b> 드는 돈은 수수료가 아니라 원가에 더해서 계산해요.</p>
+
+  <h2>4. 부가세는 어떻게 넣나</h2>
+  <p>일반과세자라면 소비자에게 받는 가격에는 부가세 10%가 들어 있어요. 이 10%는 내 돈이 아니라 나중에 신고해서 내야 하는 돈이에요. 그래서 마진은 <b>부가세를 뺀 공급가액</b> 기준으로 봐야 해요.</p>
+  <p>예를 들어 소비자가 11,000원을 냈다면 공급가액은 10,000원, 부가세는 1,000원이에요. 원가 7,000원짜리를 11,000원에 팔았을 때 마진율은 (11,000 − 7,000) ÷ 11,000 = 36%가 아니라 (10,000 − 7,000) ÷ 10,000 = <b>30%</b>예요. 물론 원가를 살 때 낸 부가세(매입세액)는 공제받을 수 있으니 원가도 부가세를 뺀 금액으로 맞추면 돼요.</p>
+
+  <h2>5. 계산기 사용 순서</h2>
+  <ol>
+    <li><b>원가</b>: 한 개를 만들거나 사 오는 데 드는 돈을 넣어요. 포장재 · 배송비 같은 개당 비용도 더해요.</li>
+    <li><b>수수료율</b>: 판매 채널에서 떼어 가는 비율을 넣어요. 여러 채널이면 가장 많이 파는 곳 기준으로 먼저 보세요.</li>
+    <li><b>목표 마진율 또는 판매가</b>: 마진율을 넣으면 권장 판매가가, 판매가를 넣으면 실제 마진이 나와요.</li>
+    <li><b>비교</b>: 판매가를 몇 백 원씩 바꿔 보며 마진이 어떻게 달라지는지 확인해요.</li>
+  </ol>
+
+  <figure><img src="../thumb_calc_margin.jpg" alt="마진율 판매가 계산기 화면" loading="lazy"><figcaption>원가와 수수료를 넣으면 마진과 권장 판매가가 바로 나오는 화면</figcaption></figure>
+
+  <h2>6. 가격 정할 때 함께 볼 것</h2>
+  <ul>
+    <li><b>고정비</b>: 월세, 인건비, 전기료 같은 고정비는 마진에서 빠져요. 한 달 고정비 ÷ 개당 이익 = 손익분기 판매 수량이에요. 마진율이 높아도 판매량이 적으면 적자일 수 있어요.</li>
+    <li><b>할인 · 쿠폰</b>: 10% 할인을 하면 마진 30%짜리 상품은 마진이 약 22%로 줄어요. 할인 행사를 할 땐 할인 후 가격으로 다시 계산해 보세요.</li>
+    <li><b>경쟁 가격</b>: 계산상 판매가가 시장 가격보다 너무 높다면 원가를 낮추거나, 수수료가 낮은 채널을 늘리는 방법을 함께 고민해야 해요.</li>
+    <li><b>반품 · 불량</b>: 반품이 자주 생기는 상품은 그 비용도 원가에 조금 얹어 두는 게 안전해요.</li>
+  </ul>
+
+  <h2>7. 자주 묻는 질문</h2>
+  <h3>마진율은 몇 %가 적당한가요?</h3>
+  <p>업종마다 달라서 정답은 없어요. 고정비가 큰 업종일수록 높은 마진이 필요해요. 내 한 달 고정비와 예상 판매량으로 손익분기점을 먼저 계산해 보고, 그걸 넘길 수 있는 마진을 목표로 잡는 게 현실적이에요.</p>
+  <h3>간이과세자도 부가세를 빼고 계산하나요?</h3>
+  <p>간이과세자는 업종별 부가가치율을 적용해 부가세 부담이 일반과세자보다 작아요. 계산이 다르니 정확한 세 부담은 국세청 안내로 확인하고, 계산기에서는 부가세 없이 보는 것도 방법이에요.</p>
+
+  <div class="warn">수수료율과 세금은 업체 · 사업자 유형에 따라 달라요. 이 글의 숫자는 이해를 돕기 위한 예시예요.</div>
+
+  <div class="cta">설명한 내용을 직접 해 보려면 <a href="/tools/margin-calculator.html">마진율 · 판매가 계산기</a>를 열어 보세요. 설치 · 회원가입 없이 브라우저에서 바로 쓸 수 있어요.</div>
+
+  <div class="related"><b>함께 보면 좋은 글</b><ul>
+    <li><a href="menu-cost.html">메뉴 원가 계산하는 법 – 레시피 원가율과 배달 마진까지</a></li>
+    <li><a href="estimate-vat.html">견적서 · 거래명세서 · 청구서 차이와 부가세 계산법</a></li>
+  </ul></div>
+</article>
+
+<footer class="site"><a href="/">홈</a>·<a href="/tools/">무료 도구</a>·<a href="/guide/">활용 가이드</a>·<a href="/about.html">소개</a>·<a href="/contact.html">문의</a>·<a href="/privacy.html">개인정보처리방침</a><br>© 개발과제작</footer>
+<script data-vc>(function(){try{if(location.hostname!=="createuseryy.github.io")return;if(localStorage.getItem("vc:me"))return;var p=location.pathname.replace(/index\.html$/,""),d=new Date().toLocaleDateString("sv"),k="vc:"+p;if(localStorage.getItem(k)===d)return;localStorage.setItem(k,d);navigator.sendBeacon("https://license-lock.devmake.workers.dev/hit",JSON.stringify({p:p,t:document.title}))}catch(e){}})();</script>
+</body>
+</html>
